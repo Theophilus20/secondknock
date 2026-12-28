@@ -1,0 +1,217 @@
+{
+  "note": "Synthetic. Written for the comparison, not taken from real customers. Battery, switch, port and cable faults are weighted towards those SolarAid reports as most common (white paper, October 2023, page 17). Which fix lasts is set by hand.",
+  "actions": {
+    "solar_lamp": {
+      "sun_reset": "Charge the lamp in full sun for three days, then hand it back",
+      "replace_cell": "Replace the lithium cell with one of the same type and capacity",
+      "clean_port": "Clean the charging port contacts with a dry brush",
+      "replace_port": "Replace the charging port and resolder all of its pads",
+      "replace_switch": "Replace the push switch and resolder its legs",
+      "resolder_battery_lead": "Resolder the loose battery lead and hold it with heat-shrink",
+      "replace_led_board": "Replace the LED board",
+      "dry_out": "Open the case, let it dry for a day and switch it on",
+      "clean_board": "Clean the wet board with isopropyl alcohol, dry it, and reseal the case"
+    },
+    "solar_kit": {
+      "replace_kit_battery": "Replace the kit battery with one of the same chemistry and rating",
+      "replace_panel": "Replace the solar panel",
+      "repair_panel_cable": "Cut out the corroded panel cable end and fit a new sealed connector",
+      "replace_lamp_cable": "Replace the damaged lamp cable",
+      "replace_usb_port": "Replace the USB port on the control unit",
+      "reset_unit": "Disconnect everything for ten minutes, then reconnect battery first"
+    },
+    "inverter": {
+      "recharge_overnight": "Reset the inverter and recharge the battery overnight",
+      "clean_terminals": "Clean the battery terminals, fit new cable lugs and tighten them",
+      "replace_dc_fuse": "Replace the DC input fuse with one of the same rating",
+      "replace_fan": "Replace the cooling fan and clear the vents",
+      "replace_inverter_battery": "Replace the battery"
+    },
+    "phone": {
+      "clean_lint": "Clean the packed lint out of the charging port",
+      "replace_phone_port": "Replace the charging port board",
+      "calibrate_battery": "Drain the battery fully, then charge to 100% to reset the reading",
+      "replace_phone_battery": "Replace the worn battery",
+      "clean_mesh": "Clean the earpiece mesh with a soft brush",
+      "replace_earpiece": "Replace the earpiece speaker"
+    }
+  },
+  "faults": [
+    {
+      "id": "F01",
+      "category": "solar_lamp",
+      "brand": "d.light",
+      "model": "S30",
+      "cause": "Worn lithium cell",
+      "popular": "sun_reset",
+      "lasts": "replace_cell",
+      "checks": 2,
+      "finding": "Cell rests at 4.1 V after a full charge but falls to 3.0 V within ten minutes of light"
+    },
+    {
+      "id": "F02",
+      "category": "solar_lamp",
+      "brand": "d.light",
+      "model": "S30",
+      "cause": "Charging port pads cracked",
+      "popular": "clean_port",
+      "lasts": "replace_port",
+      "checks": 3,
+      "finding": "5.6 V at the panel plug, nothing at the charging pads inside; one pad lifts when touched"
+    },
+    {
+      "id": "F03",
+      "category": "solar_lamp",
+      "brand": "Sun King",
+      "model": "Pro 200",
+      "cause": "Push switch worn out",
+      "popular": "replace_switch",
+      "lasts": "replace_switch",
+      "checks": 2,
+      "finding": "Bridging the switch contacts with tweezers lights the lamp every time"
+    },
+    {
+      "id": "F04",
+      "category": "solar_lamp",
+      "brand": "Sun King",
+      "model": "Pro 200",
+      "cause": "Battery lead broken at the solder joint",
+      "popular": "resolder_battery_lead",
+      "lasts": "resolder_battery_lead",
+      "checks": 3,
+      "finding": "Cell reads 3.9 V, but the red lead moves at its joint and the reading comes and goes"
+    },
+    {
+      "id": "F05",
+      "category": "solar_lamp",
+      "brand": "Sun King",
+      "model": "Boom",
+      "cause": "LED board failing",
+      "popular": "replace_led_board",
+      "lasts": "replace_led_board",
+      "checks": 4,
+      "finding": "Cell and switch are good; the board supplies the LEDs but half of them stay dark"
+    },
+    {
+      "id": "F06",
+      "category": "solar_lamp",
+      "brand": "d.light",
+      "model": "T100",
+      "cause": "Water residue shorting the board",
+      "popular": "dry_out",
+      "lasts": "clean_board",
+      "checks": 3,
+      "finding": "White residue across the board; 0.4 V leaks between tracks that should be separate"
+    },
+    {
+      "id": "F07",
+      "category": "solar_kit",
+      "brand": "Sun King",
+      "model": "Home 60",
+      "cause": "Kit battery at end of life",
+      "popular": "replace_kit_battery",
+      "lasts": "replace_kit_battery",
+      "checks": 2,
+      "finding": "Kit runs one lamp for two hours against a rated nine; panel and charger read normal"
+    },
+    {
+      "id": "F08",
+      "category": "solar_kit",
+      "brand": "Sun King",
+      "model": "Home 60",
+      "cause": "Corroded panel cable connector",
+      "popular": "replace_panel",
+      "lasts": "repair_panel_cable",
+      "checks": 3,
+      "finding": "18 V at the panel terminals, 2 V at the far end of its cable; green crust in the connector"
+    },
+    {
+      "id": "F09",
+      "category": "solar_kit",
+      "brand": "d.light",
+      "model": "X850",
+      "cause": "Lamp cable damaged",
+      "popular": "replace_lamp_cable",
+      "lasts": "replace_lamp_cable",
+      "checks": 2,
+      "finding": "The lamp lights on another output; its own cable shows an open circuit"
+    },
+    {
+      "id": "F10",
+      "category": "solar_kit",
+      "brand": "d.light",
+      "model": "X850",
+      "cause": "USB port worn",
+      "popular": "replace_usb_port",
+      "lasts": "replace_usb_port",
+      "checks": 3,
+      "finding": "Lights work; the USB contacts are bent and give no steady 5 V"
+    },
+    {
+      "id": "F11",
+      "category": "inverter",
+      "brand": "Luminous",
+      "model": "Eco Volt 700",
+      "cause": "High resistance at corroded battery terminals",
+      "popular": "recharge_overnight",
+      "lasts": "clean_terminals",
+      "checks": 3,
+      "finding": "Battery holds 12.6 V under load, but only 10.9 V reaches the inverter; the lugs are green"
+    },
+    {
+      "id": "F12",
+      "category": "inverter",
+      "brand": "Luminous",
+      "model": "Eco Volt 700",
+      "cause": "DC input fuse blown by reversed battery leads",
+      "popular": "replace_dc_fuse",
+      "lasts": "replace_dc_fuse",
+      "checks": 2,
+      "finding": "12.7 V at the terminals with correct polarity now; the DC fuse shows an open circuit"
+    },
+    {
+      "id": "F13",
+      "category": "inverter",
+      "brand": "Mercury",
+      "model": "1200VA",
+      "cause": "Cooling fan seized",
+      "popular": "replace_fan",
+      "lasts": "replace_fan",
+      "checks": 2,
+      "finding": "The fan doesn't turn when given 12 V from a bench supply"
+    },
+    {
+      "id": "F14",
+      "category": "phone",
+      "brand": "Tecno",
+      "model": "Spark 10",
+      "cause": "Lint packed in the charging port",
+      "popular": "clean_lint",
+      "lasts": "clean_lint",
+      "checks": 1,
+      "finding": "Grey lint is packed at the back of the port; the plug stops 1 mm short"
+    },
+    {
+      "id": "F15",
+      "category": "phone",
+      "brand": "Tecno",
+      "model": "Spark 10",
+      "cause": "Battery worn",
+      "popular": "calibrate_battery",
+      "lasts": "replace_phone_battery",
+      "checks": 2,
+      "finding": "Voltage collapses from 3.8 V to 3.2 V when the screen turns on; battery health reads 61%"
+    },
+    {
+      "id": "F16",
+      "category": "phone",
+      "brand": "itel",
+      "model": "A60",
+      "cause": "Earpiece mesh blocked",
+      "popular": "clean_mesh",
+      "lasts": "clean_mesh",
+      "checks": 1,
+      "finding": "Loudspeaker is clear; the earpiece mesh is covered in dirt"
+    }
+  ]
+}

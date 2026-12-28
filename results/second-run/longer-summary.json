@@ -1,0 +1,106 @@
+{
+  "agent": "rules",
+  "memory": "local stand-in",
+  "synthetic": true,
+  "tickets": 48,
+  "rounds": 4,
+  "faults": 16,
+  "popularFixFails": 6,
+  "repeats": 3,
+  "world": {
+    "popularFirst": 0.75,
+    "betterSecondTry": 0.6,
+    "spotsWrongCause": 0.8,
+    "comesBack": 0.7,
+    "answers": 0.8,
+    "goodFixFails": 0.06,
+    "comebackDay": 7,
+    "checkDay": 14
+  },
+  "arms": {
+    "none": {
+      "lastedAll": 49.1,
+      "lastedFirst": 52.1,
+      "lastedRepeat": 48.9,
+      "lastedRepeatRange": [
+        47.2,
+        50.6
+      ],
+      "badPopularRepeats": 56.3,
+      "top3": null,
+      "first": {
+        "steps": 3.4,
+        "tokens": 0,
+        "seconds": 0
+      },
+      "repeat": {
+        "steps": 3.4,
+        "tokens": 0,
+        "seconds": 0
+      }
+    },
+    "everything": {
+      "lastedAll": 63.5,
+      "lastedFirst": 43.8,
+      "lastedRepeat": 65.3,
+      "lastedRepeatRange": [
+        59.7,
+        70.5
+      ],
+      "badPopularRepeats": 27.3,
+      "top3": 96.4,
+      "first": {
+        "steps": 4.7,
+        "tokens": 0,
+        "seconds": 0
+      },
+      "repeat": {
+        "steps": 3.1,
+        "tokens": 0,
+        "seconds": 0
+      }
+    },
+    "everything_newest": {
+      "lastedAll": 73.8,
+      "lastedFirst": 43.8,
+      "lastedRepeat": 76.5,
+      "lastedRepeatRange": [
+        73.3,
+        79.5
+      ],
+      "badPopularRepeats": 16.7,
+      "top3": 96.8,
+      "first": {
+        "steps": 4.8,
+        "tokens": 0,
+        "seconds": 0
+      },
+      "repeat": {
+        "steps": 3.1,
+        "tokens": 0,
+        "seconds": 0
+      }
+    },
+    "secondknock": {
+      "lastedAll": 67.4,
+      "lastedFirst": 47.9,
+      "lastedRepeat": 69.1,
+      "lastedRepeatRange": [
+        65.3,
+        71.6
+      ],
+      "badPopularRepeats": 25.7,
+      "top3": 91.5,
+      "first": {
+        "steps": 4.7,
+        "tokens": 0,
+        "seconds": 0
+      },
+      "repeat": {
+        "steps": 3.9,
+        "tokens": 0,
+        "seconds": 0
+      }
+    }
+  }
+}

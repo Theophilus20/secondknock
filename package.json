@@ -1,0 +1,44 @@
+{
+  "name": "secondknock",
+  "version": "0.1.0",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "next dev --port 3310",
+    "build": "next build",
+    "start": "next start --port 3310",
+    "typecheck": "tsc --noEmit",
+    "test": "tsx --test --test-concurrency=2 test/*.test.ts",
+    "seed": "tsx scripts/seed.ts",
+    "add-technician": "tsx scripts/add-technician.ts",
+    "check:meko": "tsx scripts/check-meko.ts",
+    "measure:meko": "tsx scripts/measure-meko.ts",
+    "second-knock": "tsx scripts/second-knock.ts",
+    "eval": "tsx scripts/eval.ts",
+    "art": "node art/build.mjs"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.25.0",
+    "@electric-sql/pglite": "^0.6.4",
+    "@fontsource-variable/anek-devanagari": "^6.0.0",
+    "@fontsource-variable/anek-latin": "^6.0.1",
+    "@modelcontextprotocol/sdk": "^1.32.3",
+    "next": "^16.5.3",
+    "pg": "^8.23.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "three": "^0.188.0"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/pg": "^8.23.1",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "tsx": "^4.23.16",
+    "typescript": "^7.1.2"
+  }
+}

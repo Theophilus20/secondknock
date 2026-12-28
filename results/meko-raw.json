@@ -1,0 +1,3545 @@
+{
+ "measured": "2026-12-28T01:31:44.775Z",
+ "notes": [
+  {
+   "fault": "F01",
+   "ref": "SK-H9750Z",
+   "category": "solar_lamp",
+   "text": "[SK-H9750Z] Solar lamp, d.light S30. Fault: Lamp only lasts about an hour at night even after a whole day charging in the sun. Cause: Worn lithium cell. Fix: Replace the lithium cell with one of the same type and capacity."
+  },
+  {
+   "fault": "F14",
+   "ref": "SK-R2FJHM",
+   "category": "phone",
+   "text": "[SK-R2FJHM] Phone, Tecno Spark 10. Fault: Phone only charges when I hold the cable at an angle. Cause: Lint packed in the charging port. Fix: Clean the packed lint out of the charging port."
+  },
+  {
+   "fault": "F11",
+   "ref": "SK-30FM50",
+   "category": "inverter",
+   "text": "[SK-30FM50] Inverter, Luminous Eco Volt 700. Fault: Inverter beeps and shuts down as soon as I plug in the TV. Cause: High resistance at corroded battery terminals. Fix: Clean the battery terminals, fit new cable lugs and tighten them."
+  },
+  {
+   "fault": "F02",
+   "ref": "SK-XPVG7F",
+   "category": "solar_lamp",
+   "text": "[SK-XPVG7F] Solar lamp, d.light S30. Fault: Lamp will not charge from its panel, the charging light never comes on. Cause: Charging port pads cracked. Fix: Replace the charging port and resolder all of its pads."
+  },
+  {
+   "fault": "F07",
+   "ref": "SK-3KQYJR",
+   "category": "solar_kit",
+   "text": "[SK-3KQYJR] Solar home kit, Sun King Home 60. Fault: All the lights in the kit go off by eight in the evening. Cause: Kit battery at end of life. Fix: Replace the kit battery with one of the same chemistry and rating."
+  },
+  {
+   "fault": "F03",
+   "ref": "SK-6JM73J",
+   "category": "solar_lamp",
+   "text": "[SK-6JM73J] Solar lamp, Sun King Pro 200. Fault: You have to press the button very hard before the lamp comes on. Cause: Push switch worn out. Fix: Replace the push switch and resolder its legs."
+  },
+  {
+   "fault": "F06",
+   "ref": "SK-400QPN",
+   "category": "solar_lamp",
+   "text": "[SK-400QPN] Solar lamp, d.light T100. Fault: Lamp was left out in the rain and now it does nothing. Cause: Water residue shorting the board. Fix: Clean the wet board with isopropyl alcohol, dry it, and reseal the case."
+  },
+  {
+   "fault": "F15",
+   "ref": "SK-1J7PVE",
+   "category": "phone",
+   "text": "[SK-1J7PVE] Phone, Tecno Spark 10. Fault: Phone says 40 percent then switches itself off. Cause: Battery worn. Fix: Replace the worn battery."
+  },
+  {
+   "fault": "F12",
+   "ref": "SK-3YRNGN",
+   "category": "inverter",
+   "text": "[SK-3YRNGN] Inverter, Luminous Eco Volt 700. Fault: Inverter completely dead since the battery was changed, no display. Cause: DC input fuse blown by reversed battery leads. Fix: Replace the DC input fuse with one of the same rating."
+  },
+  {
+   "fault": "F08",
+   "ref": "SK-514W9Q",
+   "category": "solar_kit",
+   "text": "[SK-514W9Q] Solar home kit, Sun King Home 60. Fault: The panel gives no charge to the kit even at midday. Cause: Corroded panel cable connector. Fix: Cut out the corroded panel cable end and fit a new sealed connector."
+  },
+  {
+   "fault": "F04",
+   "ref": "SK-RDQJAQ",
+   "category": "solar_lamp",
+   "text": "[SK-RDQJAQ] Solar lamp, Sun King Pro 200. Fault: Light flickers when the lamp is moved or shaken. Cause: Battery lead broken at the solder joint. Fix: Resolder the loose battery lead and hold it with heat-shrink."
+  },
+  {
+   "fault": "F16",
+   "ref": "SK-YJPQ3C",
+   "category": "phone",
+   "text": "[SK-YJPQ3C] Phone, itel A60. Fault: Can't hear the other person on calls unless it is on loudspeaker. Cause: Earpiece mesh blocked. Fix: Clean the earpiece mesh with a soft brush."
+  },
+  {
+   "fault": "F05",
+   "ref": "SK-4KA27G",
+   "category": "solar_lamp",
+   "text": "[SK-4KA27G] Solar lamp, Sun King Boom. Fault: Lamp is very dim on every setting although the battery is good. Cause: LED board failing. Fix: Replace the LED board."
+  },
+  {
+   "fault": "F09",
+   "ref": "SK-DJ58GE",
+   "category": "solar_kit",
+   "text": "[SK-DJ58GE] Solar home kit, d.light X850. Fault: One lamp of the kit stays off, the others work. Cause: Lamp cable damaged. Fix: Replace the damaged lamp cable."
+  },
+  {
+   "fault": "F13",
+   "ref": "SK-36ANV4",
+   "category": "inverter",
+   "text": "[SK-36ANV4] Inverter, Mercury 1200VA. Fault: Inverter gets very hot and stops after twenty minutes, the fan isn't turning. Cause: Cooling fan seized. Fix: Replace the cooling fan and clear the vents."
+  },
+  {
+   "fault": "F10",
+   "ref": "SK-27NB19",
+   "category": "solar_kit",
+   "text": "[SK-27NB19] Solar home kit, d.light X850. Fault: Kit's USB socket no longer charges phones. Cause: USB port worn. Fix: Replace the USB port on the control unit."
+  }
+ ],
+ "rows": [
+  {
+   "id": "T18",
+   "fault": "F01",
+   "category": "solar_lamp",
+   "query": "Goes off after forty minutes, used to stay bright until morning",
+   "ms": 2679,
+   "memory": [
+    {
+     "fault": "F01",
+     "score": 0.4829400630775609,
+     "similarity": 0.4829400630775609
+    },
+    {
+     "fault": "F07",
+     "score": 0.45788174617827515,
+     "similarity": 0.45788174617827515
+    },
+    {
+     "fault": "F05",
+     "score": 0.40761187123549214,
+     "similarity": 0.40761187123549214
+    },
+    {
+     "fault": "F06",
+     "score": 0.3913189634586203,
+     "similarity": 0.3913189634586203
+    },
+    {
+     "fault": "F03",
+     "score": 0.3775081830106577,
+     "similarity": 0.3775081830106577
+    },
+    {
+     "fault": "F04",
+     "score": 0.36877831146527384,
+     "similarity": 0.36877831146527384
+    },
+    {
+     "fault": "F11",
+     "score": 0.347803394160219,
+     "similarity": 0.347803394160219
+    },
+    {
+     "fault": "F15",
+     "score": 0.3470897545976862,
+     "similarity": 0.3470897545976862
+    },
+    {
+     "fault": "F09",
+     "score": 0.332333902446593,
+     "similarity": 0.332333902446593
+    },
+    {
+     "fault": "F12",
+     "score": 0.32338400166748316,
+     "similarity": 0.32338400166748316
+    },
+    {
+     "fault": "F02",
+     "score": 0.31178466271280336,
+     "similarity": 0.31178466271280336
+    },
+    {
+     "fault": "F13",
+     "score": 0.3011703094717971,
+     "similarity": 0.3011703094717971
+    },
+    {
+     "fault": "F08",
+     "score": 0.2992169291018296,
+     "similarity": 0.2992169291018296
+    },
+    {
+     "fault": "F10",
+     "score": 0.2511786385170218,
+     "similarity": 0.2511786385170218
+    },
+    {
+     "fault": "F14",
+     "score": 0.16155481714859898,
+     "similarity": 0.16155481714859898
+    },
+    {
+     "fault": "F16",
+     "score": 0.15177634323876887,
+     "similarity": 0.15177634323876887
+    }
+   ],
+   "guides": []
+  },
+  {
+   "id": "T19",
+   "fault": "F11",
+   "category": "inverter",
+   "query": "Alarm sounds and the power cuts whenever the fridge starts",
+   "ms": 3044,
+   "memory": [
+    {
+     "fault": "F11",
+     "score": 0.40247799299135134,
+     "similarity": 0.40247799299135134
+    },
+    {
+     "fault": "F07",
+     "score": 0.35736750486621927,
+     "similarity": 0.35736750486621927
+    },
+    {
+     "fault": "F12",
+     "score": 0.3388548849396006,
+     "similarity": 0.3388548849396006
+    },
+    {
+     "fault": "F13",
+     "score": 0.33130471804839234,
+     "similarity": 0.33130471804839234
+    },
+    {
+     "fault": "F04",
+     "score": 0.3080471021393356,
+     "similarity": 0.3080471021393356
+    },
+    {
+     "fault": "F09",
+     "score": 0.3059963975094626,
+     "similarity": 0.3059963975094626
+    },
+    {
+     "fault": "F15",
+     "score": 0.2984428863535127,
+     "similarity": 0.2984428863535127
+    },
+    {
+     "fault": "F08",
+     "score": 0.293248574125895,
+     "similarity": 0.293248574125895
+    },
+    {
+     "fault": "F05",
+     "score": 0.2801095148335109,
+     "similarity": 0.2801095148335109
+    },
+    {
+     "fault": "F06",
+     "score": 0.25953483708049396,
+     "similarity": 0.25953483708049396
+    },
+    {
+     "fault": "F01",
+     "score": 0.2513635815512948,
+     "similarity": 0.2513635815512948
+    },
+    {
+     "fault": "F10",
+     "score": 0.2509001302077096,
+     "similarity": 0.2509001302077096
+    },
+    {
+     "fault": "F02",
+     "score": 0.23899376362691815,
+     "similarity": 0.23899376362691815
+    },
+    {
+     "fault": "F14",
+     "score": 0.23763507653525484,
+     "similarity": 0.23763507653525484
+    },
+    {
+     "fault": "F03",
+     "score": 0.22873235906149403,
+     "similarity": 0.22873235906149403
+    },
+    {
+     "fault": "F16",
+     "score": 0.19325571969661604,
+     "similarity": 0.19325571969661604
+    }
+   ],
+   "guides": []
+  },
+  {
+   "id": "T17",
+   "fault": "F02",
+   "category": "solar_lamp",
+   "query": "Left it on the panel for two days, battery still empty and no red light",
+   "ms": 3080,
+   "memory": [
+    {
+     "fault": "F06",
+     "score": 0.41320981765418074,
+     "similarity": 0.41320981765418074
+    },
+    {
+     "fault": "F01",
+     "score": 0.3978038167207104,
+     "similarity": 0.3978038167207104
+    },
+    {
+     "fault": "F02",
+     "score": 0.3904527443260355,
+     "similarity": 0.3904527443260355
+    },
+    {
+     "fault": "F08",
+     "score": 0.38912701045504283,
+     "similarity": 0.38912701045504283
+    },
+    {
+     "fault": "F07",
+     "score": 0.37853650872918965,
+     "similarity": 0.37853650872918965
+    },
+    {
+     "fault": "F12",
+     "score": 0.3753017283533182,
+     "similarity": 0.3753017283533182
+    },
+    {
+     "fault": "F04",
+     "score": 0.3752266115053787,
+     "similarity": 0.3752266115053787
+    },
+    {
+     "fault": "F15",
+     "score": 0.37033808712203087,
+     "similarity": 0.37033808712203087
+    },
+    {
+     "fault": "F03",
+     "score": 0.3407486514490876,
+     "similarity": 0.3407486514490876
+    },
+    {
+     "fault": "F11",
+     "score": 0.3375392195658551,
+     "similarity": 0.3375392195658551
+    },
+    {
+     "fault": "F05",
+     "score": 0.33327582475698425,
+     "similarity": 0.33327582475698425
+    },
+    {
+     "fault": "F10",
+     "score": 0.32150627501305706,
+     "similarity": 0.32150627501305706
+    },
+    {
+     "fault": "F09",
+     "score": 0.3091022584921327,
+     "similarity": 0.3091022584921327
+    },
+    {
+     "fault": "F14",
+     "score": 0.288719028938732,
+     "similarity": 0.288719028938732
+    },
+    {
+     "fault": "F13",
+     "score": 0.23518026088570732,
+     "similarity": 0.23518026088570732
+    },
+    {
+     "fault": "F16",
+     "score": 0.18784668471771038,
+     "similarity": 0.18784668471771038
+    }
+   ],
+   "guides": [
+    {
+     "section": "Section: Solar home kit: fault-finding sheet > Lights stop early in the evening [solar_kit]",
+     "distance": 0.46478303049255143,
+     "rerank": 0.017365043173958702,
+     "match": "hybrid"
+    }
+   ]
+  },
+  {
+   "id": "T20",
+   "fault": "F14",
+   "category": "phone",
+   "query": "Charger plug feels loose and keeps disconnecting on the handset",
+   "ms": 2723,
+   "memory": [
+    {
+     "fault": "F14",
+     "score": 0.5217941009780861,
+     "similarity": 0.5217941009780861
+    },
+    {
+     "fault": "F15",
+     "score": 0.41933002392402474,
+     "similarity": 0.41933002392402474
+    },
+    {
+     "fault": "F10",
+     "score": 0.41351736109890647,
+     "similarity": 0.41351736109890647
+    },
+    {
+     "fault": "F02",
+     "score": 0.4018401653877164,
+     "similarity": 0.4018401653877164
+    },
+    {
+     "fault": "F16",
+     "score": 0.3963582084512274,
+     "similarity": 0.3963582084512274
+    },
+    {
+     "fault": "F04",
+     "score": 0.35137358520288453,
+     "similarity": 0.35137358520288453
+    },
+    {
+     "fault": "F08",
+     "score": 0.33247669162353066,
+     "similarity": 0.33247669162353066
+    },
+    {
+     "fault": "F09",
+     "score": 0.3263661726561784,
+     "similarity": 0.3263661726561784
+    },
+    {
+     "fault": "F11",
+     "score": 0.3192100546958079,
+     "similarity": 0.3192100546958079
+    },
+    {
+     "fault": "F01",
+     "score": 0.3120740419616219,
+     "similarity": 0.3120740419616219
+    },
+    {
+     "fault": "F06",
+     "score": 0.2721213158574176,
+     "similarity": 0.2721213158574176
+    },
+    {
+     "fault": "F03",
+     "score": 0.2666713394167711,
+     "similarity": 0.2666713394167711
+    },
+    {
+     "fault": "F12",
+     "score": 0.2635999068480557,
+     "similarity": 0.2635999068480557
+    },
+    {
+     "fault": "F07",
+     "score": 0.250475239734566,
+     "similarity": 0.250475239734566
+    },
+    {
+     "fault": "F05",
+     "score": 0.23098667385665173,
+     "similarity": 0.23098667385665173
+    },
+    {
+     "fault": "F13",
+     "score": 0.20796824074115394,
+     "similarity": 0.20796824074115394
+    }
+   ],
+   "guides": [
+    {
+     "section": "Section: Phone charging, battery and sound: fault-finding sheet > Charges only at an angle [phone]",
+     "distance": 0.2985650559981876,
+     "rerank": 0.10938443854555768,
+     "match": "hybrid"
+    }
+   ]
+  },
+  {
+   "id": "T22",
+   "fault": "F06",
+   "category": "solar_lamp",
+   "query": "Got soaked in a flood, dead since then",
+   "ms": 2759,
+   "memory": [
+    {
+     "fault": "F06",
+     "score": 0.2940977080882873,
+     "similarity": 0.2940977080882873
+    },
+    {
+     "fault": "F12",
+     "score": 0.2294736446158151,
+     "similarity": 0.2294736446158151
+    },
+    {
+     "fault": "F08",
+     "score": 0.16470829759292993,
+     "similarity": 0.16470829759292993
+    },
+    {
+     "fault": "F13",
+     "score": 0.16446327329670796,
+     "similarity": 0.16446327329670796
+    },
+    {
+     "fault": "F09",
+     "score": 0.16243539504346505,
+     "similarity": 0.16243539504346505
+    },
+    {
+     "fault": "F05",
+     "score": 0.15333656239037086,
+     "similarity": 0.15333656239037086
+    },
+    {
+     "fault": "F02",
+     "score": 0.1520105748080922,
+     "similarity": 0.1520105748080922
+    },
+    {
+     "fault": "F04",
+     "score": 0.1519719468870392,
+     "similarity": 0.1519719468870392
+    },
+    {
+     "fault": "F01",
+     "score": 0.15156157327149633,
+     "similarity": 0.15156157327149633
+    },
+    {
+     "fault": "F07",
+     "score": 0.14877750023816605,
+     "similarity": 0.14877750023816605
+    },
+    {
+     "fault": "F11",
+     "score": 0.14694247937513671,
+     "similarity": 0.14694247937513671
+    },
+    {
+     "fault": "F03",
+     "score": 0.14608471248029908,
+     "similarity": 0.14608471248029908
+    },
+    {
+     "fault": "F10",
+     "score": 0.13889314832124522,
+     "similarity": 0.13889314832124522
+    },
+    {
+     "fault": "F15",
+     "score": 0.11653439834944535,
+     "similarity": 0.11653439834944535
+    },
+    {
+     "fault": "F14",
+     "score": 0.10488714481376848,
+     "similarity": 0.10488714481376848
+    }
+   ],
+   "guides": []
+  },
+  {
+   "id": "T21",
+   "fault": "F03",
+   "category": "solar_lamp",
+   "query": "Switch works one time in ten",
+   "ms": 3021,
+   "memory": [
+    {
+     "fault": "F15",
+     "score": 0.43715565622937813,
+     "similarity": 0.43715565622937813
+    },
+    {
+     "fault": "F09",
+     "score": 0.4068322164116427,
+     "similarity": 0.4068322164116427
+    },
+    {
+     "fault": "F03",
+     "score": 0.40423251808446425,
+     "similarity": 0.40423251808446425
+    },
+    {
+     "fault": "F11",
+     "score": 0.39090464277566506,
+     "similarity": 0.39090464277566506
+    },
+    {
+     "fault": "F07",
+     "score": 0.3697771075989268,
+     "similarity": 0.3697771075989268
+    },
+    {
+     "fault": "F04",
+     "score": 0.36318850260767555,
+     "similarity": 0.36318850260767555
+    },
+    {
+     "fault": "F01",
+     "score": 0.3597870256477307,
+     "similarity": 0.3597870256477307
+    },
+    {
+     "fault": "F13",
+     "score": 0.3510376576216512,
+     "similarity": 0.3510376576216512
+    },
+    {
+     "fault": "F10",
+     "score": 0.3503426002436443,
+     "similarity": 0.3503426002436443
+    },
+    {
+     "fault": "F06",
+     "score": 0.3491841735457052,
+     "similarity": 0.3491841735457052
+    },
+    {
+     "fault": "F12",
+     "score": 0.3423119173429927,
+     "similarity": 0.3423119173429927
+    },
+    {
+     "fault": "F14",
+     "score": 0.3310769392588553,
+     "similarity": 0.3310769392588553
+    },
+    {
+     "fault": "F02",
+     "score": 0.3259036262487196,
+     "similarity": 0.3259036262487196
+    },
+    {
+     "fault": "F05",
+     "score": 0.3236486595982919,
+     "similarity": 0.3236486595982919
+    },
+    {
+     "fault": "F08",
+     "score": 0.31564606495635084,
+     "similarity": 0.31564606495635084
+    },
+    {
+     "fault": "F16",
+     "score": 0.20749851173411016,
+     "similarity": 0.20749851173411016
+    }
+   ],
+   "guides": []
+  },
+  {
+   "id": "T23",
+   "fault": "F07",
+   "category": "solar_kit",
+   "query": "Home system battery is flat a couple of hours after sunset",
+   "ms": 2767,
+   "memory": [
+    {
+     "fault": "F07",
+     "score": 0.58805429315714,
+     "similarity": 0.58805429315714
+    },
+    {
+     "fault": "F01",
+     "score": 0.5072361363390174,
+     "similarity": 0.5072361363390174
+    },
+    {
+     "fault": "F08",
+     "score": 0.4556623782208129,
+     "similarity": 0.4556623782208129
+    },
+    {
+     "fault": "F04",
+     "score": 0.42424126038189036,
+     "similarity": 0.42424126038189036
+    },
+    {
+     "fault": "F12",
+     "score": 0.41709022367146176,
+     "similarity": 0.41709022367146176
+    },
+    {
+     "fault": "F06",
+     "score": 0.40744258624602203,
+     "similarity": 0.40744258624602203
+    },
+    {
+     "fault": "F09",
+     "score": 0.406633029289039,
+     "similarity": 0.406633029289039
+    },
+    {
+     "fault": "F05",
+     "score": 0.4053735431207185,
+     "similarity": 0.4053735431207185
+    },
+    {
+     "fault": "F11",
+     "score": 0.39961778268073334,
+     "similarity": 0.39961778268073334
+    },
+    {
+     "fault": "F10",
+     "score": 0.3938581832145275,
+     "similarity": 0.3938581832145275
+    },
+    {
+     "fault": "F02",
+     "score": 0.3928393056207624,
+     "similarity": 0.3928393056207624
+    },
+    {
+     "fault": "F15",
+     "score": 0.3866945521758307,
+     "similarity": 0.3866945521758307
+    },
+    {
+     "fault": "F03",
+     "score": 0.3477768908463721,
+     "similarity": 0.3477768908463721
+    },
+    {
+     "fault": "F13",
+     "score": 0.3016912874458084,
+     "similarity": 0.3016912874458084
+    },
+    {
+     "fault": "F14",
+     "score": 0.244783389534451,
+     "similarity": 0.244783389534451
+    },
+    {
+     "fault": "F16",
+     "score": 0.14255083787456324,
+     "similarity": 0.14255083787456324
+    }
+   ],
+   "guides": [
+    {
+     "section": "Section: Solar home kit: fault-finding sheet > Lights stop early in the evening [solar_kit]",
+     "distance": 0.30523959411326673,
+     "rerank": 0.0006040506896470874,
+     "match": "hybrid"
+    }
+   ]
+  },
+  {
+   "id": "T24",
+   "fault": "F15",
+   "category": "phone",
+   "query": "Battery reading jumps from 60 to 15 and the phone dies",
+   "ms": 2893,
+   "memory": [
+    {
+     "fault": "F15",
+     "score": 0.5562178975238109,
+     "similarity": 0.5562178975238109
+    },
+    {
+     "fault": "F14",
+     "score": 0.4080458329281913,
+     "similarity": 0.4080458329281913
+    },
+    {
+     "fault": "F11",
+     "score": 0.3713980566187367,
+     "similarity": 0.3713980566187367
+    },
+    {
+     "fault": "F04",
+     "score": 0.36887379304626633,
+     "similarity": 0.36887379304626633
+    },
+    {
+     "fault": "F12",
+     "score": 0.3646189817339289,
+     "similarity": 0.3646189817339289
+    },
+    {
+     "fault": "F01",
+     "score": 0.3611044958854974,
+     "similarity": 0.3611044958854974
+    },
+    {
+     "fault": "F07",
+     "score": 0.35896970480265666,
+     "similarity": 0.35896970480265666
+    },
+    {
+     "fault": "F10",
+     "score": 0.34786908486984935,
+     "similarity": 0.34786908486984935
+    },
+    {
+     "fault": "F16",
+     "score": 0.32578412997851425,
+     "similarity": 0.32578412997851425
+    },
+    {
+     "fault": "F02",
+     "score": 0.317913505421068,
+     "similarity": 0.317913505421068
+    },
+    {
+     "fault": "F05",
+     "score": 0.3132792582982319,
+     "similarity": 0.3132792582982319
+    },
+    {
+     "fault": "F13",
+     "score": 0.30535379969813425,
+     "similarity": 0.30535379969813425
+    },
+    {
+     "fault": "F08",
+     "score": 0.295773510693637,
+     "similarity": 0.295773510693637
+    },
+    {
+     "fault": "F06",
+     "score": 0.28789181519296014,
+     "similarity": 0.28789181519296014
+    },
+    {
+     "fault": "F09",
+     "score": 0.279851946916555,
+     "similarity": 0.279851946916555
+    },
+    {
+     "fault": "F03",
+     "score": 0.25573429753653854,
+     "similarity": 0.25573429753653854
+    }
+   ],
+   "guides": [
+    {
+     "section": "Section: Phone charging, battery and sound: fault-finding sheet > Shuts down with charge left [phone]",
+     "distance": 0.31608119348142194,
+     "rerank": 0.976749272821096,
+     "match": "hybrid"
+    }
+   ]
+  },
+  {
+   "id": "T25",
+   "fault": "F08",
+   "category": "solar_kit",
+   "query": "Control box shows no sun input, panel looks clean and unbroken",
+   "ms": 2950,
+   "memory": [
+    {
+     "fault": "F08",
+     "score": 0.5124291237951889,
+     "similarity": 0.5124291237951889
+    },
+    {
+     "fault": "F03",
+     "score": 0.4493408995306062,
+     "similarity": 0.4493408995306062
+    },
+    {
+     "fault": "F06",
+     "score": 0.4286206557785739,
+     "similarity": 0.4286206557785739
+    },
+    {
+     "fault": "F04",
+     "score": 0.4201423260716819,
+     "similarity": 0.4201423260716819
+    },
+    {
+     "fault": "F11",
+     "score": 0.414670642418393,
+     "similarity": 0.414670642418393
+    },
+    {
+     "fault": "F05",
+     "score": 0.4133033627578271,
+     "similarity": 0.4133033627578271
+    },
+    {
+     "fault": "F12",
+     "score": 0.4081442270297633,
+     "similarity": 0.4081442270297633
+    },
+    {
+     "fault": "F07",
+     "score": 0.3961372206467473,
+     "similarity": 0.3961372206467473
+    },
+    {
+     "fault": "F02",
+     "score": 0.38193373565883826,
+     "similarity": 0.38193373565883826
+    },
+    {
+     "fault": "F09",
+     "score": 0.36001185179076367,
+     "similarity": 0.36001185179076367
+    },
+    {
+     "fault": "F13",
+     "score": 0.3492101455718075,
+     "similarity": 0.3492101455718075
+    },
+    {
+     "fault": "F10",
+     "score": 0.3394283803528655,
+     "similarity": 0.3394283803528655
+    },
+    {
+     "fault": "F01",
+     "score": 0.2948518786434706,
+     "similarity": 0.2948518786434706
+    },
+    {
+     "fault": "F15",
+     "score": 0.2640717443339071,
+     "similarity": 0.2640717443339071
+    },
+    {
+     "fault": "F14",
+     "score": 0.2491998999509356,
+     "similarity": 0.2491998999509356
+    },
+    {
+     "fault": "F16",
+     "score": 0.19977592152701407,
+     "similarity": 0.19977592152701407
+    }
+   ],
+   "guides": [
+    {
+     "section": "Section: Solar home kit: fault-finding sheet > Panel gives no charge [solar_kit]",
+     "distance": 0.3651055435416658,
+     "rerank": 0.014314999029396301,
+     "match": "hybrid"
+    }
+   ]
+  },
+  {
+   "id": "T26",
+   "fault": "F04",
+   "category": "solar_lamp",
+   "query": "Torch cuts out when you knock it, comes back when you tap it",
+   "ms": 2530,
+   "memory": [
+    {
+     "fault": "F15",
+     "score": 0.3516982185947952,
+     "similarity": 0.3516982185947952
+    },
+    {
+     "fault": "F14",
+     "score": 0.34937834249063826,
+     "similarity": 0.34937834249063826
+    },
+    {
+     "fault": "F03",
+     "score": 0.3427141824770974,
+     "similarity": 0.3427141824770974
+    },
+    {
+     "fault": "F04",
+     "score": 0.3238226230227206,
+     "similarity": 0.3238226230227206
+    },
+    {
+     "fault": "F06",
+     "score": 0.3132984513370085,
+     "similarity": 0.3132984513370085
+    },
+    {
+     "fault": "F02",
+     "score": 0.2826775214139565,
+     "similarity": 0.2826775214139565
+    },
+    {
+     "fault": "F07",
+     "score": 0.26370698841410856,
+     "similarity": 0.26370698841410856
+    },
+    {
+     "fault": "F09",
+     "score": 0.26124216418053625,
+     "similarity": 0.26124216418053625
+    },
+    {
+     "fault": "F05",
+     "score": 0.25818387941837795,
+     "similarity": 0.25818387941837795
+    },
+    {
+     "fault": "F16",
+     "score": 0.2578472546883154,
+     "similarity": 0.2578472546883154
+    },
+    {
+     "fault": "F01",
+     "score": 0.25427469227029575,
+     "similarity": 0.25427469227029575
+    },
+    {
+     "fault": "F11",
+     "score": 0.25347255169664396,
+     "similarity": 0.25347255169664396
+    },
+    {
+     "fault": "F12",
+     "score": 0.24678877237848662,
+     "similarity": 0.24678877237848662
+    },
+    {
+     "fault": "F10",
+     "score": 0.23754216370941328,
+     "similarity": 0.23754216370941328
+    },
+    {
+     "fault": "F08",
+     "score": 0.22061680381824988,
+     "similarity": 0.22061680381824988
+    },
+    {
+     "fault": "F13",
+     "score": 0.17457891936989778,
+     "similarity": 0.17457891936989778
+    }
+   ],
+   "guides": []
+  },
+  {
+   "id": "T27",
+   "fault": "F12",
+   "category": "inverter",
+   "query": "Nothing on the screen of the inverter after someone connected the leads the wrong way round",
+   "ms": 2788,
+   "memory": [
+    {
+     "fault": "F12",
+     "score": 0.5645189223723404,
+     "similarity": 0.5645189223723404
+    },
+    {
+     "fault": "F11",
+     "score": 0.5151961713642419,
+     "similarity": 0.5151961713642419
+    },
+    {
+     "fault": "F13",
+     "score": 0.4373138634239422,
+     "similarity": 0.4373138634239422
+    },
+    {
+     "fault": "F08",
+     "score": 0.4023552194881954,
+     "similarity": 0.4023552194881954
+    },
+    {
+     "fault": "F04",
+     "score": 0.38991926315976844,
+     "similarity": 0.38991926315976844
+    },
+    {
+     "fault": "F06",
+     "score": 0.3568753908742147,
+     "similarity": 0.3568753908742147
+    },
+    {
+     "fault": "F02",
+     "score": 0.34764174714379215,
+     "similarity": 0.34764174714379215
+    },
+    {
+     "fault": "F07",
+     "score": 0.3453007099817311,
+     "similarity": 0.3453007099817311
+    },
+    {
+     "fault": "F09",
+     "score": 0.342650376184194,
+     "similarity": 0.342650376184194
+    },
+    {
+     "fault": "F03",
+     "score": 0.34078517545376164,
+     "similarity": 0.34078517545376164
+    },
+    {
+     "fault": "F05",
+     "score": 0.3244248051565498,
+     "similarity": 0.3244248051565498
+    },
+    {
+     "fault": "F10",
+     "score": 0.31146173196769156,
+     "similarity": 0.31146173196769156
+    },
+    {
+     "fault": "F14",
+     "score": 0.3073999924857518,
+     "similarity": 0.3073999924857518
+    },
+    {
+     "fault": "F15",
+     "score": 0.27458073202071476,
+     "similarity": 0.27458073202071476
+    },
+    {
+     "fault": "F01",
+     "score": 0.24504216147382152,
+     "similarity": 0.24504216147382152
+    },
+    {
+     "fault": "F16",
+     "score": 0.1810587685842988,
+     "similarity": 0.1810587685842988
+    }
+   ],
+   "guides": [
+    {
+     "section": "Section: Small inverter, battery side only: fault-finding sheet > Before you open it [inverter]",
+     "distance": 0.3923749834750073,
+     "rerank": 0.0030607835742809666,
+     "match": "hybrid"
+    },
+    {
+     "section": "Section: Small inverter, battery side only: fault-finding sheet > Beeps and shuts down with a load [inverter]",
+     "distance": 0.3997602752447027,
+     "rerank": 0.0029808995132275706,
+     "match": "hybrid"
+    }
+   ]
+  },
+  {
+   "id": "T28",
+   "fault": "F16",
+   "category": "phone",
+   "query": "Caller's voice is very faint in the earpiece",
+   "ms": 2725,
+   "memory": [
+    {
+     "fault": "F16",
+     "score": 0.533447675899047,
+     "similarity": 0.533447675899047
+    },
+    {
+     "fault": "F14",
+     "score": 0.288078870642846,
+     "similarity": 0.288078870642846
+    },
+    {
+     "fault": "F15",
+     "score": 0.2841594085560071,
+     "similarity": 0.2841594085560071
+    },
+    {
+     "fault": "F03",
+     "score": 0.2165905695536896,
+     "similarity": 0.2165905695536896
+    },
+    {
+     "fault": "F05",
+     "score": 0.2148495220675054,
+     "similarity": 0.2148495220675054
+    },
+    {
+     "fault": "F10",
+     "score": 0.20773995500910125,
+     "similarity": 0.20773995500910125
+    },
+    {
+     "fault": "F06",
+     "score": 0.206384854312476,
+     "similarity": 0.206384854312476
+    },
+    {
+     "fault": "F11",
+     "score": 0.2055359665216422,
+     "similarity": 0.2055359665216422
+    },
+    {
+     "fault": "F04",
+     "score": 0.20018524243954183,
+     "similarity": 0.20018524243954183
+    },
+    {
+     "fault": "F01",
+     "score": 0.1962130583777909,
+     "similarity": 0.1962130583777909
+    },
+    {
+     "fault": "F02",
+     "score": 0.19579044732734419,
+     "similarity": 0.19579044732734419
+    },
+    {
+     "fault": "F09",
+     "score": 0.1935184350063286,
+     "similarity": 0.1935184350063286
+    },
+    {
+     "fault": "F08",
+     "score": 0.18191019731335034,
+     "similarity": 0.18191019731335034
+    },
+    {
+     "fault": "F07",
+     "score": 0.15838183552387353,
+     "similarity": 0.15838183552387353
+    },
+    {
+     "fault": "F12",
+     "score": 0.1447141388766675,
+     "similarity": 0.1447141388766675
+    },
+    {
+     "fault": "F13",
+     "score": 0.1438130321191119,
+     "similarity": 0.1438130321191119
+    }
+   ],
+   "guides": [
+    {
+     "section": "Section: Phone charging, battery and sound: fault-finding sheet > Quiet or silent earpiece [phone]",
+     "distance": 0.45601674067991615,
+     "rerank": 0.0034378146249900623,
+     "match": "hybrid"
+    }
+   ]
+  },
+  {
+   "id": "T29",
+   "fault": "F09",
+   "category": "solar_kit",
+   "query": "Kitchen bulb on the solar system is dead but swapping the bulb didn't help",
+   "ms": 2856,
+   "memory": [
+    {
+     "fault": "F03",
+     "score": 0.551752213459304,
+     "similarity": 0.551752213459304
+    },
+    {
+     "fault": "F05",
+     "score": 0.5266664930369953,
+     "similarity": 0.5266664930369953
+    },
+    {
+     "fault": "F04",
+     "score": 0.5227788088983795,
+     "similarity": 0.5227788088983795
+    },
+    {
+     "fault": "F07",
+     "score": 0.5062449833226907,
+     "similarity": 0.5062449833226907
+    },
+    {
+     "fault": "F09",
+     "score": 0.4958002826939891,
+     "similarity": 0.4958002826939891
+    },
+    {
+     "fault": "F06",
+     "score": 0.4840153964291737,
+     "similarity": 0.4840153964291737
+    },
+    {
+     "fault": "F01",
+     "score": 0.47542343386535135,
+     "similarity": 0.47542343386535135
+    },
+    {
+     "fault": "F02",
+     "score": 0.4744916158273803,
+     "similarity": 0.4744916158273803
+    },
+    {
+     "fault": "F12",
+     "score": 0.46434204562603687,
+     "similarity": 0.46434204562603687
+    },
+    {
+     "fault": "F08",
+     "score": 0.4471795386516043,
+     "similarity": 0.4471795386516043
+    },
+    {
+     "fault": "F10",
+     "score": 0.439956176778469,
+     "similarity": 0.439956176778469
+    },
+    {
+     "fault": "F11",
+     "score": 0.3928498108966112,
+     "similarity": 0.3928498108966112
+    },
+    {
+     "fault": "F13",
+     "score": 0.3369306487183443,
+     "similarity": 0.3369306487183443
+    },
+    {
+     "fault": "F15",
+     "score": 0.3021749733853645,
+     "similarity": 0.3021749733853645
+    },
+    {
+     "fault": "F14",
+     "score": 0.23547126288058862,
+     "similarity": 0.23547126288058862
+    },
+    {
+     "fault": "F16",
+     "score": 0.17375962461183192,
+     "similarity": 0.17375962461183192
+    }
+   ],
+   "guides": [
+    {
+     "section": "Section: Solar home kit: fault-finding sheet > One lamp stays off [solar_kit]",
+     "distance": 0.458051836567961,
+     "rerank": 0.005653270281229522,
+     "match": "hybrid"
+    }
+   ]
+  },
+  {
+   "id": "T30",
+   "fault": "F05",
+   "category": "solar_lamp",
+   "query": "Weak light even when full, half of the LEDs look dark",
+   "ms": 2863,
+   "memory": [
+    {
+     "fault": "F05",
+     "score": 0.4376538480378749,
+     "similarity": 0.4376538480378749
+    },
+    {
+     "fault": "F01",
+     "score": 0.4265594653798347,
+     "similarity": 0.4265594653798347
+    },
+    {
+     "fault": "F03",
+     "score": 0.39738842134019325,
+     "similarity": 0.39738842134019325
+    },
+    {
+     "fault": "F04",
+     "score": 0.3953093636830195,
+     "similarity": 0.3953093636830195
+    },
+    {
+     "fault": "F09",
+     "score": 0.39361533196236276,
+     "similarity": 0.39361533196236276
+    },
+    {
+     "fault": "F07",
+     "score": 0.3825896373335629,
+     "similarity": 0.3825896373335629
+    },
+    {
+     "fault": "F06",
+     "score": 0.37960604346335747,
+     "similarity": 0.37960604346335747
+    },
+    {
+     "fault": "F02",
+     "score": 0.35926165613741423,
+     "similarity": 0.35926165613741423
+    },
+    {
+     "fault": "F12",
+     "score": 0.3113814302185507,
+     "similarity": 0.3113814302185507
+    },
+    {
+     "fault": "F08",
+     "score": 0.2994665796923226,
+     "similarity": 0.2994665796923226
+    },
+    {
+     "fault": "F10",
+     "score": 0.2922720230844268,
+     "similarity": 0.2922720230844268
+    },
+    {
+     "fault": "F11",
+     "score": 0.28883536485655736,
+     "similarity": 0.28883536485655736
+    },
+    {
+     "fault": "F15",
+     "score": 0.27832918860536604,
+     "similarity": 0.27832918860536604
+    },
+    {
+     "fault": "F13",
+     "score": 0.22784986746397728,
+     "similarity": 0.22784986746397728
+    },
+    {
+     "fault": "F14",
+     "score": 0.21036152919365092,
+     "similarity": 0.21036152919365092
+    },
+    {
+     "fault": "F16",
+     "score": 0.17675180130922752,
+     "similarity": 0.17675180130922752
+    }
+   ],
+   "guides": []
+  },
+  {
+   "id": "T31",
+   "fault": "F13",
+   "category": "inverter",
+   "query": "Overheats and turns itself off, no air coming out of the vents",
+   "ms": 2897,
+   "memory": [
+    {
+     "fault": "F13",
+     "score": 0.47949610074154037,
+     "similarity": 0.47949610074154037
+    },
+    {
+     "fault": "F15",
+     "score": 0.34380022225640716,
+     "similarity": 0.34380022225640716
+    },
+    {
+     "fault": "F11",
+     "score": 0.3380225684141156,
+     "similarity": 0.3380225684141156
+    },
+    {
+     "fault": "F12",
+     "score": 0.29484909354349664,
+     "similarity": 0.29484909354349664
+    },
+    {
+     "fault": "F04",
+     "score": 0.28142537796139144,
+     "similarity": 0.28142537796139144
+    },
+    {
+     "fault": "F14",
+     "score": 0.27652938490275614,
+     "similarity": 0.27652938490275614
+    },
+    {
+     "fault": "F03",
+     "score": 0.27139484448400275,
+     "similarity": 0.27139484448400275
+    },
+    {
+     "fault": "F05",
+     "score": 0.26775479844936156,
+     "similarity": 0.26775479844936156
+    },
+    {
+     "fault": "F16",
+     "score": 0.2593466724854353,
+     "similarity": 0.2593466724854353
+    },
+    {
+     "fault": "F07",
+     "score": 0.2535731961637141,
+     "similarity": 0.2535731961637141
+    },
+    {
+     "fault": "F06",
+     "score": 0.25267136440403015,
+     "similarity": 0.25267136440403015
+    },
+    {
+     "fault": "F02",
+     "score": 0.24802378617960075,
+     "similarity": 0.24802378617960075
+    },
+    {
+     "fault": "F09",
+     "score": 0.23450397269615442,
+     "similarity": 0.23450397269615442
+    },
+    {
+     "fault": "F08",
+     "score": 0.23110061750251998,
+     "similarity": 0.23110061750251998
+    },
+    {
+     "fault": "F10",
+     "score": 0.22849991579677087,
+     "similarity": 0.22849991579677087
+    },
+    {
+     "fault": "F01",
+     "score": 0.20810066423026652,
+     "similarity": 0.20810066423026652
+    }
+   ],
+   "guides": [
+    {
+     "section": "Section: Small inverter, battery side only: fault-finding sheet > Overheats and stops [inverter]",
+     "distance": 0.42815352968935116,
+     "rerank": 0.4910483212714036,
+     "match": "hybrid"
+    }
+   ]
+  },
+  {
+   "id": "T32",
+   "fault": "F10",
+   "category": "solar_kit",
+   "query": "Phones don't charge from the box any more but the lights are fine",
+   "ms": 2526,
+   "memory": [
+    {
+     "fault": "F14",
+     "score": 0.5105900351754311,
+     "similarity": 0.5105900351754311
+    },
+    {
+     "fault": "F02",
+     "score": 0.47130711208933374,
+     "similarity": 0.47130711208933374
+    },
+    {
+     "fault": "F10",
+     "score": 0.4611382913465918,
+     "similarity": 0.4611382913465918
+    },
+    {
+     "fault": "F15",
+     "score": 0.4430840998068313,
+     "similarity": 0.4430840998068313
+    },
+    {
+     "fault": "F06",
+     "score": 0.40649310528265037,
+     "similarity": 0.40649310528265037
+    },
+    {
+     "fault": "F01",
+     "score": 0.3852334949023324,
+     "similarity": 0.3852334949023324
+    },
+    {
+     "fault": "F08",
+     "score": 0.3764023860966914,
+     "similarity": 0.3764023860966914
+    },
+    {
+     "fault": "F04",
+     "score": 0.3679207859046628,
+     "similarity": 0.3679207859046628
+    },
+    {
+     "fault": "F09",
+     "score": 0.36352250214210935,
+     "similarity": 0.36352250214210935
+    },
+    {
+     "fault": "F12",
+     "score": 0.35964833218666603,
+     "similarity": 0.35964833218666603
+    },
+    {
+     "fault": "F07",
+     "score": 0.3517158318441209,
+     "similarity": 0.3517158318441209
+    },
+    {
+     "fault": "F11",
+     "score": 0.34138545734210823,
+     "similarity": 0.34138545734210823
+    },
+    {
+     "fault": "F05",
+     "score": 0.3331894939711586,
+     "similarity": 0.3331894939711586
+    },
+    {
+     "fault": "F16",
+     "score": 0.32522164395264674,
+     "similarity": 0.32522164395264674
+    },
+    {
+     "fault": "F03",
+     "score": 0.31765641764267416,
+     "similarity": 0.31765641764267416
+    },
+    {
+     "fault": "F13",
+     "score": 0.21945069915316084,
+     "similarity": 0.21945069915316084
+    }
+   ],
+   "guides": [
+    {
+     "section": "Section: Solar home kit: fault-finding sheet > USB port does not charge phones [solar_kit]",
+     "distance": 0.48530853959209486,
+     "rerank": 0.054993367513658735,
+     "match": "hybrid"
+    },
+    {
+     "section": "Section: Phone charging, battery and sound: fault-finding sheet > Charges only at an angle [phone]",
+     "distance": 0.42807275327366556,
+     "rerank": 0.04820821136737605,
+     "match": "hybrid"
+    }
+   ]
+  },
+  {
+   "id": "T33",
+   "fault": "F01",
+   "category": "solar_lamp",
+   "query": "Fully charged in the morning but dead before supper is finished",
+   "ms": 2673,
+   "memory": [
+    {
+     "fault": "F07",
+     "score": 0.4600010089858353,
+     "similarity": 0.4600010089858353
+    },
+    {
+     "fault": "F01",
+     "score": 0.43975477755682535,
+     "similarity": 0.43975477755682535
+    },
+    {
+     "fault": "F15",
+     "score": 0.3755464504026944,
+     "similarity": 0.3755464504026944
+    },
+    {
+     "fault": "F08",
+     "score": 0.36903948120974484,
+     "similarity": 0.36903948120974484
+    },
+    {
+     "fault": "F12",
+     "score": 0.36140603189748643,
+     "similarity": 0.36140603189748643
+    },
+    {
+     "fault": "F02",
+     "score": 0.33401714238239044,
+     "similarity": 0.33401714238239044
+    },
+    {
+     "fault": "F04",
+     "score": 0.33306564849602205,
+     "similarity": 0.33306564849602205
+    },
+    {
+     "fault": "F05",
+     "score": 0.31634058835320555,
+     "similarity": 0.31634058835320555
+    },
+    {
+     "fault": "F11",
+     "score": 0.3147749778188529,
+     "similarity": 0.3147749778188529
+    },
+    {
+     "fault": "F14",
+     "score": 0.30798887000508035,
+     "similarity": 0.30798887000508035
+    },
+    {
+     "fault": "F06",
+     "score": 0.3065085367925241,
+     "similarity": 0.3065085367925241
+    },
+    {
+     "fault": "F10",
+     "score": 0.2948561795492908,
+     "similarity": 0.2948561795492908
+    },
+    {
+     "fault": "F09",
+     "score": 0.2851652366974353,
+     "similarity": 0.2851652366974353
+    },
+    {
+     "fault": "F03",
+     "score": 0.2773967154609085,
+     "similarity": 0.2773967154609085
+    },
+    {
+     "fault": "F13",
+     "score": 0.21507150274282716,
+     "similarity": 0.21507150274282716
+    },
+    {
+     "fault": "F16",
+     "score": 0.1689061734090468,
+     "similarity": 0.1689061734090468
+    }
+   ],
+   "guides": []
+  },
+  {
+   "id": "T34",
+   "fault": "F02",
+   "category": "solar_lamp",
+   "query": "Charging lead has to be wiggled, mostly it takes no charge at all",
+   "ms": 2496,
+   "memory": [
+    {
+     "fault": "F14",
+     "score": 0.4573094591977195,
+     "similarity": 0.4573094591977195
+    },
+    {
+     "fault": "F02",
+     "score": 0.40683343437794817,
+     "similarity": 0.40683343437794817
+    },
+    {
+     "fault": "F04",
+     "score": 0.3900071874127029,
+     "similarity": 0.3900071874127029
+    },
+    {
+     "fault": "F08",
+     "score": 0.3772247205849576,
+     "similarity": 0.3772247205849576
+    },
+    {
+     "fault": "F10",
+     "score": 0.34628445564370236,
+     "similarity": 0.34628445564370236
+    },
+    {
+     "fault": "F15",
+     "score": 0.3415764744086365,
+     "similarity": 0.3415764744086365
+    },
+    {
+     "fault": "F12",
+     "score": 0.32563956184794385,
+     "similarity": 0.32563956184794385
+    },
+    {
+     "fault": "F11",
+     "score": 0.31350832322792666,
+     "similarity": 0.31350832322792666
+    },
+    {
+     "fault": "F03",
+     "score": 0.31277858731756825,
+     "similarity": 0.31277858731756825
+    },
+    {
+     "fault": "F01",
+     "score": 0.2980291502989738,
+     "similarity": 0.2980291502989738
+    },
+    {
+     "fault": "F06",
+     "score": 0.2941439451625416,
+     "similarity": 0.2941439451625416
+    },
+    {
+     "fault": "F09",
+     "score": 0.2864390285182705,
+     "similarity": 0.2864390285182705
+    },
+    {
+     "fault": "F05",
+     "score": 0.2825218590560412,
+     "similarity": 0.2825218590560412
+    },
+    {
+     "fault": "F16",
+     "score": 0.2612755893528099,
+     "similarity": 0.2612755893528099
+    },
+    {
+     "fault": "F07",
+     "score": 0.2588148254605328,
+     "similarity": 0.2588148254605328
+    },
+    {
+     "fault": "F13",
+     "score": 0.19627218243470212,
+     "similarity": 0.19627218243470212
+    }
+   ],
+   "guides": [
+    {
+     "section": "Section: Phone charging, battery and sound: fault-finding sheet > Charges only at an angle [phone]",
+     "distance": 0.49772484294963204,
+     "rerank": 0.000324154510523588,
+     "match": "hybrid"
+    }
+   ]
+  },
+  {
+   "id": "T35",
+   "fault": "F11",
+   "category": "inverter",
+   "query": "Runs lights fine but trips with a buzzer on anything bigger",
+   "ms": 2599,
+   "memory": [
+    {
+     "fault": "F11",
+     "score": 0.4008617407052686,
+     "similarity": 0.4008617407052686
+    },
+    {
+     "fault": "F04",
+     "score": 0.3990614736060776,
+     "similarity": 0.3990614736060776
+    },
+    {
+     "fault": "F05",
+     "score": 0.3967524906835407,
+     "similarity": 0.3967524906835407
+    },
+    {
+     "fault": "F07",
+     "score": 0.38925776408813306,
+     "similarity": 0.38925776408813306
+    },
+    {
+     "fault": "F12",
+     "score": 0.37057285991938993,
+     "similarity": 0.37057285991938993
+    },
+    {
+     "fault": "F03",
+     "score": 0.36945654559918695,
+     "similarity": 0.36945654559918695
+    },
+    {
+     "fault": "F09",
+     "score": 0.36204519546905867,
+     "similarity": 0.36204519546905867
+    },
+    {
+     "fault": "F06",
+     "score": 0.3485094249371292,
+     "similarity": 0.3485094249371292
+    },
+    {
+     "fault": "F01",
+     "score": 0.3226222326631405,
+     "similarity": 0.3226222326631405
+    },
+    {
+     "fault": "F02",
+     "score": 0.3217865670225487,
+     "similarity": 0.3217865670225487
+    },
+    {
+     "fault": "F13",
+     "score": 0.31613560158650034,
+     "similarity": 0.31613560158650034
+    },
+    {
+     "fault": "F08",
+     "score": 0.307223254960342,
+     "similarity": 0.307223254960342
+    },
+    {
+     "fault": "F10",
+     "score": 0.2654767046017279,
+     "similarity": 0.2654767046017279
+    },
+    {
+     "fault": "F15",
+     "score": 0.25962678396348005,
+     "similarity": 0.25962678396348005
+    },
+    {
+     "fault": "F14",
+     "score": 0.21462927984704616,
+     "similarity": 0.21462927984704616
+    },
+    {
+     "fault": "F16",
+     "score": 0.19640087728715538,
+     "similarity": 0.19640087728715538
+    }
+   ],
+   "guides": []
+  },
+  {
+   "id": "T36",
+   "fault": "F06",
+   "category": "solar_lamp",
+   "query": "Water got inside the lantern, now it won't turn on",
+   "ms": 2605,
+   "memory": [
+    {
+     "fault": "F06",
+     "score": 0.5228489223301942,
+     "similarity": 0.5228489223301942
+    },
+    {
+     "fault": "F03",
+     "score": 0.44734925058959085,
+     "similarity": 0.44734925058959085
+    },
+    {
+     "fault": "F02",
+     "score": 0.43786664192581415,
+     "similarity": 0.43786664192581415
+    },
+    {
+     "fault": "F04",
+     "score": 0.4187849431300339,
+     "similarity": 0.4187849431300339
+    },
+    {
+     "fault": "F01",
+     "score": 0.4030189287334818,
+     "similarity": 0.4030189287334818
+    },
+    {
+     "fault": "F09",
+     "score": 0.4012645439903606,
+     "similarity": 0.4012645439903606
+    },
+    {
+     "fault": "F12",
+     "score": 0.3811988335068084,
+     "similarity": 0.3811988335068084
+    },
+    {
+     "fault": "F05",
+     "score": 0.378354428874919,
+     "similarity": 0.378354428874919
+    },
+    {
+     "fault": "F11",
+     "score": 0.3569242264829171,
+     "similarity": 0.3569242264829171
+    },
+    {
+     "fault": "F10",
+     "score": 0.3546463752509108,
+     "similarity": 0.3546463752509108
+    },
+    {
+     "fault": "F07",
+     "score": 0.3349660727241037,
+     "similarity": 0.3349660727241037
+    },
+    {
+     "fault": "F15",
+     "score": 0.32799432114640903,
+     "similarity": 0.32799432114640903
+    },
+    {
+     "fault": "F08",
+     "score": 0.32577871299753114,
+     "similarity": 0.32577871299753114
+    },
+    {
+     "fault": "F13",
+     "score": 0.32295421697618354,
+     "similarity": 0.32295421697618354
+    },
+    {
+     "fault": "F14",
+     "score": 0.310537129970754,
+     "similarity": 0.310537129970754
+    },
+    {
+     "fault": "F16",
+     "score": 0.2432752027880617,
+     "similarity": 0.2432752027880617
+    }
+   ],
+   "guides": [
+    {
+     "section": "Section: Small solar lamp: fault-finding sheet > Lamp got wet [solar_lamp]",
+     "distance": 0.42679843615122925,
+     "rerank": 0.0001415450436093785,
+     "match": "semantic"
+    }
+   ]
+  },
+  {
+   "id": "T37",
+   "fault": "F14",
+   "category": "phone",
+   "query": "Cable falls out of the phone and it stops charging",
+   "ms": 2669,
+   "memory": [
+    {
+     "fault": "F14",
+     "score": 0.5726355793761589,
+     "similarity": 0.5726355793761589
+    },
+    {
+     "fault": "F15",
+     "score": 0.3989296586405289,
+     "similarity": 0.3989296586405289
+    },
+    {
+     "fault": "F10",
+     "score": 0.36538716531979687,
+     "similarity": 0.36538716531979687
+    },
+    {
+     "fault": "F02",
+     "score": 0.3625957197151861,
+     "similarity": 0.3625957197151861
+    },
+    {
+     "fault": "F16",
+     "score": 0.34342350174285663,
+     "similarity": 0.34342350174285663
+    },
+    {
+     "fault": "F09",
+     "score": 0.3255374012678518,
+     "similarity": 0.3255374012678518
+    },
+    {
+     "fault": "F11",
+     "score": 0.31782949735507215,
+     "similarity": 0.31782949735507215
+    },
+    {
+     "fault": "F06",
+     "score": 0.305856718446726,
+     "similarity": 0.305856718446726
+    },
+    {
+     "fault": "F08",
+     "score": 0.3010607866940096,
+     "similarity": 0.3010607866940096
+    },
+    {
+     "fault": "F04",
+     "score": 0.28426962551410395,
+     "similarity": 0.28426962551410395
+    },
+    {
+     "fault": "F12",
+     "score": 0.26975199585971843,
+     "similarity": 0.26975199585971843
+    },
+    {
+     "fault": "F01",
+     "score": 0.2539497692828885,
+     "similarity": 0.2539497692828885
+    },
+    {
+     "fault": "F07",
+     "score": 0.2166106275478502,
+     "similarity": 0.2166106275478502
+    },
+    {
+     "fault": "F13",
+     "score": 0.20381480780645123,
+     "similarity": 0.20381480780645123
+    },
+    {
+     "fault": "F03",
+     "score": 0.19790876190536832,
+     "similarity": 0.19790876190536832
+    },
+    {
+     "fault": "F05",
+     "score": 0.19292656407732345,
+     "similarity": 0.19292656407732345
+    }
+   ],
+   "guides": [
+    {
+     "section": "Section: Phone charging, battery and sound: fault-finding sheet > Charges only at an angle [phone]",
+     "distance": 0.30662170329098126,
+     "rerank": 0.9109191053569893,
+     "match": "hybrid"
+    }
+   ]
+  },
+  {
+   "id": "T38",
+   "fault": "F08",
+   "category": "solar_kit",
+   "query": "Kit battery never fills up, tested with another panel cable and it charged",
+   "ms": 2866,
+   "memory": [
+    {
+     "fault": "F08",
+     "score": 0.5693019026148133,
+     "similarity": 0.5693019026148133
+    },
+    {
+     "fault": "F02",
+     "score": 0.4797389527302285,
+     "similarity": 0.4797389527302285
+    },
+    {
+     "fault": "F07",
+     "score": 0.4284676492311901,
+     "similarity": 0.4284676492311901
+    },
+    {
+     "fault": "F10",
+     "score": 0.4240560859103857,
+     "similarity": 0.4240560859103857
+    },
+    {
+     "fault": "F01",
+     "score": 0.42228283958353385,
+     "similarity": 0.42228283958353385
+    },
+    {
+     "fault": "F12",
+     "score": 0.4221141145062859,
+     "similarity": 0.4221141145062859
+    },
+    {
+     "fault": "F04",
+     "score": 0.4059109205913749,
+     "similarity": 0.4059109205913749
+    },
+    {
+     "fault": "F14",
+     "score": 0.40494797819458705,
+     "similarity": 0.40494797819458705
+    },
+    {
+     "fault": "F11",
+     "score": 0.404546528786486,
+     "similarity": 0.404546528786486
+    },
+    {
+     "fault": "F06",
+     "score": 0.3974228805517208,
+     "similarity": 0.3974228805517208
+    },
+    {
+     "fault": "F15",
+     "score": 0.3962935988370748,
+     "similarity": 0.3962935988370748
+    },
+    {
+     "fault": "F09",
+     "score": 0.3832890952775543,
+     "similarity": 0.3832890952775543
+    },
+    {
+     "fault": "F05",
+     "score": 0.3688105947959801,
+     "similarity": 0.3688105947959801
+    },
+    {
+     "fault": "F03",
+     "score": 0.3237746373527859,
+     "similarity": 0.3237746373527859
+    },
+    {
+     "fault": "F13",
+     "score": 0.2756308185906584,
+     "similarity": 0.2756308185906584
+    },
+    {
+     "fault": "F16",
+     "score": 0.19697953661085044,
+     "similarity": 0.19697953661085044
+    }
+   ],
+   "guides": [
+    {
+     "section": "Section: Solar home kit: fault-finding sheet > Panel gives no charge [solar_kit]",
+     "distance": 0.35754859050425014,
+     "rerank": 0.8674182284803134,
+     "match": "hybrid"
+    },
+    {
+     "section": "Section: Solar home kit: fault-finding sheet > Lights stop early in the evening [solar_kit]",
+     "distance": 0.42337462990099284,
+     "rerank": 0.41516426265207806,
+     "match": "hybrid"
+    }
+   ]
+  },
+  {
+   "id": "T39",
+   "fault": "F15",
+   "category": "phone",
+   "query": "Mobile shuts down in the cold morning with a third of the charge left",
+   "ms": 2764,
+   "memory": [
+    {
+     "fault": "F15",
+     "score": 0.439760795602711,
+     "similarity": 0.439760795602711
+    },
+    {
+     "fault": "F07",
+     "score": 0.37799380042131214,
+     "similarity": 0.37799380042131214
+    },
+    {
+     "fault": "F01",
+     "score": 0.36498860902258556,
+     "similarity": 0.36498860902258556
+    },
+    {
+     "fault": "F12",
+     "score": 0.35522047978705573,
+     "similarity": 0.35522047978705573
+    },
+    {
+     "fault": "F11",
+     "score": 0.3365068154612538,
+     "similarity": 0.3365068154612538
+    },
+    {
+     "fault": "F08",
+     "score": 0.3343157967427768,
+     "similarity": 0.3343157967427768
+    },
+    {
+     "fault": "F14",
+     "score": 0.32392906461016446,
+     "similarity": 0.32392906461016446
+    },
+    {
+     "fault": "F02",
+     "score": 0.319548010111836,
+     "similarity": 0.319548010111836
+    },
+    {
+     "fault": "F13",
+     "score": 0.31880207367488245,
+     "similarity": 0.31880207367488245
+    },
+    {
+     "fault": "F04",
+     "score": 0.3180655598841642,
+     "similarity": 0.3180655598841642
+    },
+    {
+     "fault": "F10",
+     "score": 0.3082058010508899,
+     "similarity": 0.3082058010508899
+    },
+    {
+     "fault": "F06",
+     "score": 0.2894411822568339,
+     "similarity": 0.2894411822568339
+    },
+    {
+     "fault": "F05",
+     "score": 0.2767361892383997,
+     "similarity": 0.2767361892383997
+    },
+    {
+     "fault": "F03",
+     "score": 0.2594577082388727,
+     "similarity": 0.2594577082388727
+    },
+    {
+     "fault": "F09",
+     "score": 0.25284254476833123,
+     "similarity": 0.25284254476833123
+    },
+    {
+     "fault": "F16",
+     "score": 0.23454052090529398,
+     "similarity": 0.23454052090529398
+    }
+   ],
+   "guides": [
+    {
+     "section": "Section: Phone charging, battery and sound: fault-finding sheet > Shuts down with charge left [phone]",
+     "distance": 0.4579314405304167,
+     "rerank": 0.6119140373633128,
+     "match": "hybrid"
+    }
+   ]
+  },
+  {
+   "id": "T40",
+   "fault": "F03",
+   "category": "solar_lamp",
+   "query": "Button clicks but the light doesn't change",
+   "ms": 3289,
+   "memory": [
+    {
+     "fault": "F03",
+     "score": 0.3526168226157963,
+     "similarity": 0.3526168226157963
+    },
+    {
+     "fault": "F04",
+     "score": 0.2989894710782417,
+     "similarity": 0.2989894710782417
+    },
+    {
+     "fault": "F09",
+     "score": 0.29170189852476813,
+     "similarity": 0.29170189852476813
+    },
+    {
+     "fault": "F05",
+     "score": 0.2803578568689953,
+     "similarity": 0.2803578568689953
+    },
+    {
+     "fault": "F07",
+     "score": 0.2764856517432597,
+     "similarity": 0.2764856517432597
+    },
+    {
+     "fault": "F02",
+     "score": 0.2731974690463871,
+     "similarity": 0.2731974690463871
+    },
+    {
+     "fault": "F06",
+     "score": 0.27217681273865857,
+     "similarity": 0.27217681273865857
+    },
+    {
+     "fault": "F15",
+     "score": 0.2693094868164747,
+     "similarity": 0.2693094868164747
+    },
+    {
+     "fault": "F10",
+     "score": 0.2626737206543741,
+     "similarity": 0.2626737206543741
+    },
+    {
+     "fault": "F12",
+     "score": 0.25888883262126994,
+     "similarity": 0.25888883262126994
+    },
+    {
+     "fault": "F01",
+     "score": 0.24321720565809468,
+     "similarity": 0.24321720565809468
+    },
+    {
+     "fault": "F11",
+     "score": 0.22935696872622047,
+     "similarity": 0.22935696872622047
+    },
+    {
+     "fault": "F14",
+     "score": 0.22846274828543067,
+     "similarity": 0.22846274828543067
+    },
+    {
+     "fault": "F08",
+     "score": 0.19479262067666503,
+     "similarity": 0.19479262067666503
+    },
+    {
+     "fault": "F16",
+     "score": 0.18065006294821107,
+     "similarity": 0.18065006294821107
+    },
+    {
+     "fault": "F13",
+     "score": 0.15084961149305898,
+     "similarity": 0.15084961149305898
+    }
+   ],
+   "guides": []
+  },
+  {
+   "id": "T41",
+   "fault": "F07",
+   "category": "solar_kit",
+   "query": "Lights and radio stop early every night, it's a four year old system",
+   "ms": 2731,
+   "memory": [
+    {
+     "fault": "F07",
+     "score": 0.49008933885094497,
+     "similarity": 0.49008933885094497
+    },
+    {
+     "fault": "F09",
+     "score": 0.4174043015039923,
+     "similarity": 0.4174043015039923
+    },
+    {
+     "fault": "F01",
+     "score": 0.3918536816636877,
+     "similarity": 0.3918536816636877
+    },
+    {
+     "fault": "F05",
+     "score": 0.39068282364227924,
+     "similarity": 0.39068282364227924
+    },
+    {
+     "fault": "F11",
+     "score": 0.3744662453937694,
+     "similarity": 0.3744662453937694
+    },
+    {
+     "fault": "F04",
+     "score": 0.3559506582731884,
+     "similarity": 0.3559506582731884
+    },
+    {
+     "fault": "F06",
+     "score": 0.351499512380121,
+     "similarity": 0.351499512380121
+    },
+    {
+     "fault": "F03",
+     "score": 0.3443953299493203,
+     "similarity": 0.3443953299493203
+    },
+    {
+     "fault": "F08",
+     "score": 0.33248619357083586,
+     "similarity": 0.33248619357083586
+    },
+    {
+     "fault": "F02",
+     "score": 0.30431171574436,
+     "similarity": 0.30431171574436
+    },
+    {
+     "fault": "F10",
+     "score": 0.30350874870660194,
+     "similarity": 0.30350874870660194
+    },
+    {
+     "fault": "F15",
+     "score": 0.3031310844903824,
+     "similarity": 0.3031310844903824
+    },
+    {
+     "fault": "F12",
+     "score": 0.29995462115064475,
+     "similarity": 0.29995462115064475
+    },
+    {
+     "fault": "F13",
+     "score": 0.2913739384152346,
+     "similarity": 0.2913739384152346
+    },
+    {
+     "fault": "F14",
+     "score": 0.23160397248121845,
+     "similarity": 0.23160397248121845
+    },
+    {
+     "fault": "F16",
+     "score": 0.19702189280239935,
+     "similarity": 0.19702189280239935
+    }
+   ],
+   "guides": [
+    {
+     "section": "Section: Solar home kit: fault-finding sheet > Lights stop early in the evening [solar_kit]",
+     "distance": 0.4930225119172563,
+     "rerank": 0.02224207574056319,
+     "match": "hybrid"
+    }
+   ]
+  },
+  {
+   "id": "T42",
+   "fault": "F12",
+   "category": "inverter",
+   "query": "Inverter won't turn on, battery voltage at the terminals is fine",
+   "ms": 2831,
+   "memory": [
+    {
+     "fault": "F12",
+     "score": 0.5900268212657236,
+     "similarity": 0.5900268212657236
+    },
+    {
+     "fault": "F11",
+     "score": 0.583463463490661,
+     "similarity": 0.583463463490661
+    },
+    {
+     "fault": "F13",
+     "score": 0.5162251464132573,
+     "similarity": 0.5162251464132573
+    },
+    {
+     "fault": "F04",
+     "score": 0.3989810666612208,
+     "similarity": 0.3989810666612208
+    },
+    {
+     "fault": "F07",
+     "score": 0.3723892329567311,
+     "similarity": 0.3723892329567311
+    },
+    {
+     "fault": "F15",
+     "score": 0.36767402511861014,
+     "similarity": 0.36767402511861014
+    },
+    {
+     "fault": "F05",
+     "score": 0.3635667197358483,
+     "similarity": 0.3635667197358483
+    },
+    {
+     "fault": "F08",
+     "score": 0.35987198757365846,
+     "similarity": 0.35987198757365846
+    },
+    {
+     "fault": "F02",
+     "score": 0.34446066629231664,
+     "similarity": 0.34446066629231664
+    },
+    {
+     "fault": "F06",
+     "score": 0.32712990360149474,
+     "similarity": 0.32712990360149474
+    },
+    {
+     "fault": "F09",
+     "score": 0.31383051481447555,
+     "similarity": 0.31383051481447555
+    },
+    {
+     "fault": "F03",
+     "score": 0.30859187897429385,
+     "similarity": 0.30859187897429385
+    },
+    {
+     "fault": "F10",
+     "score": 0.29452262883948443,
+     "similarity": 0.29452262883948443
+    },
+    {
+     "fault": "F14",
+     "score": 0.2837307993001259,
+     "similarity": 0.2837307993001259
+    },
+    {
+     "fault": "F01",
+     "score": 0.283011518660766,
+     "similarity": 0.283011518660766
+    },
+    {
+     "fault": "F16",
+     "score": 0.1909674595883688,
+     "similarity": 0.1909674595883688
+    }
+   ],
+   "guides": [
+    {
+     "section": "Section: Small inverter, battery side only: fault-finding sheet > Completely dead [inverter]",
+     "distance": 0.28821379591195373,
+     "rerank": 0.9233287393442086,
+     "match": "hybrid"
+    },
+    {
+     "section": "Section: Small inverter, battery side only: fault-finding sheet > Beeps and shuts down with a load [inverter]",
+     "distance": 0.2710351249436801,
+     "rerank": 0.8966737123036779,
+     "match": "hybrid"
+    },
+    {
+     "section": "Section: Small inverter, battery side only: fault-finding sheet > Overheats and stops [inverter]",
+     "distance": 0.2737027035503842,
+     "rerank": 0.5362544972526149,
+     "match": "hybrid"
+    }
+   ]
+  },
+  {
+   "id": "T43",
+   "fault": "F04",
+   "category": "solar_lamp",
+   "query": "Works only if held upside down",
+   "ms": 2571,
+   "memory": [
+    {
+     "fault": "F14",
+     "score": 0.2845163119772153,
+     "similarity": 0.2845163119772153
+    },
+    {
+     "fault": "F03",
+     "score": 0.2766386732139883,
+     "similarity": 0.2766386732139883
+    },
+    {
+     "fault": "F04",
+     "score": 0.27237243782362786,
+     "similarity": 0.27237243782362786
+    },
+    {
+     "fault": "F15",
+     "score": 0.2371591920683649,
+     "similarity": 0.2371591920683649
+    },
+    {
+     "fault": "F16",
+     "score": 0.2271751822002026,
+     "similarity": 0.2271751822002026
+    },
+    {
+     "fault": "F06",
+     "score": 0.22229018519328103,
+     "similarity": 0.22229018519328103
+    },
+    {
+     "fault": "F12",
+     "score": 0.20636413799496667,
+     "similarity": 0.20636413799496667
+    },
+    {
+     "fault": "F02",
+     "score": 0.20126272451748162,
+     "similarity": 0.20126272451748162
+    },
+    {
+     "fault": "F05",
+     "score": 0.1918068840880489,
+     "similarity": 0.1918068840880489
+    },
+    {
+     "fault": "F09",
+     "score": 0.18224170472357104,
+     "similarity": 0.18224170472357104
+    },
+    {
+     "fault": "F07",
+     "score": 0.1788695284394548,
+     "similarity": 0.1788695284394548
+    },
+    {
+     "fault": "F01",
+     "score": 0.17776017028527646,
+     "similarity": 0.17776017028527646
+    },
+    {
+     "fault": "F11",
+     "score": 0.1753565140645269,
+     "similarity": 0.1753565140645269
+    },
+    {
+     "fault": "F10",
+     "score": 0.17348884187943425,
+     "similarity": 0.17348884187943425
+    },
+    {
+     "fault": "F08",
+     "score": 0.17043998824262507,
+     "similarity": 0.17043998824262507
+    },
+    {
+     "fault": "F13",
+     "score": 0.1532863645131639,
+     "similarity": 0.1532863645131639
+    }
+   ],
+   "guides": []
+  },
+  {
+   "id": "T44",
+   "fault": "F16",
+   "category": "phone",
+   "query": "People sound like they are whispering when I answer",
+   "ms": 2274,
+   "memory": [
+    {
+     "fault": "F16",
+     "score": 0.34563245853242663,
+     "similarity": 0.34563245853242663
+    },
+    {
+     "fault": "F15",
+     "score": 0.14675962109492602,
+     "similarity": 0.14675962109492602
+    },
+    {
+     "fault": "F14",
+     "score": 0.1404232558822771,
+     "similarity": 0.1404232558822771
+    },
+    {
+     "fault": "F11",
+     "score": 0.11140617028272237,
+     "similarity": 0.11140617028272237
+    }
+   ],
+   "guides": []
+  },
+  {
+   "id": "T45",
+   "fault": "F09",
+   "category": "solar_kit",
+   "query": "Rat chewed something and the bedroom light went out",
+   "ms": 2985,
+   "memory": [
+    {
+     "fault": "F04",
+     "score": 0.33188503044217765,
+     "similarity": 0.33188503044217765
+    },
+    {
+     "fault": "F06",
+     "score": 0.30992381888563125,
+     "similarity": 0.30992381888563125
+    },
+    {
+     "fault": "F09",
+     "score": 0.30490057729083975,
+     "similarity": 0.30490057729083975
+    },
+    {
+     "fault": "F12",
+     "score": 0.29165424237644544,
+     "similarity": 0.29165424237644544
+    },
+    {
+     "fault": "F07",
+     "score": 0.29074338641136377,
+     "similarity": 0.29074338641136377
+    },
+    {
+     "fault": "F05",
+     "score": 0.2803673460553897,
+     "similarity": 0.2803673460553897
+    },
+    {
+     "fault": "F11",
+     "score": 0.26637264526225235,
+     "similarity": 0.26637264526225235
+    },
+    {
+     "fault": "F02",
+     "score": 0.25595557036701133,
+     "similarity": 0.25595557036701133
+    },
+    {
+     "fault": "F03",
+     "score": 0.24790659662716097,
+     "similarity": 0.24790659662716097
+    },
+    {
+     "fault": "F01",
+     "score": 0.23986308649858568,
+     "similarity": 0.23986308649858568
+    },
+    {
+     "fault": "F14",
+     "score": 0.22847214374900227,
+     "similarity": 0.22847214374900227
+    },
+    {
+     "fault": "F13",
+     "score": 0.22622094576341123,
+     "similarity": 0.22622094576341123
+    },
+    {
+     "fault": "F15",
+     "score": 0.22219997131360847,
+     "similarity": 0.22219997131360847
+    },
+    {
+     "fault": "F10",
+     "score": 0.22110653063276675,
+     "similarity": 0.22110653063276675
+    },
+    {
+     "fault": "F08",
+     "score": 0.20187695554661667,
+     "similarity": 0.20187695554661667
+    },
+    {
+     "fault": "F16",
+     "score": 0.1333512096389512,
+     "similarity": 0.1333512096389512
+    }
+   ],
+   "guides": []
+  },
+  {
+   "id": "T46",
+   "fault": "F13",
+   "category": "inverter",
+   "query": "Used to hum loudly, now silent, and it cuts off when warm",
+   "ms": 2586,
+   "memory": [
+    {
+     "fault": "F13",
+     "score": 0.3565622488725986,
+     "similarity": 0.3565622488725986
+    },
+    {
+     "fault": "F11",
+     "score": 0.34407076385910584,
+     "similarity": 0.34407076385910584
+    },
+    {
+     "fault": "F03",
+     "score": 0.33845337396587916,
+     "similarity": 0.33845337396587916
+    },
+    {
+     "fault": "F04",
+     "score": 0.3280315926494004,
+     "similarity": 0.3280315926494004
+    },
+    {
+     "fault": "F12",
+     "score": 0.3016744154715021,
+     "similarity": 0.3016744154715021
+    },
+    {
+     "fault": "F05",
+     "score": 0.29523738966493074,
+     "similarity": 0.29523738966493074
+    },
+    {
+     "fault": "F16",
+     "score": 0.2927922400988423,
+     "similarity": 0.2927922400988423
+    },
+    {
+     "fault": "F07",
+     "score": 0.2926430598225902,
+     "similarity": 0.2926430598225902
+    },
+    {
+     "fault": "F06",
+     "score": 0.2892462450391351,
+     "similarity": 0.2892462450391351
+    },
+    {
+     "fault": "F15",
+     "score": 0.2766688917429154,
+     "similarity": 0.2766688917429154
+    },
+    {
+     "fault": "F09",
+     "score": 0.2684435370684246,
+     "similarity": 0.2684435370684246
+    },
+    {
+     "fault": "F01",
+     "score": 0.2578392182589093,
+     "similarity": 0.2578392182589093
+    },
+    {
+     "fault": "F08",
+     "score": 0.2528573757957786,
+     "similarity": 0.2528573757957786
+    },
+    {
+     "fault": "F10",
+     "score": 0.23910149628035038,
+     "similarity": 0.23910149628035038
+    },
+    {
+     "fault": "F14",
+     "score": 0.23910141659286555,
+     "similarity": 0.23910141659286555
+    },
+    {
+     "fault": "F02",
+     "score": 0.22690412822979555,
+     "similarity": 0.22690412822979555
+    }
+   ],
+   "guides": []
+  },
+  {
+   "id": "T47",
+   "fault": "F05",
+   "category": "solar_lamp",
+   "query": "Lantern glows but you can't read by it, new battery made no difference",
+   "ms": 2788,
+   "memory": [
+    {
+     "fault": "F01",
+     "score": 0.48336984545701234,
+     "similarity": 0.48336984545701234
+    },
+    {
+     "fault": "F04",
+     "score": 0.46625799370197174,
+     "similarity": 0.46625799370197174
+    },
+    {
+     "fault": "F06",
+     "score": 0.4554224848497679,
+     "similarity": 0.4554224848497679
+    },
+    {
+     "fault": "F05",
+     "score": 0.44061115895557623,
+     "similarity": 0.44061115895557623
+    },
+    {
+     "fault": "F03",
+     "score": 0.4391533406196023,
+     "similarity": 0.4391533406196023
+    },
+    {
+     "fault": "F07",
+     "score": 0.43882198328690225,
+     "similarity": 0.43882198328690225
+    },
+    {
+     "fault": "F02",
+     "score": 0.4245638092702,
+     "similarity": 0.4245638092702
+    },
+    {
+     "fault": "F12",
+     "score": 0.4215474654268354,
+     "similarity": 0.4215474654268354
+    },
+    {
+     "fault": "F15",
+     "score": 0.384320765468394,
+     "similarity": 0.384320765468394
+    },
+    {
+     "fault": "F11",
+     "score": 0.357372352608073,
+     "similarity": 0.357372352608073
+    },
+    {
+     "fault": "F09",
+     "score": 0.35425567178896533,
+     "similarity": 0.35425567178896533
+    },
+    {
+     "fault": "F10",
+     "score": 0.34884772625251226,
+     "similarity": 0.34884772625251226
+    },
+    {
+     "fault": "F08",
+     "score": 0.34137552832084195,
+     "similarity": 0.34137552832084195
+    },
+    {
+     "fault": "F14",
+     "score": 0.2804794463092275,
+     "similarity": 0.2804794463092275
+    },
+    {
+     "fault": "F16",
+     "score": 0.24924430537044884,
+     "similarity": 0.24924430537044884
+    },
+    {
+     "fault": "F13",
+     "score": 0.23140093289867925,
+     "similarity": 0.23140093289867925
+    }
+   ],
+   "guides": [
+    {
+     "section": "Section: Small solar lamp: fault-finding sheet > Lamp does not switch on [solar_lamp]",
+     "distance": 0.48263626529291714,
+     "rerank": 0.000024709659054336807,
+     "match": "semantic"
+    },
+    {
+     "section": "Section: Solar home kit: fault-finding sheet > Lights stop early in the evening [solar_kit]",
+     "distance": 0.4904956425873893,
+     "rerank": 0.000023016098574154452,
+     "match": "hybrid"
+    },
+    {
+     "section": "Section: Small solar lamp: fault-finding sheet > Lamp runs for a short time [solar_lamp]",
+     "distance": 0.4433516372789351,
+     "rerank": 0.000016511334652034367,
+     "match": "semantic"
+    }
+   ]
+  },
+  {
+   "id": "es",
+   "fault": "F11",
+   "category": "inverter",
+   "query": "El inversor pita y se apaga cuando arranca la nevera",
+   "ms": 2771,
+   "memory": [
+    {
+     "fault": "F13",
+     "score": 0.45117448955666406,
+     "similarity": 0.45117448955666406
+    },
+    {
+     "fault": "F11",
+     "score": 0.399943556940359,
+     "similarity": 0.399943556940359
+    },
+    {
+     "fault": "F12",
+     "score": 0.3640345911947336,
+     "similarity": 0.3640345911947336
+    },
+    {
+     "fault": "F04",
+     "score": 0.3089689926758643,
+     "similarity": 0.3089689926758643
+    },
+    {
+     "fault": "F07",
+     "score": 0.2993364123486655,
+     "similarity": 0.2993364123486655
+    },
+    {
+     "fault": "F08",
+     "score": 0.2783359791767315,
+     "similarity": 0.2783359791767315
+    },
+    {
+     "fault": "F06",
+     "score": 0.27402991987569536,
+     "similarity": 0.27402991987569536
+    },
+    {
+     "fault": "F03",
+     "score": 0.27332696144276036,
+     "similarity": 0.27332696144276036
+    },
+    {
+     "fault": "F05",
+     "score": 0.2689329882863378,
+     "similarity": 0.2689329882863378
+    },
+    {
+     "fault": "F15",
+     "score": 0.2644748696351127,
+     "similarity": 0.2644748696351127
+    },
+    {
+     "fault": "F09",
+     "score": 0.2442635719470292,
+     "similarity": 0.2442635719470292
+    },
+    {
+     "fault": "F10",
+     "score": 0.23039083347310862,
+     "similarity": 0.23039083347310862
+    },
+    {
+     "fault": "F02",
+     "score": 0.2281088422892853,
+     "similarity": 0.2281088422892853
+    },
+    {
+     "fault": "F01",
+     "score": 0.2124502290034611,
+     "similarity": 0.2124502290034611
+    },
+    {
+     "fault": "F14",
+     "score": 0.19112536649780143,
+     "similarity": 0.19112536649780143
+    },
+    {
+     "fault": "F16",
+     "score": 0.1488031017983772,
+     "similarity": 0.1488031017983772
+    }
+   ],
+   "guides": []
+  },
+  {
+   "id": "T48",
+   "fault": "F10",
+   "category": "solar_kit",
+   "query": "USB outlet is loose and gives no power",
+   "ms": 2892,
+   "memory": [
+    {
+     "fault": "F10",
+     "score": 0.425493957099919,
+     "similarity": 0.425493957099919
+    },
+    {
+     "fault": "F02",
+     "score": 0.3988275246476205,
+     "similarity": 0.3988275246476205
+    },
+    {
+     "fault": "F04",
+     "score": 0.3800585499037423,
+     "similarity": 0.3800585499037423
+    },
+    {
+     "fault": "F11",
+     "score": 0.3783633833850554,
+     "similarity": 0.3783633833850554
+    },
+    {
+     "fault": "F09",
+     "score": 0.35986916906616595,
+     "similarity": 0.35986916906616595
+    },
+    {
+     "fault": "F12",
+     "score": 0.35797787686369864,
+     "similarity": 0.35797787686369864
+    },
+    {
+     "fault": "F14",
+     "score": 0.3561658557966769,
+     "similarity": 0.3561658557966769
+    },
+    {
+     "fault": "F06",
+     "score": 0.3513283614173961,
+     "similarity": 0.3513283614173961
+    },
+    {
+     "fault": "F03",
+     "score": 0.34712342848525624,
+     "similarity": 0.34712342848525624
+    },
+    {
+     "fault": "F08",
+     "score": 0.34632487651955635,
+     "similarity": 0.34632487651955635
+    },
+    {
+     "fault": "F13",
+     "score": 0.30729937646448857,
+     "similarity": 0.30729937646448857
+    },
+    {
+     "fault": "F15",
+     "score": 0.30690649664714553,
+     "similarity": 0.30690649664714553
+    },
+    {
+     "fault": "F05",
+     "score": 0.3054245087016516,
+     "similarity": 0.3054245087016516
+    },
+    {
+     "fault": "F01",
+     "score": 0.2941673339757862,
+     "similarity": 0.2941673339757862
+    },
+    {
+     "fault": "F07",
+     "score": 0.2858368050276763,
+     "similarity": 0.2858368050276763
+    },
+    {
+     "fault": "F16",
+     "score": 0.197624237762706,
+     "similarity": 0.197624237762706
+    }
+   ],
+   "guides": [
+    {
+     "section": "Section: Solar home kit: fault-finding sheet > USB port does not charge phones [solar_kit]",
+     "distance": 0.4150636492063954,
+     "rerank": 0.003359842027029736,
+     "match": "hybrid"
+    }
+   ]
+  },
+  {
+   "id": "fr",
+   "fault": "F07",
+   "category": "solar_kit",
+   "query": "Les lampes du kit s'éteignent tôt le soir et le connecteur du panneau est vert",
+   "ms": 2867,
+   "memory": [
+    {
+     "fault": "F07",
+     "score": 0.5154834921729112,
+     "similarity": 0.5154834921729112
+    },
+    {
+     "fault": "F08",
+     "score": 0.5048730610731126,
+     "similarity": 0.5048730610731126
+    },
+    {
+     "fault": "F09",
+     "score": 0.49398555127291766,
+     "similarity": 0.49398555127291766
+    },
+    {
+     "fault": "F02",
+     "score": 0.46239315973033945,
+     "similarity": 0.46239315973033945
+    },
+    {
+     "fault": "F03",
+     "score": 0.45623295958690735,
+     "similarity": 0.45623295958690735
+    },
+    {
+     "fault": "F01",
+     "score": 0.4501132291703992,
+     "similarity": 0.4501132291703992
+    },
+    {
+     "fault": "F05",
+     "score": 0.44811651323036306,
+     "similarity": 0.44811651323036306
+    },
+    {
+     "fault": "F06",
+     "score": 0.44273477213818735,
+     "similarity": 0.44273477213818735
+    },
+    {
+     "fault": "F04",
+     "score": 0.43209384749164403,
+     "similarity": 0.43209384749164403
+    },
+    {
+     "fault": "F10",
+     "score": 0.4288530925198708,
+     "similarity": 0.4288530925198708
+    },
+    {
+     "fault": "F11",
+     "score": 0.403477922577099,
+     "similarity": 0.403477922577099
+    },
+    {
+     "fault": "F12",
+     "score": 0.3824863685064772,
+     "similarity": 0.3824863685064772
+    },
+    {
+     "fault": "F13",
+     "score": 0.2906267438998207,
+     "similarity": 0.2906267438998207
+    },
+    {
+     "fault": "F15",
+     "score": 0.284700006559821,
+     "similarity": 0.284700006559821
+    },
+    {
+     "fault": "F14",
+     "score": 0.23766378030567736,
+     "similarity": 0.23766378030567736
+    },
+    {
+     "fault": "F16",
+     "score": 0.15291604925902824,
+     "similarity": 0.15291604925902824
+    }
+   ],
+   "guides": [
+    {
+     "section": "Section: Solar home kit: fault-finding sheet > One lamp stays off [solar_kit]",
+     "distance": 0.4594967742954067,
+     "rerank": 0.000021538778032693057,
+     "match": "hybrid"
+    }
+   ]
+  },
+  {
+   "id": "sw",
+   "fault": "F11",
+   "category": "inverter",
+   "query": "Inveta inalia na kuzima friji ikiwaka",
+   "ms": 2620,
+   "memory": [
+    {
+     "fault": "F13",
+     "score": 0.17139424787934576,
+     "similarity": 0.17139424787934576
+    },
+    {
+     "fault": "F11",
+     "score": 0.16149833533871893,
+     "similarity": 0.16149833533871893
+    },
+    {
+     "fault": "F12",
+     "score": 0.15604882184476065,
+     "similarity": 0.15604882184476065
+    }
+   ],
+   "guides": []
+  },
+  {
+   "id": "pt",
+   "fault": "F14",
+   "category": "phone",
+   "query": "O telefone só carrega se segurar o cabo de lado",
+   "ms": 2819,
+   "memory": [
+    {
+     "fault": "F14",
+     "score": 0.4877706154771315,
+     "similarity": 0.4877706154771315
+    },
+    {
+     "fault": "F16",
+     "score": 0.33583875272525776,
+     "similarity": 0.33583875272525776
+    },
+    {
+     "fault": "F15",
+     "score": 0.3111572581408646,
+     "similarity": 0.3111572581408646
+    },
+    {
+     "fault": "F10",
+     "score": 0.2970373581540511,
+     "similarity": 0.2970373581540511
+    },
+    {
+     "fault": "F02",
+     "score": 0.284717262948033,
+     "similarity": 0.284717262948033
+    },
+    {
+     "fault": "F09",
+     "score": 0.23661434703210793,
+     "similarity": 0.23661434703210793
+    },
+    {
+     "fault": "F04",
+     "score": 0.21712592790254215,
+     "similarity": 0.21712592790254215
+    },
+    {
+     "fault": "F08",
+     "score": 0.21646684453291176,
+     "similarity": 0.21646684453291176
+    },
+    {
+     "fault": "F01",
+     "score": 0.2138420283457274,
+     "similarity": 0.2138420283457274
+    },
+    {
+     "fault": "F06",
+     "score": 0.19752582048637313,
+     "similarity": 0.19752582048637313
+    },
+    {
+     "fault": "F03",
+     "score": 0.19646828270089967,
+     "similarity": 0.19646828270089967
+    },
+    {
+     "fault": "F11",
+     "score": 0.17125658234543706,
+     "similarity": 0.17125658234543706
+    },
+    {
+     "fault": "F12",
+     "score": 0.1684442825497826,
+     "similarity": 0.1684442825497826
+    },
+    {
+     "fault": "F05",
+     "score": 0.15177890097628266,
+     "similarity": 0.15177890097628266
+    },
+    {
+     "fault": "F07",
+     "score": 0.14418759819790705,
+     "similarity": 0.14418759819790705
+    }
+   ],
+   "guides": []
+  },
+  {
+   "id": "ar",
+   "fault": "F14",
+   "category": "phone",
+   "query": "الهاتف لا يشحن إلا إذا أمسكت الكابل بزاوية",
+   "ms": 2796,
+   "memory": [
+    {
+     "fault": "F14",
+     "score": 0.44474521402197964,
+     "similarity": 0.44474521402197964
+    },
+    {
+     "fault": "F16",
+     "score": 0.3061297900856126,
+     "similarity": 0.3061297900856126
+    },
+    {
+     "fault": "F15",
+     "score": 0.2993138508616484,
+     "similarity": 0.2993138508616484
+    },
+    {
+     "fault": "F10",
+     "score": 0.26143451228207937,
+     "similarity": 0.26143451228207937
+    },
+    {
+     "fault": "F02",
+     "score": 0.2021824487358863,
+     "similarity": 0.2021824487358863
+    },
+    {
+     "fault": "F01",
+     "score": 0.1982823409712371,
+     "similarity": 0.1982823409712371
+    },
+    {
+     "fault": "F04",
+     "score": 0.1927179835228423,
+     "similarity": 0.1927179835228423
+    },
+    {
+     "fault": "F09",
+     "score": 0.18578674040639775,
+     "similarity": 0.18578674040639775
+    },
+    {
+     "fault": "F08",
+     "score": 0.17791472604172032,
+     "similarity": 0.17791472604172032
+    },
+    {
+     "fault": "F11",
+     "score": 0.1409159479468145,
+     "similarity": 0.1409159479468145
+    },
+    {
+     "fault": "F06",
+     "score": 0.1393165238639199,
+     "similarity": 0.1393165238639199
+    },
+    {
+     "fault": "F12",
+     "score": 0.13446592311984962,
+     "similarity": 0.13446592311984962
+    },
+    {
+     "fault": "F03",
+     "score": 0.13282250755845193,
+     "similarity": 0.13282250755845193
+    },
+    {
+     "fault": "F07",
+     "score": 0.1273957439829888,
+     "similarity": 0.1273957439829888
+    },
+    {
+     "fault": "F05",
+     "score": 0.11562173182015323,
+     "similarity": 0.11562173182015323
+    }
+   ],
+   "guides": []
+  },
+  {
+   "id": "hi",
+   "fault": "F11",
+   "category": "inverter",
+   "query": "फ्रिज चालू होते ही इन्वर्टर बीप करके बंद हो जाता है",
+   "ms": 2475,
+   "memory": [
+    {
+     "fault": "F16",
+     "score": 0.21223916315775737,
+     "similarity": 0.21223916315775737
+    },
+    {
+     "fault": "F15",
+     "score": 0.1747258321475551,
+     "similarity": 0.1747258321475551
+    },
+    {
+     "fault": "F14",
+     "score": 0.163298804842115,
+     "similarity": 0.163298804842115
+    },
+    {
+     "fault": "F10",
+     "score": 0.14367589014582904,
+     "similarity": 0.14367589014582904
+    },
+    {
+     "fault": "F13",
+     "score": 0.13883870652070962,
+     "similarity": 0.13883870652070962
+    },
+    {
+     "fault": "F08",
+     "score": 0.137793068606461,
+     "similarity": 0.137793068606461
+    },
+    {
+     "fault": "F09",
+     "score": 0.13445518518184885,
+     "similarity": 0.13445518518184885
+    },
+    {
+     "fault": "F04",
+     "score": 0.12925495615501892,
+     "similarity": 0.12925495615501892
+    },
+    {
+     "fault": "F07",
+     "score": 0.12794252996725808,
+     "similarity": 0.12794252996725808
+    },
+    {
+     "fault": "F11",
+     "score": 0.12619759415959875,
+     "similarity": 0.12619759415959875
+    },
+    {
+     "fault": "F06",
+     "score": 0.11867895863736921,
+     "similarity": 0.11867895863736921
+    },
+    {
+     "fault": "F03",
+     "score": 0.10422318611160297,
+     "similarity": 0.10422318611160297
+    }
+   ],
+   "guides": []
+  }
+ ]
+}

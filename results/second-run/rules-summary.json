@@ -1,0 +1,106 @@
+{
+  "agent": "rules",
+  "memory": "local stand-in",
+  "synthetic": true,
+  "tickets": 48,
+  "rounds": 1,
+  "faults": 16,
+  "popularFixFails": 6,
+  "repeats": 10,
+  "world": {
+    "popularFirst": 0.75,
+    "betterSecondTry": 0.6,
+    "spotsWrongCause": 0.8,
+    "comesBack": 0.7,
+    "answers": 0.8,
+    "goodFixFails": 0.06,
+    "comebackDay": 7,
+    "checkDay": 14
+  },
+  "arms": {
+    "none": {
+      "lastedAll": 51.7,
+      "lastedFirst": 53.1,
+      "lastedRepeat": 50.9,
+      "lastedRepeatRange": [
+        46.9,
+        56.3
+      ],
+      "badPopularRepeats": 10,
+      "top3": null,
+      "first": {
+        "steps": 3.4,
+        "tokens": 0,
+        "seconds": 0
+      },
+      "repeat": {
+        "steps": 3.4,
+        "tokens": 0,
+        "seconds": 0
+      }
+    },
+    "everything": {
+      "lastedAll": 50.6,
+      "lastedFirst": 45.6,
+      "lastedRepeat": 53.1,
+      "lastedRepeatRange": [
+        40.6,
+        68.8
+      ],
+      "badPopularRepeats": 6,
+      "top3": 82.8,
+      "first": {
+        "steps": 4.8,
+        "tokens": 0,
+        "seconds": 0
+      },
+      "repeat": {
+        "steps": 3.7,
+        "tokens": 0,
+        "seconds": 0
+      }
+    },
+    "everything_newest": {
+      "lastedAll": 53.3,
+      "lastedFirst": 45.6,
+      "lastedRepeat": 57.2,
+      "lastedRepeatRange": [
+        40.6,
+        71.9
+      ],
+      "badPopularRepeats": 4.7,
+      "top3": 83.8,
+      "first": {
+        "steps": 4.8,
+        "tokens": 0,
+        "seconds": 0
+      },
+      "repeat": {
+        "steps": 3.8,
+        "tokens": 0,
+        "seconds": 0
+      }
+    },
+    "secondknock": {
+      "lastedAll": 60,
+      "lastedFirst": 50,
+      "lastedRepeat": 65,
+      "lastedRepeatRange": [
+        56.3,
+        75
+      ],
+      "badPopularRepeats": 4.7,
+      "top3": 86.6,
+      "first": {
+        "steps": 4.7,
+        "tokens": 0,
+        "seconds": 0
+      },
+      "repeat": {
+        "steps": 4.2,
+        "tokens": 0,
+        "seconds": 0
+      }
+    }
+  }
+}

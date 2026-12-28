@@ -1,0 +1,106 @@
+{
+  "agent": "rules",
+  "memory": "local stand-in",
+  "synthetic": true,
+  "tickets": 48,
+  "rounds": 1,
+  "faults": 16,
+  "popularFixFails": 6,
+  "repeats": 5,
+  "world": {
+    "popularFirst": 0.75,
+    "betterSecondTry": 0.6,
+    "spotsWrongCause": 0.5,
+    "comesBack": 0.7,
+    "answers": 0.8,
+    "goodFixFails": 0.06,
+    "comebackDay": 7,
+    "checkDay": 14
+  },
+  "arms": {
+    "none": {
+      "lastedAll": 49.2,
+      "lastedFirst": 47.5,
+      "lastedRepeat": 50,
+      "lastedRepeatRange": [
+        46.9,
+        53.1
+      ],
+      "badPopularRepeats": 10.4,
+      "top3": null,
+      "first": {
+        "steps": 3.4,
+        "tokens": 0,
+        "seconds": 0
+      },
+      "repeat": {
+        "steps": 3.4,
+        "tokens": 0,
+        "seconds": 0
+      }
+    },
+    "everything": {
+      "lastedAll": 40,
+      "lastedFirst": 28.8,
+      "lastedRepeat": 45.6,
+      "lastedRepeatRange": [
+        28.1,
+        62.5
+      ],
+      "badPopularRepeats": 4.6,
+      "top3": 83.8,
+      "first": {
+        "steps": 4.2,
+        "tokens": 0,
+        "seconds": 0
+      },
+      "repeat": {
+        "steps": 3.5,
+        "tokens": 0,
+        "seconds": 0
+      }
+    },
+    "everything_newest": {
+      "lastedAll": 41.3,
+      "lastedFirst": 28.8,
+      "lastedRepeat": 47.5,
+      "lastedRepeatRange": [
+        34.4,
+        62.5
+      ],
+      "badPopularRepeats": 4.8,
+      "top3": 85,
+      "first": {
+        "steps": 4.2,
+        "tokens": 0,
+        "seconds": 0
+      },
+      "repeat": {
+        "steps": 3.5,
+        "tokens": 0,
+        "seconds": 0
+      }
+    },
+    "secondknock": {
+      "lastedAll": 51.3,
+      "lastedFirst": 37.5,
+      "lastedRepeat": 58.1,
+      "lastedRepeatRange": [
+        53.1,
+        62.5
+      ],
+      "badPopularRepeats": 3.8,
+      "top3": 87.5,
+      "first": {
+        "steps": 4.7,
+        "tokens": 0,
+        "seconds": 0
+      },
+      "repeat": {
+        "steps": 4.3,
+        "tokens": 0,
+        "seconds": 0
+      }
+    }
+  }
+}
