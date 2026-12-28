@@ -92,7 +92,7 @@ npx vercel env add SECONDKNOCK_DEMO --environment production --no-sensitive --ye
 npx vercel --prod
 ```
 
-With `SECONDKNOCK_DEMO=1` and no Meko key, the site fills itself with the sample repairs on the first visit, and the daily job clears whatever visitors typed. It never clears a database that has a real technician in it. Vercel tells the app its own address, so `APP_URL` is only needed for a domain of your own.
+With `SECONDKNOCK_DEMO=1` and no Meko key, the site fills itself with the sample repairs on the first visit, and the daily job clears whatever visitors typed. It never clears a database that has a real technician in it. Open `/api/health` on the site to see whether a setting is missing. Vercel tells the app its own address, so `APP_URL` is only needed for a domain of your own.
 
 ### Daily job
 

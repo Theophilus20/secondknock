@@ -86,11 +86,16 @@ export function localDataDir(): string {
   return process.env.LOCAL_DATA_DIR || path.join(homedir(), ".secondknock", "pg");
 }
 
+/** Vercel's database add-ons use one name or the other. */
+export const databaseUrl = () => process.env.DATABASE_URL || process.env.POSTGRES_URL || "";
+
 const store = globalThis as typeof globalThis & { __secondknockDb?: Promise<Db> };
 
 export function getDb(): Promise<Db> {
   if (!store.__secondknockDb) {
-    const url = process.env.DATABASE_URL;
+    const url = databaseUrl();
+    // A server there keeps no files, so the local database can't open.
+    if (!url && process.env.VERCEL) return Promise.reject(Object.assign(new Error("DATABASE_URL is not set. Connect a database under Storage in Vercel, then redeploy."), { code: "no_database" }));
     store.__secondknockDb = (url ? openPostgres(url) : openLocal(localDataDir())).catch((err) => {
       store.__secondknockDb = undefined;
       throw err;
