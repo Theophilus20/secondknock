@@ -3,9 +3,13 @@
 import { Opened } from "@/components/device";
 import { Origin, Parts, Steps } from "@/components/fix-text";
 import { useWords } from "@/components/i18n";
+import { Photo } from "@/components/photo";
 import { Record } from "@/components/record";
+import { useFixText, useTranslated } from "@/components/translated";
 import type { BenchReply, FixView, Trace } from "@/lib/agents/bench";
 import { partOf, warnFrom } from "@/lib/devices";
+import { languageOf, textIn } from "@/lib/language";
+import type { Passage } from "@/lib/lookup";
 import { recordText } from "@/lib/record";
 
 type AdviceReply = Extract<BenchReply, { kind: "advice" }>;
@@ -19,12 +23,14 @@ interface Props {
 
 /** The warnings sit under the picture and before the fix, so they are read first on a phone too. */
 export function Advice({ reply, fault, onUse, onChange, onNew }: Props) {
-  const { t } = useWords();
+  const { t, lang } = useWords();
   const { lead, trace, category } = reply;
   const failed = trace.error !== null;
   const [first, ...more] = !failed && (lead === "shared" || lead === "own") ? reply.fixes : [];
-  const notes = failed ? [] : lead === "manual" ? reply.manuals : lead === "conversation" ? reply.conversations : [];
+  const pages = !failed && lead === "manual" ? reply.manuals : [];
   const part = first ? partOf(category, first) : null;
+  const { text, bar } = useFixText(first ?? null);
+  const title = lead === "manual" && pages[0]?.addedBy ? "advice.maker" : `advice.${lead}` as const;
   return (
     <>
       <div className="answer">
@@ -33,19 +39,18 @@ export function Advice({ reply, fault, onUse, onChange, onNew }: Props) {
           <section className="warnings" style={warnFrom(category)} aria-label={t("advice.first")}>
             {reply.warnings.map((w) => <p key={w}>{t(w)}</p>)}
           </section>
+          {first?.photo && <Photo photo={first.photo} device={t(`cat.${category}`)} />}
         </div>
         <section className="fix">
           <p className="soft about"><span dir="auto">{t(`cat.${category}`)}: {fault.replace(/[.\s]+$/, "")}.</span> <button type="button" className="link" onClick={onChange}>{t("sym.change")}</button></p>
-          <h1 tabIndex={-1} dir={first ? "auto" : undefined}>{first ? first.cause : t(failed ? "advice.failed" : `advice.${lead}`)}</h1>
+          <h1 tabIndex={-1} dir={first ? "auto" : undefined}>{first ? text.cause : t(failed ? "advice.failed" : title)}</h1>
           {first && <Record record={first.record} t={t} />}
           {failed && <p>{t("advice.failedb")}</p>}
           {!failed && !first && (lead === "manual" || lead === "conversation" || lead === "none") && <p>{t(`advice.${lead}b`)}</p>}
           {reply.note && <p dir="auto">{reply.note}</p>}
-          {first && <><Steps text={first.steps} /><Parts fix={first} t={t} /></>}
-          {notes.map((n, i) => {
-            const [title, ...body] = n.split("\n");
-            return <div key={i} className="note" dir="auto">{body.length > 0 ? <><strong>{title}</strong><p>{body.join("\n")}</p></> : <p>{title}</p>}</div>;
-          })}
+          {first && <><Steps text={text.steps} /><Parts fix={{ parts: text.parts, cost: first.cost }} t={t} />{bar}</>}
+          {pages.map((p) => <Page key={`${p.source} ${p.title} ${p.body.slice(0, 40)}`} page={p} />)}
+          {!failed && lead === "conversation" && reply.conversations.map((n) => <div key={n} className="note" dir="auto"><p>{n}</p></div>)}
           <div className="row">
             {first && <button type="button" className="btn main" onClick={() => onUse(first)}>{t("advice.use")}</button>}
             <button type="button" className={first ? "btn" : "btn main"} onClick={() => onUse("other")}>{t(first ? "advice.other" : "advice.log")}</button>
@@ -54,7 +59,7 @@ export function Advice({ reply, fault, onUse, onChange, onNew }: Props) {
           {reply.avoid.length > 0 && (
             <section className="avoid">
               <h2>{t("advice.avoid")}</h2>
-              <ul>{reply.avoid.map((f) => <li key={f.id}><strong dir="auto">{f.steps}</strong><span className="soft">{recordText(f.record, t)}. <span className="ref">{f.ref}</span></span></li>)}</ul>
+              <ul>{reply.avoid.map((f) => <li key={f.id}><strong dir="auto">{textIn(f, lang).steps}</strong><span className="soft">{recordText(f.record, t)}. <span className="ref">{f.ref}</span></span></li>)}</ul>
             </section>
           )}
         </section>
@@ -63,12 +68,7 @@ export function Advice({ reply, fault, onUse, onChange, onNew }: Props) {
         <section className="more">
           <h2>{t("advice.alsofits")}</h2>
           <ul className="rows">
-            {more.map((f) => (
-              <li key={f.id}>
-                <div><h3 dir="auto">{f.cause}</h3><Steps text={f.steps} /><Origin fix={f} t={t} /></div>
-                <div><Record record={f.record} t={t} /><button type="button" className="btn" onClick={() => onUse(f)}>{t("advice.use")}</button></div>
-              </li>
-            ))}
+            {more.map((f) => <Also key={f.id} fix={f} onUse={() => onUse(f)} />)}
           </ul>
         </section>
       )}
@@ -78,8 +78,33 @@ export function Advice({ reply, fault, onUse, onChange, onNew }: Props) {
   );
 }
 
+function Also({ fix, onUse }: { fix: FixView; onUse: () => void }) {
+  const { t } = useWords();
+  const { text, bar } = useFixText(fix);
+  return (
+    <li>
+      <div><h3 dir="auto">{text.cause}</h3><Steps text={text.steps} />{bar}<Origin fix={fix} t={t} /></div>
+      <div><Record record={fix.record} t={t} /><button type="button" className="btn" onClick={onUse}>{t("advice.use")}</button></div>
+    </li>
+  );
+}
+
+/** A passage from a guide, with where it was read, so it can be looked up. */
+function Page({ page }: { page: Passage }) {
+  const { t } = useWords();
+  const { text, bar } = useTranslated({ title: page.page ? "" : page.title, body: page.body }, languageOf(page.body));
+  const source = t("man.source", { source: page.source });
+  return (
+    <div className="stack tight">
+      <div className="note" dir="auto"><strong>{page.page ? t("man.page", { title: page.title, n: page.page }) : text.title}</strong><p>{text.body}</p></div>
+      <p className="soft small">{page.url ? <a href={page.url} target="_blank" rel="noreferrer">{source}</a> : source}{page.addedBy && `. ${t("man.by", { name: page.addedBy })}`}</p>
+      {bar}
+    </div>
+  );
+}
+
 /** The reasons a technician most needs to see come first. */
-const REASONS = ["failed", "retired", "someone_elses_unproven", "weak_match", "no_record", "other_device"] as const;
+const REASONS = ["failed", "retired", "someone_elses_unproven", "weak_match", "no_record", "other_device", "removed"] as const;
 
 function Why({ trace }: { trace: Trace }) {
   const { t } = useWords();

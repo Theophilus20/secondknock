@@ -5,10 +5,11 @@ import { rulesReasoner, type Reasoner } from "./agents/bench";
 import { claudeFromEnv } from "./agents/claude";
 import { appSecret, sign, verify } from "./crypto";
 import { getDb, type Db } from "./db";
+import { fillWithSample, isPublicDemo } from "./demo";
 import { LANGS, pickLang, translator, type Lang } from "./i18n";
-import { DICTS } from "./lang";
-import { memoryOrDown, usesMeko } from "./memory";
-import { seedSample } from "./seed";
+import { usesMeko } from "./memory";
+import { SITE } from "./site";
+import { wordsFor } from "./wording";
 
 const SESSION = "sk_session";
 const SESSION_DAYS = 30;
@@ -19,22 +20,16 @@ export interface Viewer {
   isSample: boolean;
 }
 
-/** The database, with sample data on a first local run so there is something to look at. */
+/** The database, with sample data on a first local run or in a public demo, so there is something to look at. */
 export async function app(): Promise<Db> {
   const db = await getDb();
-  if (db.kind === "local") await seedOnce(db);
+  if ((db.kind === "local" && !usesMeko()) || isPublicDemo(db)) await seedOnce(db);
   return db;
 }
 
 const store = globalThis as typeof globalThis & { __secondknockSeed?: Promise<void> };
 function seedOnce(db: Db): Promise<void> {
-  store.__secondknockSeed ??= (async () => {
-    const rows = await db.query<{ n: string | number }>("SELECT count(*) AS n FROM technician");
-    if (Number(rows[0]!.n) > 0) return;
-    const memory = await memoryOrDown();
-    // Meko can't undo sharing, so sample data only goes in by itself when memory is local too.
-    if (memory.kind === "local") await seedSample(db, memory, { share: true });
-  })().catch((err) => {
+  store.__secondknockSeed ??= fillWithSample(db).then(() => {}, (err) => {
     store.__secondknockSeed = undefined;
     throw err;
   });
@@ -43,6 +38,8 @@ function seedOnce(db: Db): Promise<void> {
 
 /** Sample sign-in. Off on a real database unless it is turned on. */
 export const isDemo = (db: Db) => db.kind === "local" || process.env.SECONDKNOCK_DEMO === "1";
+/** Anyone on the internet can sign in as a sample person, so online they may not add what others will see. */
+export const isGuest = (db: Db, me: Viewer) => me.isSample && db.kind !== "local";
 /** Skipping ahead could share a fix nobody waited for, and Meko can't take that back. So with Meko it has to be asked for. */
 export const canMoveClock = (db: Db) => process.env.SECONDKNOCK_DEMO === "1" || (db.kind === "local" && !usesMeko());
 
@@ -54,7 +51,8 @@ export async function currentLang(): Promise<Lang> {
 
 export async function words() {
   const lang = await currentLang();
-  return { lang, dict: DICTS[lang], t: translator(DICTS[lang]) };
+  const dict = await wordsFor(await getDb(), lang);
+  return { lang, dict, t: translator(dict) };
 }
 
 export async function startSession(db: Db, technicianId: string): Promise<void> {
@@ -62,7 +60,7 @@ export async function startSession(db: Db, technicianId: string): Promise<void> 
   (await cookies()).set(SESSION, `${value}.${sign(await appSecret(db), "session", value)}`, {
     httpOnly: true,
     sameSite: "lax",
-    secure: process.env.APP_URL?.startsWith("https://") ?? false,
+    secure: SITE.startsWith("https://"),
     maxAge: SESSION_DAYS * 86_400,
     path: "/",
   });
@@ -114,7 +112,7 @@ export function pickReasoner(): Reasoner {
 }
 
 export const appUrl = async (): Promise<string> => {
-  if (process.env.APP_URL) return process.env.APP_URL.replace(/\/$/, "");
+  if (SITE) return SITE;
   const h = await headers();
   return `${h.get("x-forwarded-proto")?.split(",")[0] ?? "http"}://${h.get("host") ?? "localhost:3310"}`;
 };

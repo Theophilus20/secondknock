@@ -132,5 +132,5 @@ test("with Meko out of reach, a search says so and a repair is still saved", asy
   assert.ok(reply.kind === "advice" && reply.trace.error === "unreachable" && reply.fixes.length === 0);
   const saved = await logRepair(db, down, repair({ jobId: reply.jobId }));
   assert.equal(saved.savedToMemory, false);
-  assert.equal((await sweep(db, memory)).saved, 1);
+  assert.equal((await sweep(db, async () => memory)).saved, 1);
 });

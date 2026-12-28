@@ -27,12 +27,16 @@ export interface Scale {
   floor: number;
   /** How much shared words add to a fix's score. */
   words: number;
+  /** Set when the search knows English best, so a complaint in another language is put in English words too. */
+  english: boolean;
 }
 
 /** The Meko features Secondknock uses. Method names follow the MCP tools they call. */
 export interface Memory {
   kind: "meko" | "local";
   scale: Scale;
+  /** Set when this is one technician's own Meko account: the account everyone else's work goes through. */
+  workshop?: Memory;
   conversationCreate(input: { sessionId: string; title: string }): Promise<string>;
   conversationAddMessage(input: {
     conversationId: string;
@@ -42,11 +46,17 @@ export interface Memory {
     plan: string[];
     seed: string;
   }): Promise<void>;
-  contextSearch(input: { conversationId: string; query: string; limit: number }): Promise<SearchResult>;
+  /** `only` asks one place: private notes, or shared fixes and guides. */
+  contextSearch(input: { conversationId: string; query: string; limit: number; only?: "memory" | "knowledge_base" }): Promise<SearchResult>;
   memoryAdd(input: { conversationId: string; text: string; metadata: Record<string, string> }): Promise<string>;
+  /** Takes back a private note. Shared ones can't be taken back. */
+  memoryRemove(input: { conversationId: string; memoryId: string }): Promise<void>;
   /** One-way in Meko. Callers must have a person's approval first. */
   memoryPromote(input: { conversationId: string; memoryId: string }): Promise<"promoted" | "not_found">;
-  uploadManual(input: { conversationId: string; filename: string; body: string }): Promise<void>;
+  /** `replaces` is the title of an older version, which goes only once the new one is in. */
+  uploadManual(input: { conversationId: string; filename: string; body: string; replaces?: string }): Promise<void>;
+  /** Removes the manual with this reference in its title. */
+  removeManual(input: { conversationId: string; ref: string; title: string }): Promise<void>;
   artifactPut(input: {
     conversationId: string;
     filename: string;

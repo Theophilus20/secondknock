@@ -147,3 +147,22 @@ export function sharedWords(complaint: string, fix: string): number {
   const known = terms(fix);
   return said.length === 0 ? 0 : said.filter((t) => known.has(t)).length / said.length;
 }
+
+/** How to say each idea to a search that only knows English well. Ideas not listed go by their own name. */
+const SAY: Record<string, string> = {
+  dead: "will not turn on", off: "goes off", runtime: "does not last", nocharge: "does not charge", charge: "charging", panel: "solar panel",
+  port: "charging port", light: "light", dim: "dim light", flicker: "flickers", sun: "sunlight", beep: "beeps", load: "overload", heat: "overheats",
+  sound: "sound", call: "phone call", speaker: "earpiece speaker", loose: "loose when moved", percent: "battery percent", clean: "clean", usb: "USB",
+};
+
+/**
+ * The repair words of a text, in English. Meko's search finds nothing for a complaint written in
+ * Swahili or Hindi, so the ideas we know are added in words it does find.
+ */
+export function inEnglish(text: string): string {
+  const ideas = [...terms(text)].filter((t) => t.startsWith("c") && NAMED.has(t.slice(1))).map((t) => t.slice(1));
+  // "Does not charge" already says "charging".
+  const said = ideas.filter((i) => !(i === "charge" && ideas.includes("nocharge")));
+  return said.map((i) => SAY[i] ?? i).join(", ");
+}
+const NAMED = new Set([...Object.keys(CONCEPTS), "nocharge", "dead", "off", "runtime"]);

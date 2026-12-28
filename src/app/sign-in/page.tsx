@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { Closed } from "@/components/device";
+import { isPublicDemo } from "@/lib/demo";
 import { isCategory } from "@/lib/safety";
 import { app, isDemo, viewer, words } from "@/lib/server";
 import { signInSample } from "../actions";
@@ -28,6 +29,7 @@ export default async function SignIn({ searchParams }: { searchParams: Promise<{
           <section className="stack">
             <h2>{t("signin.sample")}</h2>
             <p className="soft">{t("signin.sampleb")}</p>
+            {isPublicDemo(db) && <p className="soft">{t("signin.shared")}</p>}
             <form action={signInSample}>
               <input type="hidden" name="d" value={kind ?? ""} />
               <ul className="choices">{samples.map((p) => <li key={p.id}><button name="id" value={p.id}>{p.name}</button></li>)}</ul>

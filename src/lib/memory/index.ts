@@ -1,6 +1,8 @@
-import { getDb } from "../db";
+import { ownKey } from "../accounts";
+import { getDb, type Db } from "../db";
 import { LocalMemory } from "./local";
 import { connectMeko, MekoMemory } from "./mcp";
+import { OwnMemory } from "./own";
 import { MemoryError, type Memory } from "./types";
 
 const store = globalThis as typeof globalThis & { __secondknockMemory?: Promise<Memory> };
@@ -36,6 +38,33 @@ export async function memoryOrDown(): Promise<Memory> {
     console.error("Could not connect to Meko:", err instanceof Error ? err.message : err);
     return new MekoMemory(async () => { throw new MemoryError("unreachable", "Meko could not be reached"); }, "");
   }
+}
+
+const mine = globalThis as typeof globalThis & { __secondknockOwn?: Map<string, { key: string; open: Promise<Memory> }> };
+const MOST_OPEN = 40;
+
+/**
+ * The memory one technician works in. With their own key their unproven fixes are kept by their own
+ * Meko account, where no other key reaches them. Without one they are kept under the workshop's.
+ */
+export async function memoryFor(db: Db, technicianId: string): Promise<Memory> {
+  const workshop = await memoryOrDown();
+  if (!usesMeko()) return workshop;
+  const key = await ownKey(db, technicianId);
+  if (!key) return workshop;
+  const all = (mine.__secondknockOwn ??= new Map());
+  let at = all.get(technicianId);
+  if (at?.key !== key) {
+    const open = connectMeko({ apiKey: key, datapackId: process.env.MEKO_DATAPACK_ID!, url: process.env.MEKO_MCP_URL }).then((c) => c.memory as Memory);
+    open.catch(() => all.delete(technicianId)); // the next request tries again
+    all.set(technicianId, (at = { key, open }));
+    if (all.size > MOST_OPEN) all.delete(all.keys().next().value!);
+  }
+  const own = await at.open.catch((err: unknown): Memory => {
+    console.error("Could not connect with a technician's own key:", err instanceof Error ? err.message : err);
+    return new MekoMemory(async () => { throw new MemoryError("own_key_failed", "Meko did not accept this technician's key"); }, "");
+  });
+  return new OwnMemory(own, workshop);
 }
 
 export * from "./types";

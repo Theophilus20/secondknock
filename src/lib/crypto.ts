@@ -1,4 +1,4 @@
-import { createHmac, randomBytes, scrypt, timingSafeEqual } from "node:crypto";
+import { createCipheriv, createDecipheriv, createHmac, randomBytes, scrypt, timingSafeEqual } from "node:crypto";
 import { promisify } from "node:util";
 import type { Db } from "./db";
 
@@ -25,6 +25,28 @@ export function verify(secret: string, purpose: string, value: string, signature
   const expected = Buffer.from(sign(secret, purpose, value));
   const actual = Buffer.from(signature);
   return expected.length === actual.length && timingSafeEqual(expected, actual);
+}
+
+const sealingKey = (secret: string, purpose: string) => createHmac("sha256", secret).update(`seal\n${purpose}`).digest();
+
+/** Locks a text so that only this app, with the same secret, can read it again. */
+export function seal(secret: string, purpose: string, text: string): string {
+  const iv = randomBytes(12);
+  const c = createCipheriv("aes-256-gcm", sealingKey(secret, purpose), iv);
+  const body = Buffer.concat([c.update(text, "utf8"), c.final()]);
+  return [iv, c.getAuthTag(), body].map((b) => b.toString("base64url")).join(".");
+}
+
+export function open(secret: string, purpose: string, sealed: string): string | null {
+  const [iv, tag, body] = sealed.split(".").map((s) => Buffer.from(s, "base64url"));
+  if (iv?.length !== 12 || tag?.length !== 16 || !body) return null;
+  try {
+    const d = createDecipheriv("aes-256-gcm", sealingKey(secret, purpose), iv);
+    d.setAuthTag(tag);
+    return Buffer.concat([d.update(body), d.final()]).toString("utf8");
+  } catch {
+    return null;
+  }
 }
 
 /** Signs sessions and follow-up links. Must be set in production; made once and kept locally otherwise. */

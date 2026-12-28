@@ -2,7 +2,7 @@ import { redirect } from "next/navigation";
 import { Bench } from "@/components/bench/bench";
 import { isMine, listFixes } from "@/lib/fixes";
 import { isCategory } from "@/lib/safety";
-import { app, viewer } from "@/lib/server";
+import { app, isGuest, viewer } from "@/lib/server";
 import { tallies } from "@/lib/tallies";
 
 export default async function Home({ searchParams }: { searchParams: Promise<{ d?: string | string[] }> }) {
@@ -12,5 +12,5 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ d
   if (!me && isCategory(d)) redirect(`/sign-in?d=${d}`);
   // Only what this person may see is counted. An unproven fix is private to whoever logged it.
   const seen = (await listFixes(db)).filter((f) => f.state !== "retired" && (f.shared || isMine(f, me?.id)));
-  return <Bench signedIn={me !== null} tally={tallies(seen)} />;
+  return <Bench signedIn={me !== null} photos={me !== null && !isGuest(db, me)} tally={tallies(seen)} />;
 }

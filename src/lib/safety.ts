@@ -4,8 +4,8 @@ import { fold } from "./fold";
 
 export const CATEGORIES = ["solar_lamp", "solar_kit", "inverter", "phone"] as const;
 export type Category = (typeof CATEGORIES)[number];
-/** The label that says which device a stored text is about. */
-export const DEVICE_MARK = /\[(solar_lamp|solar_kit|inverter|phone)\]/g;
+/** The label that says which device a stored text is about, and which maker's when it holds for one only. */
+export const DEVICE_MARK = /\[(solar_lamp|solar_kit|inverter|phone)(?:: ([^\]\n]{1,40}))?\]/g;
 
 export function isCategory(v: unknown): v is Category {
   return typeof v === "string" && (CATEGORIES as readonly string[]).includes(v);

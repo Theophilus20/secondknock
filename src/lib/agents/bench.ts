@@ -1,10 +1,12 @@
 import { now } from "../clock";
 import type { Db } from "../db";
-import { isMine, type Fix } from "../fixes";
+import { isMine, type Fix, type FixText } from "../fixes";
+import type { Lang } from "../i18n";
 import { newId } from "../ids";
-import { lookup, type Lookup, type Rejected, NOTHING_FOUND } from "../lookup";
+import { lookup, type Lookup, type Passage, type Rejected, NOTHING_FOUND } from "../lookup";
 import type { Memory } from "../memory/types";
 import { terms } from "../memory/lexicon";
+import { bestPhoto, photosOf, type PhotoView } from "../photos";
 import { scrub } from "../privacy";
 import { stopReason, warningsFor, type Category, type StopReason, type Warning } from "../safety";
 import type { FixState, HeldRecord } from "../trust";
@@ -13,15 +15,15 @@ import type { FixState, HeldRecord } from "../trust";
 
 export const MAX_QUESTIONS = 3;
 
-export interface FixView {
+export interface FixView extends FixText {
   id: string;
   ref: string;
   state: FixState;
   record: HeldRecord;
-  symptom: string;
-  cause: string;
-  steps: string;
-  parts: string;
+  lang: Lang;
+  translations: Partial<Record<Lang, FixText>>;
+  /** A real one, taken during a repair with this fix. */
+  photo: PhotoView | null;
   cost: number | null;
   device: { brand: string; model: string; category: Category };
   loggedByName: string;
@@ -58,7 +60,7 @@ export type BenchReply =
       lead: Lead;
       fixes: FixView[];
       avoid: FixView[];
-      manuals: string[];
+      manuals: Passage[];
       conversations: string[];
       warnings: Warning[];
       /** Written by the model, if one is in use. Never carries a record or a claim of proof. */
@@ -127,12 +129,15 @@ export const rulesReasoner: Reasoner = {
   },
 };
 
-export function toView(f: Fix, viewerId: string): FixView {
+export function toView(f: Fix, viewerId: string, photo: PhotoView | null = null): FixView {
   return {
     id: f.id,
     ref: f.ref,
     state: f.state,
     record: f.record,
+    lang: f.lang,
+    translations: f.translations,
+    photo,
     symptom: f.symptom,
     cause: f.cause,
     steps: f.steps,
@@ -232,6 +237,7 @@ export async function bench(db: Db, memory: Memory, reasoner: Reasoner, input: B
       technicianId: activeJob.technicianId,
       query: scrub(query),
       category,
+      model: activeJob.model,
     });
   const { decision, usage } = await reasoner.decide(activeJob, said, search);
 
@@ -291,15 +297,16 @@ export async function bench(db: Db, memory: Memory, reasoner: Reasoner, input: B
   // The chosen fix comes first. The rest keep the order their records earned.
   const ordered = [...l.candidates].sort(
     (a, b) => Number(b.fix.ref === decision.ref) - Number(a.fix.ref === decision.ref),
-  );
+  ).slice(0, 3);
+  const photos = await photosOf(db, ordered.map((c) => c.fix.id), input.technicianId);
   return {
     kind: "advice",
     jobId: activeJob.id,
     category: decision.category,
     lead: decision.lead,
-    fixes: ordered.slice(0, 3).map((c) => toView(c.fix, input.technicianId)),
+    fixes: ordered.map((c) => toView(c.fix, input.technicianId, bestPhoto(photos.get(c.fix.id), activeJob.model))),
     avoid: l.avoid.slice(0, 3).map((c) => toView(c.fix, input.technicianId)),
-    manuals: l.manuals.map((h) => h.text),
+    manuals: l.manuals,
     conversations: l.conversations.map((h) => h.text.slice(0, 400)),
     warnings: warningsFor(decision.category),
     note: decision.note,
@@ -307,7 +314,10 @@ export async function bench(db: Db, memory: Memory, reasoner: Reasoner, input: B
   };
 }
 
-/** Meko keeps the turn with its reasoning, so the decision can be read back there too. */
+/**
+ * Meko keeps the turn with its reasoning, so the decision can be read back there too. Everyone on a
+ * datapack can read its conversations, so a fix that isn't shared is named but never described.
+ */
 async function saveTurn(memory: Memory, job: Job, trace: Trace, l: Lookup): Promise<void> {
   if (!job.conversationId) return;
   const chosen = l.candidates.find((c) => c.fix.ref === trace.chosenRef);
@@ -318,7 +328,7 @@ async function saveTurn(memory: Memory, job: Job, trace: Trace, l: Lookup): Prom
     await memory.conversationAddMessage({
       conversationId: job.conversationId,
       input: job.complaint,
-      output: `${chosen ? `Suggested ${chosen.fix.ref}: ${chosen.fix.steps}` : `${NOTHING_FOUND} Lead: ${trace.lead}.`}${mark}`,
+      output: `${chosen ? `Suggested ${chosen.fix.ref}${chosen.fix.shared ? `: ${chosen.fix.steps}` : ", which is not shared yet."}` : `${NOTHING_FOUND} Lead: ${trace.lead}.`}${mark}`,
       reasoning: chosen
         ? `${chosen.fix.ref} is ${chosen.fix.state}. ${record}`
         : "No fix with a usable record matched this fault.",

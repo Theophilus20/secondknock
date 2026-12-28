@@ -10,7 +10,7 @@ import { flag, open } from "./setup";
 
 const { db, memory } = await open();
 if (flag("manuals")) {
-  console.log(`Uploaded ${await uploadManuals(memory)} manuals.`);
+  console.log(`Uploaded ${await uploadManuals(memory, true)} manuals.`);
 } else {
   const { fixes } = await seedSample(db, memory, { share: memory.kind === "local" || flag("promote") });
   console.log(fixes ? `Added ${fixes} sample fixes to ${memory.kind === "meko" ? "Meko" : "the local stand-in"}.` : "Sample data is already there.");

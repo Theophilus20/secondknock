@@ -89,7 +89,7 @@ export function readContextSearch(json: Json): SearchResult {
 export class MekoMemory implements Memory {
   readonly kind = "meko" as const;
   /** Set from results/meko-raw.json. See "How Meko scores" in docs/EVALUATION.md. */
-  readonly scale = { ask: 20, floor: 0.5, words: 0.3 };
+  readonly scale = { ask: 20, floor: 0.5, words: 0.3, english: true };
 
   constructor(
     private readonly call: CallTool,
@@ -120,8 +120,8 @@ export class MekoMemory implements Memory {
     });
   }
 
-  async contextSearch({ conversationId, query, limit }: Parameters<Memory["contextSearch"]>[0]) {
-    return readContextSearch(await this.tool("context_search", { conversation_id: conversationId, query, limit }));
+  async contextSearch({ conversationId, query, limit, only }: Parameters<Memory["contextSearch"]>[0]) {
+    return readContextSearch(await this.tool("context_search", { conversation_id: conversationId, query, limit, ...(only && { force_source: only }) }));
   }
 
   async memoryAdd({ conversationId, text, metadata }: Parameters<Memory["memoryAdd"]>[0]) {
@@ -135,6 +135,10 @@ export class MekoMemory implements Memory {
     return id;
   }
 
+  async memoryRemove({ conversationId, memoryId }: Parameters<Memory["memoryRemove"]>[0]) {
+    await this.tool("memory_delete_by_id", { conversation_id: conversationId, memory_id: memoryId });
+  }
+
   async memoryPromote({ conversationId, memoryId }: Parameters<Memory["memoryPromote"]>[0]) {
     const r = await this.tool("memory_promote", { conversation_id: conversationId, memory_ids: [memoryId] });
     const done = [...((r.inserted_ids as string[]) ?? []), ...((r.updated_ids as string[]) ?? [])];
@@ -143,7 +147,8 @@ export class MekoMemory implements Memory {
     throw new MemoryError("bad_reply", "memory_promote reported nothing promoted");
   }
 
-  async uploadManual({ conversationId, filename, body }: Parameters<Memory["uploadManual"]>[0]) {
+  async uploadManual({ conversationId, filename, body, replaces }: Parameters<Memory["uploadManual"]>[0]) {
+    const old = replaces ? await this.manualIds(conversationId, replaces, replaces) : [];
     const bytes = Buffer.from(body, "utf8");
     const offer = await this.tool("knowledgebase_upload_document", {
       conversation_id: conversationId,
@@ -160,6 +165,22 @@ export class MekoMemory implements Memory {
     form.append("file", new Blob([bytes], { type: "text/markdown" }), filename); // S3 needs the file last
     const res = await this.fetcher(url, { method: "POST", body: form });
     if (!res.ok) throw new MemoryError("upload_failed", `${filename}: HTTP ${res.status}`);
+    await this.dropDocuments(conversationId, old);
+  }
+
+  async removeManual({ conversationId, ref, title }: Parameters<Memory["removeManual"]>[0]) {
+    await this.dropDocuments(conversationId, await this.manualIds(conversationId, ref, title));
+  }
+
+  private async manualIds(conversationId: string, ref: string, title: string): Promise<string[]> {
+    // Uploading doesn't say what the document's id will be. Only a search result does.
+    const r = await this.tool("context_search", { conversation_id: conversationId, query: ref === title ? title : `${title} (${ref})`, limit: 20, force_source: "knowledge_base" });
+    const found = ((r.results ?? r) as Json).knowledge_base as Json[] | null | undefined;
+    return [...new Set((found ?? []).filter((k) => String(k.chunk_text).includes(ref) && k.document_id).map((k) => String(k.document_id)))];
+  }
+
+  private async dropDocuments(conversationId: string, ids: string[]) {
+    for (const id of ids) await this.call("knowledgebase_delete_document", { document_id: id, conversation_id: conversationId, datapack_id: this.datapackId }).then(readReply);
   }
 
   async artifactPut(a: Parameters<Memory["artifactPut"]>[0]) {
@@ -192,6 +213,9 @@ export class MekoMemory implements Memory {
   }
 }
 
+const BUSY = new Set([502, 503, 504]);
+const ONLY_READS = new Set(["context_search", "datapack_search", "datapack_describe", "memory_search"]);
+
 export async function connectMeko(opts: { apiKey: string; datapackId: string; url?: string }): Promise<{
   memory: MekoMemory;
   client: Client;
@@ -218,6 +242,11 @@ export async function connectMeko(opts: { apiKey: string; datapackId: string; ur
     try {
       return await send(using, name, args);
     } catch (err) {
+      // The server in front of Meko is sometimes busy for a moment. Asking a question twice does no harm.
+      if (err instanceof StreamableHTTPError && BUSY.has(err.code ?? 0) && ONLY_READS.has(name)) {
+        await new Promise((r) => setTimeout(r, 400));
+        return send(using, name, args);
+      }
       // 404 means the server has forgotten this session, so it did nothing. Start another and ask again.
       if (!(err instanceof StreamableHTTPError && err.code === 404)) throw err;
       if (live === using) live = connect();

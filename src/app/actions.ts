@@ -3,6 +3,7 @@
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { after } from "next/server";
+import { forgetKey, moveNotes, saveKey, tryKey } from "@/lib/accounts";
 import { bench, type BenchReply } from "@/lib/agents/bench";
 import { findDuplicate, mergeFix } from "@/lib/agents/foreman";
 import { getFollowup } from "@/lib/agents/second-knock";
@@ -12,10 +13,13 @@ import { checkCode, readKnockToken } from "@/lib/crypto";
 import { readCost } from "@/lib/digits";
 import { answerFollowup, decide, getFix, isMine, listFixes, logRepair, type AnswerProblem, type DecisionProblem } from "@/lib/fixes";
 import { isKey, type Key } from "@/lib/i18n";
-import { getMemory, memoryOrDown } from "@/lib/memory";
+import { addManual, MOST_LETTERS, MOST_PAGES, removeManual } from "@/lib/manuals";
+import { memoryFor, memoryOrDown, usesMeko } from "@/lib/memory";
+import { decidePhoto, removePhoto, savePhoto } from "@/lib/photos";
 import { scrub } from "@/lib/privacy";
 import { handlesHurtBattery, isCategory, stopReason, type StopReason } from "@/lib/safety";
-import { app, canMoveClock, endSession, isDemo, pickReasoner, requireViewer, startSession, viewer, words } from "@/lib/server";
+import { app, canMoveClock, currentLang, endSession, isDemo, isGuest, pickReasoner, requireViewer, startSession, viewer, words } from "@/lib/server";
+import { settleWording, suggest } from "@/lib/wording";
 
 const text = (v: unknown, max: number) => (typeof v === "string" ? v.trim().slice(0, max) : "");
 
@@ -68,7 +72,7 @@ export async function signOut(): Promise<void> {
 
 export async function askBench(input: { jobId: string | null; said: string; category: string; model: string }): Promise<BenchReply> {
   const { db, me } = await requireViewer();
-  return bench(db, await memoryOrDown(), pickReasoner(), {
+  return bench(db, await memoryFor(db, me.id), pickReasoner(), {
     technicianId: me.id,
     jobId: input.jobId ? text(input.jobId, 60) : null,
     said: text(input.said, 1500),
@@ -91,7 +95,7 @@ export interface LogInput {
   customerName: string;
   customerPhone: string;
 }
-export type LogResult = { ref: string; due: string; saved: boolean; shared: boolean } | { problem: Key } | { stop: StopReason };
+export type LogResult = { ref: string; repairId: string; due: string; saved: boolean; shared: boolean } | { problem: Key } | { stop: StopReason };
 
 export async function saveRepair(input: LogInput): Promise<LogResult> {
   const { db, me } = await requireViewer();
@@ -110,7 +114,7 @@ export async function saveRepair(input: LogInput): Promise<LogResult> {
   const customer = { name: text(input.customerName, 80), phone: text(input.customerPhone, 30) };
   // Cleaned before it is split, or a phone number typed here would be cut in two and missed.
   const [brand = "", ...rest] = scrub(text(input.model, 80), customer).split(/\s+/);
-  const saved = await logRepair(db, await memoryOrDown(), {
+  const saved = await logRepair(db, await memoryFor(db, me.id), {
     technicianId: me.id,
     jobId: input.jobId ? text(input.jobId, 60) : null,
     fixId,
@@ -123,10 +127,11 @@ export async function saveRepair(input: LogInput): Promise<LogResult> {
     parts: text(input.parts, 300),
     cost: readCost(text(input.cost, 20)),
     customer,
+    lang: await currentLang(),
   });
   const fix = await getFix(db, saved.fixId);
   revalidatePath("/", "layout");
-  return { ref: saved.ref, due: saved.dueAt.toISOString(), saved: saved.savedToMemory, shared: fix?.shared ?? false };
+  return { ref: saved.ref, repairId: saved.repairId, due: saved.dueAt.toISOString(), saved: saved.savedToMemory, shared: fix?.shared ?? false };
 }
 
 export async function answerMine(id: string, held: boolean): Promise<AnswerProblem | null> {
@@ -152,9 +157,11 @@ const problemKey = (p: DecisionProblem): Key => {
   return isKey(key) ? key : "approve.memory_failed";
 };
 
-export async function decideFix(fixId: string, approve: boolean): Promise<Key | null> {
+const ids = (v: unknown) => (Array.isArray(v) ? v.slice(0, 50).map((x) => text(x, 60)) : []);
+
+export async function decideFix(fixId: string, approve: boolean, photos: string[]): Promise<Key | null> {
   const { db, me } = await requireViewer();
-  const done = await decide(db, await memoryOrDown(), { fixId: text(fixId, 60), approver: me.id, approve: approve === true });
+  const done = await decide(db, await memoryFor(db, me.id), { fixId: text(fixId, 60), approver: me.id, approve: approve === true, photos: ids(photos) });
   revalidatePath("/", "layout");
   return "problem" in done ? problemKey(done.problem) : null;
 }
@@ -179,7 +186,7 @@ export async function saveCard(fixId: string): Promise<boolean> {
   if (!fix || (!fix.shared && !isMine(fix, me.id))) return false;
   const { t } = await words();
   try {
-    const memory = await getMemory();
+    const memory = await memoryFor(db, me.id);
     const conversationId = await memory.conversationCreate({ sessionId: `fix-${fix.id}`, title: `Fix ${fix.ref}` });
     await memory.artifactPut({ conversationId, filename: `${fix.ref}.md`, contentType: "text/markdown", body: cardText(fix, t) });
     return true;
@@ -187,6 +194,109 @@ export async function saveCard(fixId: string): Promise<boolean> {
     console.error("Could not save the repair card:", err instanceof Error ? err.message : err);
     return false;
   }
+}
+
+/** The photo goes in after its repair, so a bad picture never costs anyone what they typed. */
+export async function addPhoto(repairId: string, form: FormData): Promise<boolean> {
+  const { db, me } = await requireViewer();
+  const file = form.get("photo");
+  if (isGuest(db, me) || !(file instanceof Blob)) return false;
+  const at = (name: string) => (form.has(name) ? Number(form.get(name)) : null);
+  return savePhoto(db, { repairId: text(repairId, 60), technicianId: me.id, bytes: new Uint8Array(await file.arrayBuffer()), x: at("x"), y: at("y") });
+}
+
+export async function dropPhoto(id: string): Promise<boolean> {
+  const { db, me } = await requireViewer();
+  const gone = await removePhoto(db, text(id, 60), me.id);
+  revalidatePath("/", "layout");
+  return gone;
+}
+
+export async function settlePhoto(id: string, approve: boolean): Promise<Key | null> {
+  const { db, me } = await requireViewer();
+  if (isGuest(db, me)) return "guest";
+  const done = await decidePhoto(db, { id: text(id, 60), by: me.id, approve: approve === true });
+  revalidatePath("/", "layout");
+  return done ? null : "word.gone";
+}
+
+/** Tries the key first, so a wrong one never replaces one that works. */
+export async function connectKey(_: Key | null, form: FormData): Promise<Key | null> {
+  const { db, me } = await requireViewer();
+  const key = text(form.get("key"), 500);
+  if (me.isSample) return "guest";
+  if (!usesMeko()) return "set.nomeko";
+  if (!key) return "set.bad";
+  const problem = await tryKey(key, process.env.MEKO_DATAPACK_ID!, process.env.MEKO_MCP_URL);
+  if (problem) return problem;
+  const before = await memoryFor(db, me.id);
+  await saveKey(db, me.id, key);
+  const moving = moveNotes(db, me.id, before, await memoryFor(db, me.id));
+  after(moving.then(() => undefined));
+  revalidatePath("/settings");
+  return null;
+}
+
+export async function disconnectKey(): Promise<void> {
+  const { db, me } = await requireViewer();
+  const own = await memoryFor(db, me.id);
+  await forgetKey(db, me.id);
+  const moving = moveNotes(db, me.id, own, await memoryOrDown());
+  after(moving.then(() => undefined));
+  revalidatePath("/settings");
+}
+
+export interface ManualInput {
+  title: string;
+  maker: string;
+  category: string;
+  url: string;
+  pages: string[];
+  allowed: boolean;
+}
+
+export async function saveManual(input: ManualInput): Promise<Key | null> {
+  const { db, me } = await requireViewer();
+  if (isGuest(db, me)) return "guest";
+  // The title becomes a heading in the stored text, so it stays on one line and loses the signs headings use.
+  const line = (v: unknown, max: number) => text(v, max).replace(/[\s#[\]>]+/g, " ").trim();
+  const title = line(input.title, 120);
+  const maker = line(input.maker, 40);
+  const pages = Array.isArray(input.pages) ? input.pages.map((p) => (typeof p === "string" ? p : "")) : [];
+  const letters = pages.reduce((n, p) => n + p.length, 0);
+  if (!title || !maker || !isCategory(input.category) || input.allowed !== true || !letters) return "man.missing";
+  if (pages.length > MOST_PAGES || letters > MOST_LETTERS) return "man.badfile";
+  const url = text(input.url, 400);
+  try {
+    await addManual(db, await memoryOrDown(), { title, maker, category: input.category, url: /^https:\/\/\S+$/.test(url) ? url : "", pages, addedBy: me.id });
+  } catch (err) {
+    console.error("Could not add the manual:", err instanceof Error ? err.message : err);
+    return "man.failed";
+  }
+  revalidatePath("/manuals");
+  return null;
+}
+
+export async function dropManual(form: FormData): Promise<void> {
+  const { db, me } = await requireViewer();
+  await removeManual(db, await memoryOrDown(), text(form.get("id"), 60), me.id);
+  revalidatePath("/manuals");
+}
+
+export async function suggestWording(key: string, body: string): Promise<Key | null> {
+  const { db, me } = await requireViewer();
+  if (isGuest(db, me)) return "guest";
+  const problem = await suggest(db, { lang: await currentLang(), key: text(key, 60), body: text(body, 1600), by: me.id });
+  revalidatePath("/wording");
+  return problem;
+}
+
+export async function decideWording(id: string, agree: boolean): Promise<Key | null> {
+  const { db, me } = await requireViewer();
+  if (isGuest(db, me)) return "guest";
+  const problem = await settleWording(db, { id: text(id, 60), by: me.id, agree: agree === true });
+  revalidatePath("/", "layout");
+  return problem;
 }
 
 /** Moves the demo clock. Real workspaces never see this. */

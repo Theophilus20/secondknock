@@ -133,7 +133,7 @@ test("a repair logged while memory is down is saved by the next sweep", async ()
   assert.equal(r.savedToMemory, false);
   const reply = advice(await runBench(db, down, rulesReasoner, { ...ask, technicianId: "amara", said: "lamp will not charge" }));
   assert.equal(reply.trace.error, "unreachable", "a failed search is not reported as nothing found");
-  assert.equal((await sweep(db, memory)).saved, 1);
+  assert.equal((await sweep(db, async () => memory)).saved, 1);
   assert.ok((await getFix(db, r.fixId))?.memoryId);
 });
 
@@ -155,9 +155,11 @@ test("a guide for another kind of device is never offered", async () => {
   await uploadManuals(memory);
   for (const category of ["inverter", "solar_kit", "phone", "solar_lamp"] as const) {
     const reply = advice(await runBench(db, memory, rulesReasoner, { technicianId: "amara", jobId: null, category, model: "", said: "battery gets hot, charge lasts ten minutes and the light goes off" }));
-    for (const m of reply.manuals) assert.doesNotMatch(m, /\[\w+\]/, "the marks are for sorting, not for reading");
+    assert.ok(reply.manuals.length > 0, category);
+    for (const m of reply.manuals) assert.doesNotMatch(`${m.title} ${m.body} ${m.source}`, /\[\w+|Section:|Source:/, "the marks are for sorting, not for reading");
     const name = { inverter: "Small inverter", solar_kit: "Solar home", phone: "Phone", solar_lamp: "Small solar lamp" }[category];
-    assert.ok(reply.manuals.every((m) => m.toLowerCase().startsWith(name.toLowerCase())), `${category}: ${reply.manuals.map((m) => m.slice(0, 40))}`);
+    assert.ok(reply.manuals[0]!.source.toLowerCase().startsWith(name.toLowerCase()), `${category}: ${reply.manuals.map((m) => m.source)}`);
+    assert.ok(!reply.manuals.some((m) => /victron|luminous/i.test(m.source) !== (category === "inverter") && m.url), `${category}: ${reply.manuals.map((m) => m.source)}`);
   }
 });
 
@@ -229,7 +231,7 @@ test("every symptom on the list leads to the right fix or the right page of the 
   for (const round of [1, 2]) {
     for (const k of KINDS) for (const s of SYMPTOMS[k]) {
       const reply = advice(await runBench(db, memory, rulesReasoner, { technicianId: "sample_luis", jobId: null, category: k, model: "", said: s.query }));
-      const top = reply.lead === "shared" || reply.lead === "own" ? reply.fixes[0]!.cause : reply.lead === "manual" ? reply.manuals[0]!.split("\n")[0]! : reply.conversations.join();
+      const top = reply.lead === "shared" || reply.lead === "own" ? reply.fixes[0]!.cause : reply.lead === "manual" ? reply.manuals[0]!.title : reply.conversations.join();
       assert.match(top, want[`${k} ${s.key}`]!, `round ${round}, ${k}: ${s.query} (${reply.lead})`);
     }
   }

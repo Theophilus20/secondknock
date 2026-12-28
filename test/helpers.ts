@@ -1,13 +1,17 @@
 import { DAY, setSimulatedDays, simulatedDays } from "../src/lib/clock";
-import { openLocal, type Db } from "../src/lib/db";
+import { openLocal, openPostgres, type Db } from "../src/lib/db";
 import { logRepair, type RepairInput } from "../src/lib/fixes";
 import { LocalMemory } from "../src/lib/memory/local";
 
 let shared: Promise<{ db: Db; memory: LocalMemory }> | undefined;
 
-/** One database per test file, emptied for each test. Starting a new one is the slow part. */
+/**
+ * One database per test file, emptied for each test. Starting a new one is the slow part.
+ * TEST_DATABASE_URL runs the same tests on a real Postgres. Everything in that database is deleted.
+ */
+const testUrl = process.env.TEST_DATABASE_URL;
 export async function bench(): Promise<{ db: Db; memory: LocalMemory }> {
-  shared ??= openLocal().then(async (db) => ({ db, memory: await LocalMemory.open(db) }));
+  shared ??= (testUrl ? openPostgres(testUrl) : openLocal()).then(async (db) => ({ db, memory: await LocalMemory.open(db) }));
   const { db, memory } = await shared;
   const tables = await db.query<{ tablename: string }>("SELECT tablename FROM pg_tables WHERE schemaname = 'public'");
   await db.query(`TRUNCATE ${tables.map((t) => t.tablename).join(", ")} CASCADE`);

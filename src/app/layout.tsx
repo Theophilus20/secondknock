@@ -10,11 +10,13 @@ import { WordsProvider } from "@/components/i18n";
 import { proposals } from "@/lib/agents/foreman";
 import { listFollowups, openDue } from "@/lib/agents/second-knock";
 import { simulatedDays } from "@/lib/clock";
+import { waitingPhotos } from "@/lib/photos";
 import { app, isDemo, viewer, words } from "@/lib/server";
+import { SITE } from "@/lib/site";
 import { moveClock } from "./actions";
 
 export const metadata: Metadata = {
-  metadataBase: new URL(process.env.APP_URL || "http://localhost:3310"),
+  metadataBase: new URL(SITE || "http://localhost:3310"),
   title: { default: "Secondknock", template: "%s | Secondknock" },
   description: "Repair advice, checked 14 days later.",
 };
@@ -37,7 +39,7 @@ export default async function Layout({ children }: { children: ReactNode }) {
   if (me) {
     await openDue(db);
     due = (await listFollowups(db, me.id)).filter((f) => f.due && !f.answered).length;
-    waiting = (await proposals(db, me.id)).filter((p) => !p.problem).length;
+    waiting = (await proposals(db, me.id)).filter((p) => !p.problem).length + (await waitingPhotos(db, me.id)).length;
   }
   return (
     <html lang={lang} data-theme={theme === "dark" || theme === "light" ? theme : undefined} suppressHydrationWarning>

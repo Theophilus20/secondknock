@@ -129,7 +129,7 @@ function describe(l: Lookup): string {
   return JSON.stringify({
     fixes: l.candidates.slice(0, 5).map(brief),
     avoid: l.avoid.slice(0, 3).map(brief),
-    manual: l.manuals.map((h) => h.text),
+    manual: l.manuals.map((m) => ({ title: m.title, text: m.body, from: m.source })),
     past_conversations: l.conversations.map((h) => h.text.slice(0, 400)),
   });
 }

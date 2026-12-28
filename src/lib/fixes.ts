@@ -1,7 +1,9 @@
 import { DAY, now } from "./clock";
 import type { Db } from "./db";
+import { LANGS, type Lang } from "./i18n";
 import { newId, newRef } from "./ids";
-import { likeness } from "./memory/lexicon";
+import { languageOf } from "./language";
+import { inEnglish, likeness } from "./memory/lexicon";
 import { MemoryError, type Memory } from "./memory/types";
 import { scrub } from "./privacy";
 import type { Category } from "./safety";
@@ -15,16 +17,20 @@ import {
   type HeldRecord,
 } from "./trust";
 
-export interface Fix {
+/** The words of a fix that a reader may want in another language. */
+export interface FixText {
+  symptom: string;
+  cause: string;
+  steps: string;
+  parts: string;
+}
+
+export interface Fix extends FixText {
   id: string;
   ref: string;
   brand: string;
   model: string;
   category: Category;
-  symptom: string;
-  cause: string;
-  steps: string;
-  parts: string;
   cost: number | null;
   memoryId: string | null;
   shared: boolean;
@@ -39,6 +45,9 @@ export interface Fix {
   createdAt: Date;
   /** Set on a merged fix: the one that took over its record. */
   retiredInto: string | null;
+  /** The language it was logged in, and its words in others where they are known. */
+  lang: Lang;
+  translations: Partial<Record<Lang, FixText>>;
   record: HeldRecord;
 }
 
@@ -61,6 +70,8 @@ interface FixRow {
   is_sample: boolean;
   created_at: Date;
   retired_into: string | null;
+  lang: string;
+  translations: string;
   held: string | number;
   failed: string | number;
   used_by: string[];
@@ -70,7 +81,7 @@ interface FixRow {
 /** The join that decides trust: every fix with the outcomes recorded against it. */
 const SELECT_FIX = `
   SELECT f.id, f.ref, d.brand, d.model, d.category, f.symptom, f.cause, f.steps, f.parts, f.cost,
-         f.memory_id, f.shared, f.state, f.logged_by, t.name AS logged_by_name, f.is_sample, f.created_at, f.retired_into,
+         f.memory_id, f.shared, f.state, f.logged_by, t.name AS logged_by_name, f.is_sample, f.created_at, f.retired_into, f.lang, f.translations,
          count(u.id) FILTER (WHERE u.held) AS held,
          count(u.id) FILTER (WHERE NOT u.held) AS failed,
          array_agg(DISTINCT p.technician_id) FILTER (WHERE u.held) AS proven_by,
@@ -104,6 +115,8 @@ function toFix(r: FixRow): Fix {
     isSample: r.is_sample,
     createdAt: new Date(r.created_at),
     retiredInto: r.retired_into,
+    lang: LANGS.includes(r.lang as Lang) ? (r.lang as Lang) : "en",
+    translations: JSON.parse(r.translations) as Fix["translations"],
     record: { held: Number(r.held), failed: Number(r.failed) },
   };
 }
@@ -142,19 +155,21 @@ export function deviceName(d: { brand: string; model: string; category: Category
   return [d.brand, d.model].filter(Boolean).join(" ") || CATEGORY_NAME[d.category];
 }
 
-/** What goes into memory. The reference in front is what ties it back to its record. */
+/** What goes into memory. The reference in front ties it back to its record. Meko's search works in English, so other languages get a few English words. */
 export function memoryText(f: Pick<Fix, "ref" | "brand" | "model" | "category" | "symptom" | "cause" | "steps" | "parts">): string {
   const device = [CATEGORY_NAME[f.category], [f.brand, f.model].filter(Boolean).join(" ")].filter(Boolean).join(", ");
+  const english = languageOf(`${f.symptom} ${f.cause} ${f.steps}`) === "en" ? "" : inEnglish(`${f.symptom} ${f.cause}`);
   return [
     `[${f.ref}] ${device}.`,
     `Fault: ${f.symptom}.`,
     `Cause: ${f.cause}.`,
     `Fix: ${f.steps}.`,
     f.parts ? `Parts: ${f.parts}.` : "",
+    english ? `In English: ${english}.` : "",
   ]
     .filter(Boolean)
     .join(" ")
-    .replace(/\.{2,}/g, ".");
+    .replace(/([.!?।؟])\.+/g, "$1");
 }
 
 export interface RepairInput {
@@ -171,6 +186,8 @@ export interface RepairInput {
   parts: string;
   cost: number | null;
   customer?: { name: string; phone: string };
+  /** The language of the page it was typed on. Settles it when the words alone don't. */
+  lang?: Lang;
 }
 
 async function upsertDevice(db: Db, brand: string, model: string, category: Category): Promise<string> {
@@ -231,14 +248,18 @@ export async function logRepair(db: Db, memory: Memory, input: RepairInput): Pro
     if (fix?.retiredInto) fix = await getFix(tx, fix.retiredInto);
     if (safe.fixId && !fix) throw new Error("That fix no longer exists.");
     // The next customer may describe the fault the way this one did, so new wording is kept.
-    const wording = fix && !(await knownWordings(tx, fix)).some((w) => likeness(w, safe.symptom) >= 0.9) ? safe.symptom : "";
+    const isNew = fix && !(await knownWordings(tx, fix)).some((w) => likeness(w, safe.symptom) >= 0.9);
+    // With an account of their own they can't see the note someone else has on this fix, so they keep one too.
+    const unseen = fix && memory.workshop && !isMine(fix, safe.technicianId);
+    const wording = isNew || unseen ? safe.symptom : "";
     const deviceId = await upsertDevice(tx, safe.brand, safe.model, safe.category);
     if (!fix) {
       const id = newId("fix");
       await tx.query(
-        `INSERT INTO fix (id, ref, device_id, symptom, cause, steps, parts, cost, logged_by, created_at)
-         VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10)`,
-        [id, newRef(), deviceId, safe.symptom, safe.cause, safe.steps, safe.parts, safe.cost, safe.technicianId, at],
+        `INSERT INTO fix (id, ref, device_id, symptom, cause, steps, parts, cost, logged_by, created_at, lang)
+         VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11)`,
+        [id, newRef(), deviceId, safe.symptom, safe.cause, safe.steps, safe.parts, safe.cost, safe.technicianId, at,
+          languageOf(`${safe.symptom} ${safe.cause} ${safe.steps}`, safe.lang)],
       );
       fix = (await getFix(tx, id))!;
     }
@@ -296,8 +317,9 @@ async function knownWordings(db: Db, fix: Fix): Promise<string[]> {
   return [fix.symptom, ...rows.map((r) => r.wording)];
 }
 
-/** Saves another description of a known fix's fault, under the same reference. */
-export async function saveWording(db: Db, memory: Memory, fix: Fix, r: { repairId: string; wording: string }): Promise<boolean> {
+/** Saves another description of a known fix's fault, under the same reference. A shared fix's belongs to everyone. */
+export async function saveWording(db: Db, theirs: Memory, fix: Fix, r: { repairId: string; wording: string }): Promise<boolean> {
+  const memory = fix.shared ? theirs.workshop ?? theirs : theirs;
   try {
     const conversationId = await memory.conversationCreate({ sessionId: `fix-${fix.id}`, title: `Fix ${fix.ref}` });
     const memoryId = await memory.memoryAdd({
@@ -376,7 +398,8 @@ export type DecisionProblem = ApprovalProblem | "not_found" | "not_saved" | "mem
 export async function decide(
   db: Db,
   memory: Memory,
-  input: { fixId: string; approver: string; approve: boolean; note?: string },
+  /** `photos` are the ones the approver was shown. Any added since stay private. */
+  input: { fixId: string; approver: string; approve: boolean; note?: string; photos?: string[] },
 ): Promise<{ fix: Fix } | { problem: DecisionProblem }> {
   const fix = await getFix(db, input.fixId);
   if (!fix) return { problem: "not_found" };
@@ -411,7 +434,10 @@ export async function decide(
        VALUES ($1, $2, $3, $4, $5, GREATEST($6::timestamptz, (SELECT max(answered_at) FROM followup WHERE fix_id = $2)))`,
       [newId("app"), fix.id, input.approver, input.approve ? "approve" : "reject", scrub(input.note ?? "").slice(0, 500), at],
     );
-    if (input.approve) await tx.query("UPDATE fix SET shared = true WHERE id = $1", [fix.id]);
+    if (input.approve) {
+      await tx.query("UPDATE fix SET shared = true WHERE id = $1", [fix.id]);
+      await tx.query("UPDATE photo SET shared = true, decided = true WHERE id = ANY($2::text[]) AND repair_id IN (SELECT id FROM repair WHERE fix_id = $1)", [fix.id, input.photos ?? []]);
+    }
     return { fix: await settleFix(tx, fix.id) };
   });
 }

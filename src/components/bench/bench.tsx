@@ -22,7 +22,7 @@ const KEPT = "secondknock-said";
  * What came in, what it does, the answer, the log. Each step is a history entry, so the phone's
  * back button goes back one step. What was typed never goes in the address.
  */
-export function Bench({ signedIn, tally }: { signedIn: boolean; tally: Record<Category, Tally> }) {
+export function Bench({ signedIn, photos, tally }: { signedIn: boolean; photos: boolean; tally: Record<Category, Tally> }) {
   const { t } = useWords();
   const router = useRouter();
   const params = useSearchParams();
@@ -154,7 +154,7 @@ export function Bench({ signedIn, tally }: { signedIn: boolean; tally: Record<Ca
   }
 
   if (view === "log" && reply?.kind === "advice") {
-    return <div className="view" ref={page}><LogForm reply={reply} fix={using === "other" ? null : using} fault={fault} model={model} onNew={again} /></div>;
+    return <div className="view" ref={page}><LogForm reply={reply} fix={using === "other" ? null : using} fault={fault} model={model} photos={photos} onNew={again} /></div>;
   }
 
   return (

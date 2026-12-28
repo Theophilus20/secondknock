@@ -33,7 +33,10 @@ CREATE TABLE IF NOT EXISTS fix (
   logged_by      text NOT NULL REFERENCES technician(id),
   retired_into   text,
   is_sample      boolean NOT NULL DEFAULT false,
-  created_at     timestamptz NOT NULL
+  created_at     timestamptz NOT NULL,
+  -- The language it was logged in, and its text in others: {"es": {"symptom", "cause", "steps", "parts"}}.
+  lang           text NOT NULL DEFAULT 'en',
+  translations   text NOT NULL DEFAULT '{}'
 );
 
 -- Private. Nothing in this table is ever sent to memory.
@@ -112,6 +115,53 @@ CREATE TABLE IF NOT EXISTS model_usage (
   created_at     timestamptz NOT NULL
 );
 
+-- A technician's own Meko key, sealed with SESSION_SECRET.
+CREATE TABLE IF NOT EXISTS meko_key (
+  technician_id  text PRIMARY KEY REFERENCES technician(id),
+  sealed         text NOT NULL,
+  added_at       timestamptz NOT NULL
+);
+
+-- Manuals added by technicians. Their text is in Meko; a passage from a manual that isn't listed here is not shown.
+CREATE TABLE IF NOT EXISTS manual (
+  id          text PRIMARY KEY,
+  ref         text NOT NULL UNIQUE,
+  title       text NOT NULL,
+  maker       text NOT NULL DEFAULT '',
+  category    text NOT NULL,
+  url         text NOT NULL DEFAULT '',
+  pages       integer NOT NULL,
+  added_by    text NOT NULL REFERENCES technician(id),
+  created_at  timestamptz NOT NULL
+);
+
+-- Photos of real devices. They never go to Meko. Others see one only after a second person approved it.
+CREATE TABLE IF NOT EXISTS photo (
+  id          text PRIMARY KEY,
+  repair_id   text NOT NULL UNIQUE REFERENCES repair(id),
+  bytes       bytea NOT NULL,
+  width       integer NOT NULL,
+  height      integer NOT NULL,
+  -- Where the fault was, in percent of the picture. Null when nobody pointed at it.
+  x           real,
+  y           real,
+  shared      boolean NOT NULL DEFAULT false,
+  decided     boolean NOT NULL DEFAULT false,
+  created_at  timestamptz NOT NULL
+);
+
+-- Corrected wording for the interface. A second person has to agree before anyone sees it.
+CREATE TABLE IF NOT EXISTS wording (
+  id          text PRIMARY KEY,
+  lang        text NOT NULL,
+  key         text NOT NULL,
+  body        text NOT NULL,
+  said_by     text NOT NULL REFERENCES technician(id),
+  agreed_by   text REFERENCES technician(id),
+  dropped     boolean NOT NULL DEFAULT false,
+  created_at  timestamptz NOT NULL
+);
+
 CREATE TABLE IF NOT EXISTS signin_try (
   name      text NOT NULL,
   tried_at  timestamptz NOT NULL
@@ -122,11 +172,14 @@ CREATE TABLE IF NOT EXISTS setting (
   value  text NOT NULL
 );
 
--- Databases made before a repair kept its own device.
+-- Databases made before a repair kept its own device, and a fix its language and translations.
 ALTER TABLE repair ADD COLUMN IF NOT EXISTS device_id text REFERENCES device(id);
+ALTER TABLE fix ADD COLUMN IF NOT EXISTS lang text NOT NULL DEFAULT 'en';
+ALTER TABLE fix ADD COLUMN IF NOT EXISTS translations text NOT NULL DEFAULT '{}';
 
 CREATE INDEX IF NOT EXISTS followup_fix ON followup (fix_id);
 CREATE INDEX IF NOT EXISTS followup_open ON followup (due_at) WHERE answered_at IS NULL;
 CREATE INDEX IF NOT EXISTS repair_fix ON repair (fix_id);
 CREATE INDEX IF NOT EXISTS repair_time ON repair (logged_at);
 CREATE INDEX IF NOT EXISTS trace_job ON trace (job_id);
+CREATE INDEX IF NOT EXISTS wording_lang ON wording (lang, key);

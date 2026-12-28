@@ -1,12 +1,16 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Closed } from "@/components/device";
-import { deviceOf, Origin, Parts, Steps } from "@/components/fix-text";
+import { deviceOf } from "@/components/fix-text";
+import { Photo } from "@/components/photo";
 import { Record } from "@/components/record";
+import { FixBody } from "@/components/translated";
 import { toView } from "@/lib/agents/bench";
 import { clusters } from "@/lib/agents/foreman";
 import { KINDS } from "@/lib/devices";
 import { isMine, listFixes } from "@/lib/fixes";
+import { textIn } from "@/lib/language";
+import { photosOf } from "@/lib/photos";
 import { requireViewer, words } from "@/lib/server";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -15,10 +19,11 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default async function Repairs() {
   const { db, me } = await requireViewer();
-  const { t } = await words();
+  const { t, lang } = await words();
   // Unproven fixes stay private to whoever logged them.
   const fixes = (await listFixes(db)).filter((f) => f.shared || isMine(f, me.id));
   const often = await clusters(db, me.id);
+  const photos = await photosOf(db, fixes.map((f) => f.id), me.id);
   return (
     <div className="view">
       <div className="head"><h1>{t("repairs.title")}</h1><p>{t("repairs.lead")}</p></div>
@@ -43,13 +48,12 @@ export default async function Repairs() {
                   <li key={f.id}>
                     <details>
                       <summary>
-                        <div><h3 dir="auto">{f.cause}</h3><p className="soft small" dir="auto">{deviceOf(v.device, t)}: {f.symptom}</p></div>
+                        <div><h3 dir="auto">{textIn(f, lang).cause}</h3><p className="soft small" dir="auto">{deviceOf(v.device, t)}: {textIn(f, lang).symptom}</p></div>
                         <Record record={f.record} t={t} />
                       </summary>
                       <div className="stack">
-                        <Steps text={f.steps} />
-                        <Parts fix={v} t={t} />
-                        <Origin fix={v} t={t} />
+                        <FixBody fix={v} />
+                        {photos.has(f.id) && <div className="photos">{photos.get(f.id)!.map((p) => <Photo key={p.id} photo={p} device={t(`cat.${k}`)} own />)}</div>}
                         <div><Link className="btn" href={`/repairs/${f.id}/card`}>{t("repairs.card")}</Link></div>
                       </div>
                     </details>

@@ -91,7 +91,7 @@ main { flex: 1; overflow-x: clip; display: grid; width: 100%; max-width: 84rem; 
 .clock { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0.5rem 1rem; margin-top: -1.4rem; color: var(--soft); }
 .foot {
   --paper: #0b0b0b; --ink: #f4f4f4; --soft: #b9b9b9; --line: #3a3a3a;
-  display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 2.2rem clamp(2.5rem, 7vw, 7rem);
+  display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 2.2rem clamp(2.5rem, 6vw, 6rem);
   padding: clamp(2.2rem, 4vw, 3.6rem) var(--side) 1.6rem; border-radius: 2.4rem 2.4rem 0 0; background: var(--paper); color: var(--ink);
 }
 .foot .mark { font-size: clamp(1.9rem, 3.4vw, 2.8rem); }
@@ -100,6 +100,7 @@ main { flex: 1; overflow-x: clip; display: grid; width: 100%; max-width: 84rem; 
 .foot li a { display: inline-block; padding: 0.3rem 0; text-decoration: none; font-weight: 600; }
 .foot li a:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.25em; }
 .foot .limits { grid-column: 1 / -1; max-width: none; margin: 0; padding-top: 1.1rem; border-top: 1px solid var(--line); font-size: 1rem; }
+@media (min-width: 48rem) { .foot:has(ul:nth-of-type(3)) { grid-template-columns: minmax(0, 1fr) auto auto auto; } }
 @media (max-width: 47.99rem) { .foot { grid-template-columns: 1fr 1fr; border-radius: 1.8rem 1.8rem 0 0; } .foot > div { grid-column: 1 / -1; } .foot li a { padding: 0.55rem 0; } }
 .tabs { display: none; }
 @media (max-width: 83.99rem) {
@@ -120,7 +121,13 @@ main { flex: 1; overflow-x: clip; display: grid; width: 100%; max-width: 84rem; 
 .columns { display: grid; gap: 1.8rem 3rem; }
 .columns h2, .columns h3 { margin-bottom: 0.4rem; }
 .columns p + h3, .columns ul + h3 { margin-top: 1rem; }
+.halves { display: grid; gap: 2.6rem clamp(2rem, 6vw, 6rem); }
+.halves > * { min-width: 0; }
+.halves section:not(.stack) h2 + p { margin-top: 0.6rem; }
+.halves p + .lines, .halves h2 + .lines { margin-top: 0.8rem; }
+.steps li > span { min-width: 0; }
 @media (min-width: 60rem) {
+  .halves { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; }
   .pair { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; }
   .pair.start { align-items: start; }
   .pair.start > .opened, .pair.start > .closed { position: sticky; top: 1.5rem; }
@@ -154,7 +161,7 @@ main { flex: 1; overflow-x: clip; display: grid; width: 100%; max-width: 84rem; 
 .mic { flex: none; width: 2.9rem; height: 2.9rem; border: 0; border-radius: 50%; background: var(--ink); color: var(--paper); display: grid; place-items: center; cursor: pointer; }
 .mic svg { width: 1.4rem; }
 .mic[aria-pressed="true"] { background: var(--red); }
-.hint { color: var(--soft); font-size: 1rem; line-height: 1.4; }
+.hint { font-weight: 450; color: var(--soft); font-size: 1rem; line-height: 1.4; }
 
 /* What it does */
 @media (min-width: 60rem) {
@@ -208,6 +215,18 @@ main { flex: 1; overflow-x: clip; display: grid; width: 100%; max-width: 84rem; 
 .blocks .none { border: 2.5px dashed var(--soft); }
 .stop h1 { color: var(--red); }
 
+/* The real device, with a ring where the fault was. */
+.photo { margin: 0; display: grid; gap: 0.5rem; max-width: 26rem; }
+.answer .photo { margin-top: 1.2rem; }
+.photo > span, .spot { position: relative; display: block; width: fit-content; max-width: 100%; padding: 0; overflow: hidden; border: var(--edge); border-radius: 22px; background: var(--mist); }
+.photo img { width: auto; max-width: 100%; max-height: 26rem; }
+.spot { cursor: crosshair; }
+.ring { position: absolute; width: 3.4rem; height: 3.4rem; translate: -50% -50%; border: 4px solid #fff; outline: 3px solid #0b0b0b; border-radius: 50%; box-shadow: inset 0 0 0 3px #0b0b0b; pointer-events: none; }
+.photo figcaption { color: var(--soft); font-size: 1rem; }
+.photos { display: flex; flex-wrap: wrap; gap: 1.5rem; }
+.ask { display: grid; gap: 0.7rem; white-space: normal; text-align: left; }
+.search { width: min(26rem, 100%); }
+
 /* Lists */
 .rows > li, .lines > li { border-top: 1px solid var(--line); padding-block: 1rem; }
 .rows > li { display: grid; gap: 0.9rem 3rem; }
@@ -249,6 +268,8 @@ h3 + .note { margin-top: 0.6rem; }
 /* Controls */
 .btn { font: 680 1.125rem/1.2 var(--face); font-stretch: 108%; min-height: 3.3rem; padding: 0.7rem 1.6rem; border: var(--edge); border-radius: 1.7rem; background: var(--paper); color: var(--ink); cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; text-align: center; }
 .btn.small { min-height: 2.75rem; padding: 0.4rem 1.2rem; font-size: 1.05rem; }
+.btn.round { width: 2.9rem; min-height: 2.9rem; padding: 0; border-radius: 50%; }
+.btn.round svg { width: 1.45rem; }
 .btn.main, .btn.held, .btn:hover:not(:disabled) { background: var(--ink); color: var(--paper); }
 .btn.main:hover:not(:disabled), .btn.held:hover:not(:disabled) { background: var(--paper); color: var(--ink); }
 .btn.back { border-color: var(--red); color: var(--red); }
@@ -257,7 +278,7 @@ h3 + .note { margin-top: 0.6rem; }
 label, legend { font-weight: 650; display: block; }
 legend { padding: 0; }
 fieldset { border: 0; min-width: 0; }
-input[type="text"], input[type="tel"], .form textarea { width: 100%; font: inherit; font-weight: 450; color: var(--ink); background: var(--paper); border: 2.5px solid var(--ink); border-radius: 14px; padding: 0.65rem 0.95rem; margin-top: 0.35rem; min-height: 3.2rem; }
+input:is([type="text"], [type="tel"], [type="url"], [type="password"]), .form textarea, .form select { width: 100%; font: inherit; font-weight: 450; color: var(--ink); background: var(--paper); border: 2.5px solid var(--ink); border-radius: 14px; padding: 0.65rem 0.95rem; margin-top: 0.35rem; min-height: 3.2rem; }
 .field input[type="text"] { margin: 0; border: 0; background: none; padding: 0.3rem 0; }
 .form textarea { min-height: 6.5rem; resize: vertical; }
 .form textarea.short { min-height: 3.2rem; }

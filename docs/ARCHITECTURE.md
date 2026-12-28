@@ -34,7 +34,8 @@ Came back ─▶ state becomes failed ─▶ shown as a warning, never as advice
 | `context_search` | One call searches private fixes, shared fixes, guides and past conversations before any advice. |
 | `memory_add` | Saves each new fix as a private memory. |
 | `memory_promote` | Shares a fix, only after it held and a second person approved it. |
-| Knowledge base | Holds the repair guides, used when no fix has a record. |
+| Knowledge base | Holds our guides and the makers' manuals people add, used when no fix has a record. |
+| Accounts and roles | A technician can bring their own key. Private fixes then sit in their own account, and the workshop's key does the sharing. |
 | `conversation_add_message` | Keeps each job with its reasoning and plan, so a decision can be read back in Meko. |
 | `artifact_put` | Stores the one-page repair card. |
 | `track_token_usage` | Records tokens for first-time and repeat faults separately. |
@@ -84,7 +85,24 @@ Only Bench can use a model. The other two are plain code, because they apply rul
 - Customer names and phone numbers live in one private table. Phone numbers, in Latin, Arabic or Hindi digits, and email addresses are removed from everything typed, before it reaches Meko or the model. A customer's name is removed from the repair text once it is entered in the name field. A name typed into the fault description can't be recognised, so the form asks for it to be left out.
 - Another technician's unproven fix appears in a trace by reference only, and its text can't return through a saved conversation.
 - Follow-up links are signed. Opening one changes nothing, and each can be answered once.
-- One Meko key is one Meko user, so Meko can't separate technicians. The app does, in the join.
+- Meko keeps private memories apart by account, and one key is one account. We checked whether giving each technician their own `agent_id` under one key would do the same. It doesn't: each could search the other's notes. So a technician can connect a key of their own. Their fixes, wordings and conversations then go to their own account, and a search asks both accounts. Without a key of their own, the app keeps technicians apart in the join.
+- Everyone in a datapack can read its saved conversations. An unproven fix is named there by its reference, without its cause or steps.
+- A technician's key is encrypted with AES-256-GCM, under a key made from `SESSION_SECRET`, and is never sent back to a browser.
+- A photo is made smaller in the browser and loses its place, time and camera details there and again on the server. It stays in Postgres and isn't sent to Meko. Only its owner sees it until a second person has looked at it and shared it.
+- Before listening, the app says where the voice will go and waits for a choice. If the browser can do the work on the device, that choice comes first.
+
+## Manuals
+
+A manual is read in the browser and uploaded as text, one section per page, with the device and maker in every heading. Meko cuts documents into pieces, so the marks have to be in each one. When no fix has a record, the pages for that maker come first, then our general sheets. A page about another maker's device is dropped, because its lights and codes mean something else there. With no model given, a maker's page comes last and is named as such. Pages about the mains side are dropped, as this app doesn't cover it. A search for a fault often misses the maker's page, because the complaint doesn't say who made the device. So when the advice will come from a guide and there are pages on that maker, a second search asks for them by name, and only pages that talk about the same fault are kept.
+
+When a guide gets a new version, the old one is removed only after the new one has arrived.
+
+## Languages
+
+- A repair remembers the language it was written in. A reader can have it translated on their device where the browser offers that, or open it in Google Translate. The original is always one tap away.
+- A translation that changes a figure is thrown away, because 3.2 V read as 32 V is dangerous.
+- When a repair isn't in English, a line of English repair words is added to its memory text. In our tests Meko's search scored the same complaint at 0.57 in English and 0.33 in Arabic, and found nothing in Swahili or Hindi.
+- The wording of the app can be corrected by anyone signed in. The change shows for everyone once a second person agrees. Safety warnings are listed first.
 
 ## The screens
 
@@ -96,4 +114,4 @@ The first page is the tool: device, symptom, answer, log. Each step has its own 
 
 ## Tables
 
-`device`, `fix`, `followup` and `approval` carry the trust record. `repair` lets one fix be used many times. `customer` is private. `job` and `trace` hold what was asked and why the answer was given. `model_usage` holds token counts. The schema is plain Postgres, in [db/schema.sql](../db/schema.sql).
+`device`, `fix`, `followup` and `approval` carry the trust record. `repair` lets one fix be used many times. `customer` is private. `meko_key` holds the encrypted keys, `photo` the pictures, `manual` who added which manual, and `wording` the corrected translations. `job` and `trace` hold what was asked and why the answer was given. `model_usage` holds token counts. The schema is plain Postgres, in [db/schema.sql](../db/schema.sql).

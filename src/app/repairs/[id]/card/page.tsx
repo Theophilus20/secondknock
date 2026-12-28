@@ -1,12 +1,14 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Opened } from "@/components/device";
-import { deviceOf, Origin, Parts, Steps } from "@/components/fix-text";
 import { Logo } from "@/components/logo";
+import { Photo } from "@/components/photo";
 import { Record } from "@/components/record";
+import { FixBody } from "@/components/translated";
 import { toView } from "@/lib/agents/bench";
 import { partOf, warnFrom } from "@/lib/devices";
 import { getFix, isMine } from "@/lib/fixes";
+import { bestPhoto, photosOf } from "@/lib/photos";
 import { warningsFor } from "@/lib/safety";
 import { requireViewer, words } from "@/lib/server";
 import { CardTools } from "./tools";
@@ -21,6 +23,7 @@ export default async function Card({ params }: { params: Promise<{ id: string }>
   const fix = await getFix(db, (await params).id);
   if (!fix || (!fix.shared && !isMine(fix, me.id))) notFound();
   const v = toView(fix, me.id);
+  const photo = bestPhoto((await photosOf(db, [fix.id], me.id)).get(fix.id), `${fix.brand} ${fix.model}`);
   return (
     <div className="view card">
       <p className="mark printed"><Logo />Secondknock</p>
@@ -31,14 +34,10 @@ export default async function Card({ params }: { params: Promise<{ id: string }>
           <section className="warnings" style={warnFrom(fix.category)} aria-label={t("advice.first")}>
             {warningsFor(fix.category).map((w) => <p key={w}>{t(w)}</p>)}
           </section>
+          {photo && <Photo photo={photo} device={t(`cat.${fix.category}`)} />}
         </div>
         <section className="fix">
-          <p className="soft about" dir="auto">{deviceOf(v.device, t)}: {fix.symptom}</p>
-          <h1 dir="auto">{fix.cause}</h1>
-          <Record record={fix.record} t={t} />
-          <Steps text={fix.steps} />
-          <Parts fix={v} t={t} />
-          <Origin fix={v} t={t} />
+          <FixBody fix={v} before="card"><Record record={fix.record} t={t} /></FixBody>
         </section>
       </div>
     </div>

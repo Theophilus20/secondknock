@@ -1,9 +1,13 @@
 import type { Db } from "./db";
 import { findFixes, getFix, isMine, type Fix } from "./fixes";
+import { fitOf, findManualRef, readGuide, type Fit } from "./guides";
 import { findRef } from "./ids";
-import { sharedWords } from "./memory/lexicon";
+import { languageOf } from "./language";
+import { knownManuals } from "./manuals";
+import { inEnglish, sharedWords } from "./memory/lexicon";
 import { MemoryError, type BucketStatus, type Hit, type Memory } from "./memory/types";
-import { DEVICE_MARK, type Category } from "./safety";
+import { DEVICE_MARK, stopReason, type Category } from "./safety";
+import { holdsMaker } from "./sheets";
 import { compareFixes, heldFloor } from "./trust";
 
 /**
@@ -17,7 +21,8 @@ export type RejectReason =
   | "other_device"
   | "weak_match"
   | "someone_elses_unproven"
-  | "no_record";
+  | "no_record"
+  | "removed";
 
 export interface Candidate {
   fix: Fix;
@@ -34,6 +39,17 @@ export interface Rejected {
   reason: RejectReason;
 }
 
+/** A passage from a guide or a maker's manual, with where it was read. */
+export interface Passage {
+  title: string;
+  page: number | null;
+  body: string;
+  source: string;
+  url: string | null;
+  /** Who added it, when it is a manual a technician added. */
+  addedBy: string | null;
+}
+
 export interface Lookup {
   query: string;
   category: Category | null;
@@ -44,7 +60,7 @@ export interface Lookup {
   candidates: Candidate[];
   /** Matched this fault but came back. Shown as warnings, never as advice. */
   avoid: Candidate[];
-  manuals: Hit[];
+  manuals: Passage[];
   conversations: Hit[];
   rejected: Rejected[];
 }
@@ -52,11 +68,12 @@ export interface Lookup {
 /** A guide or a saved conversation has to clear a floor, and come close to the best hit from the same source. */
 const MIN_RELEVANCE = 0.3;
 const NEAR_BEST = 0.6;
+/** How much of a complaint a maker's page has to talk about, measured on the four makers' sheets in data/manuals. */
+const SAME_FAULT = 0.4;
 
 /** Saved when a search led nowhere. Repeating the question back would not help anyone. */
 export const NOTHING_FOUND = "No logged fix suggested.";
 
-/** Our guides mark every section with its device. A maker's manual has no marks and is let through. */
 const plain = (text: string) => text.replace(DEVICE_MARK, "").replace(/ +$/gm, "");
 function coversDevice(text: string, category: Category): boolean {
   const marks = [...text.matchAll(DEVICE_MARK)].map((m) => m[1]);
@@ -66,7 +83,7 @@ function coversDevice(text: string, category: Category): boolean {
 export async function lookup(
   db: Db,
   memory: Memory,
-  input: { conversationId: string; technicianId: string; query: string; category: Category | null },
+  input: { conversationId: string; technicianId: string; query: string; category: Category | null; model?: string },
 ): Promise<Lookup> {
   const base: Lookup = {
     query: input.query,
@@ -81,9 +98,10 @@ export async function lookup(
     rejected: [],
   };
 
+  const asked = (memory.scale.english && languageOf(input.query) !== "en" && inEnglish(input.query)) || input.query;
   let hits: Hit[];
   try {
-    const result = await memory.contextSearch({ conversationId: input.conversationId, query: input.query, limit: memory.scale.ask });
+    const result = await memory.contextSearch({ conversationId: input.conversationId, query: asked, limit: memory.scale.ask });
     hits = result.hits;
     base.status = result.status;
   } catch (err) {
@@ -114,18 +132,31 @@ export async function lookup(
   const strong = (h: Hit) => h.relevance >= (isFix(h) ? memory.scale.floor : MIN_RELEVANCE) && h.relevance >= NEAR_BEST * (best.get(h.source) ?? 0);
 
   const seen = new Set<string>();
-  let bestManual = 0;
-  for (const hit of [...hits].sort((a, b) => b.relevance - a.relevance)) {
-    if (hit.source === "manual") {
-      if (input.category && !coversDevice(hit.text, input.category)) {
-        base.rejected.push({ ref: null, source: "manual", text: plain(hit.text), relevance: hit.relevance, reason: "other_device" });
-      } else if (hit.relevance >= MIN_RELEVANCE && base.manuals.length < 2) {
-        // Compared with other guides for this device only, since those for another are never shown.
-        bestManual ||= hit.relevance;
-        if (hit.relevance >= NEAR_BEST * bestManual) base.manuals.push({ ...hit, text: plain(hit.text) });
-      }
-      continue;
-    }
+  const pages: { page: Passage; fit: Fit; relevance: number }[] = [];
+  const readPages = async (from: Hit[]) => {
+    const added = await knownManuals(db, from.flatMap((h) => findManualRef(h.text) ?? []));
+    return from.map((hit) => {
+      const ref = findManualRef(hit.text);
+      const manual = ref ? added.get(ref) : undefined;
+      const guide = readGuide(hit.text);
+      const fit = fitOf(hit.text, input.category, input.model ?? "");
+      const reason: RejectReason | null = ref && !manual ? "removed"
+        : fit === "other" ? "other_device"
+        // A maker's manual can cover the mains side too. This app doesn't.
+        : manual && stopReason(guide.body) === "out_of_scope" ? "other_device" : null;
+      const page: Passage = manual
+        ? { title: manual.title, page: Number(/\d+/.exec(guide.title)?.[0]) || null, body: guide.body, source: manual.title, url: manual.url || null, addedBy: manual.addedBy }
+        : { ...guide, page: null, addedBy: null };
+      return { hit, fit, reason, page };
+    });
+  };
+  const byScore = (from: Hit[]) => [...from].sort((a, b) => b.relevance - a.relevance);
+  for (const { hit, fit, reason, page } of await readPages(byScore(hits.filter((h) => h.source === "manual")))) {
+    if (reason) base.rejected.push({ ref: null, source: "manual", text: `${page.title}\n${page.body}`, relevance: hit.relevance, reason });
+    else if (hit.relevance >= MIN_RELEVANCE) pages.push({ fit, relevance: hit.relevance, page });
+  }
+  for (const hit of byScore(hits)) {
+    if (hit.source === "manual") continue;
     if (hit.source === "conversation") {
       const named = findRef(hit.text);
       const about = named ? byRef.get(named) : undefined;
@@ -174,6 +205,30 @@ export async function lookup(
     } else if (fix.state === "unproven" && !candidate.mine) reject("someone_elses_unproven");
     else base.candidates.push(candidate);
   }
+
+  base.rejected.sort((a, b) => b.relevance - a.relevance);
+
+  // Each page is compared with the best of those that are sure to fit, or a stranger's page could push them out.
+  const sure = pages.filter((p) => p.fit !== "unsaid");
+  const top = Math.max(0, ...(sure.length ? sure : pages).map((p) => p.relevance));
+  const good = pages.filter((p) => p.relevance >= NEAR_BEST * top);
+
+  // The search above knows the fault, not the maker. When the advice will come from a guide and there are
+  // pages on this maker, ask for them by name and keep those that speak of the same fault.
+  if (input.category && input.model && base.candidates.length === 0 && !good.some((p) => p.fit === "maker") && (await holdsMaker(db, input.category, input.model))) {
+    const more = await memory
+      .contextSearch({ conversationId: input.conversationId, query: `${input.model}: ${asked}`, limit: memory.scale.ask, only: "knowledge_base" })
+      .catch(() => ({ hits: [] as Hit[] })); // the first search worked, so what it found still stands
+    const about = (p: Passage) => sharedWords(input.query, `${p.title} ${p.body}`);
+    const theirs = (await readPages(more.hits.filter((h) => h.source === "manual"))).filter((p) => !p.reason && p.fit === "maker" && about(p.page) >= SAME_FAULT);
+    good.push(...theirs.sort((a, b) => about(b.page) - about(a.page)).map((p) => ({ fit: p.fit, relevance: top, page: p.page })));
+  }
+
+  // The maker's own pages first, then general guides, then one page for a maker nobody named.
+  base.manuals = (["maker", "general", "unsaid"] as const)
+    .flatMap((fit) => good.filter((p) => p.fit === fit).slice(0, fit === "unsaid" && sure.length ? 1 : 2))
+    .slice(0, 3)
+    .map((p) => p.page);
 
   const order = (a: Candidate, b: Candidate) =>
     compareFixes(

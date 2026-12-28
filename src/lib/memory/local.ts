@@ -14,8 +14,10 @@ CREATE TABLE IF NOT EXISTS local_memory (
   id               text PRIMARY KEY,
   bucket           text NOT NULL,
   conversation_id  text,
-  body             text NOT NULL
+  body             text NOT NULL,
+  account          text NOT NULL DEFAULT ''
 );
+ALTER TABLE local_memory ADD COLUMN IF NOT EXISTS account text NOT NULL DEFAULT '';
 CREATE TABLE IF NOT EXISTS local_conversation (session_id text PRIMARY KEY, id text NOT NULL);
 CREATE TABLE IF NOT EXISTS local_artifact (hash text PRIMARY KEY, filename text NOT NULL, body text NOT NULL);
 `;
@@ -64,12 +66,13 @@ export function rankDocs(query: string, docs: Doc[], limit: number): Hit[] {
 
 export class LocalMemory implements Memory {
   readonly kind = "local" as const;
-  readonly scale = { ask: 10, floor: 0.3, words: 0 };
-  private constructor(private readonly db: Db) {}
+  readonly scale = { ask: 10, floor: 0.3, words: 0, english: false };
+  private constructor(private readonly db: Db, private readonly account: string) {}
 
-  static async open(db: Db): Promise<LocalMemory> {
+  /** Like Meko, a private note belongs to one account. The workshop's own is the empty name. */
+  static async open(db: Db, account = ""): Promise<LocalMemory> {
     for (const statement of SCHEMA.split(";")) if (statement.trim()) await db.query(statement);
-    return new LocalMemory(db);
+    return new LocalMemory(db, account);
   }
 
   async conversationCreate({ sessionId }: { sessionId: string }) {
@@ -87,23 +90,25 @@ export class LocalMemory implements Memory {
     await this.insert(id, "conversation", m.conversationId, `${m.input}\n${m.output}`);
   }
 
-  async contextSearch({ conversationId, query, limit }: Parameters<Memory["contextSearch"]>[0]): Promise<SearchResult> {
+  async contextSearch({ conversationId, query, limit, only }: Parameters<Memory["contextSearch"]>[0]): Promise<SearchResult> {
     // Like Meko, the caller's own conversation is left out of conversation results.
     const docs = await this.db.query<Doc>(
       `SELECT id, bucket, conversation_id, body FROM local_memory
-       WHERE NOT (bucket = 'conversation' AND conversation_id = $1)`,
-      [conversationId],
+       WHERE NOT (bucket = 'conversation' AND conversation_id = $1) AND (bucket <> 'memory' OR account = $2) AND bucket = ANY($3::text[])`,
+      [conversationId, this.account, only === "memory" ? ["memory"] : only ? ["manual", "promoted"] : ["memory", "manual", "promoted", "conversation"]],
     );
-    return {
-      hits: rankDocs(query, docs, limit),
-      status: { memory: "searched", knowledge: "searched", conversation: "searched" },
-    };
+    const asked = (place?: typeof only) => (!only || only === place ? "searched" as const : "failed" as const);
+    return { hits: rankDocs(query, docs, limit), status: { memory: asked("memory"), knowledge: asked("knowledge_base"), conversation: asked() } };
   }
 
   async memoryAdd({ conversationId, text }: Parameters<Memory["memoryAdd"]>[0]) {
     const id = randomUUID();
     await this.insert(id, "memory", conversationId, text);
     return id;
+  }
+
+  async memoryRemove({ memoryId }: Parameters<Memory["memoryRemove"]>[0]) {
+    await this.db.query("DELETE FROM local_memory WHERE id = $1 AND bucket = 'memory' AND account = $2", [memoryId, this.account]);
   }
 
   async memoryPromote({ memoryId }: Parameters<Memory["memoryPromote"]>[0]) {
@@ -114,13 +119,18 @@ export class LocalMemory implements Memory {
     return rows.length > 0 ? ("promoted" as const) : ("not_found" as const);
   }
 
-  async uploadManual({ filename, body }: Parameters<Memory["uploadManual"]>[0]) {
+  async uploadManual({ conversationId, filename, body, replaces }: Parameters<Memory["uploadManual"]>[0]) {
+    if (replaces) await this.removeManual({ conversationId, ref: replaces, title: replaces });
     const title = /^# (.+)$/m.exec(body)?.[1] ?? filename;
     const sections = body.split(/^## /m).slice(1);
     for (const [i, section] of sections.entries()) {
       const id = createHash("sha256").update(`${filename}:${i}`).digest("hex").slice(0, 32);
-      await this.insert(id, "manual", null, `${title}: ${section.trim()}`);
+      await this.insert(id, "manual", null, `Section: ${title} > ${section.trim()}`);
     }
+  }
+
+  async removeManual({ ref }: Parameters<Memory["removeManual"]>[0]) {
+    await this.db.query("DELETE FROM local_memory WHERE bucket = 'manual' AND position($1 IN body) > 0", [ref]);
   }
 
   async artifactPut(a: Parameters<Memory["artifactPut"]>[0]) {
@@ -137,8 +147,8 @@ export class LocalMemory implements Memory {
 
   private async insert(id: string, bucket: Bucket, conversationId: string | null, body: string) {
     await this.db.query(
-      "INSERT INTO local_memory (id, bucket, conversation_id, body) VALUES ($1, $2, $3, $4) ON CONFLICT (id) DO NOTHING",
-      [id, bucket, conversationId, body],
+      "INSERT INTO local_memory (id, bucket, conversation_id, body, account) VALUES ($1, $2, $3, $4, $5) ON CONFLICT (id) DO NOTHING",
+      [id, bucket, conversationId, body, this.account],
     );
   }
 }

@@ -7,7 +7,7 @@ import { signOut } from "@/app/actions";
 import { LANG_NAMES, type Key } from "@/lib/i18n";
 import { useWords } from "./i18n";
 import { Logo } from "./logo";
-import { READ, WORK, type Page } from "./pages";
+import { KEEP, READ, WORK, type Page } from "./pages";
 
 
 interface Props {
@@ -39,9 +39,7 @@ export function Header({ me, due, waiting }: Props) {
     addEventListener("keydown", close);
     return () => removeEventListener("keydown", close);
   }, [open]);
-  const account = me
-    ? <form action={signOut}><button className="btn small">{t("nav.signout")}</button></form>
-    : <Link href="/sign-in" className="btn small main">{t("nav.signin")}</Link>;
+  const signIn = <Link href="/sign-in" className="btn small main">{t("nav.signin")}</Link>;
   return (
     <header className="top">
       <Link href="/" className="mark"><Logo />Secondknock</Link>
@@ -51,7 +49,7 @@ export function Header({ me, due, waiting }: Props) {
       </nav>
       <div className="tools">
         <div className="set"><LangPicker /><ThemeButton /></div>
-        <div className="account">{account}</div>
+        <div className="account">{me ? <Link href="/settings" className="btn round" aria-label={`${me}. ${t("nav.settings")}`} title={`${me}. ${t("nav.settings")}`}><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><circle cx="12" cy="8" r="4.4" /><path d="M3.5 21a8.5 8.5 0 0 1 17 0z" /></svg></Link> : signIn}</div>
         <button type="button" className="burger" aria-expanded={open} aria-controls="menu" aria-label={t("nav.menu")} onClick={() => setOpen(!open)}>
           <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round"><path d={open ? "M6 6l12 12M18 6L6 18" : "M4 8h16M4 16h16"} /></svg>
         </button>
@@ -62,8 +60,9 @@ export function Header({ me, due, waiting }: Props) {
           <nav aria-label={t("nav.menu")}>
             {me && <Links pages={WORK} due={due} waiting={waiting} />}
             <Links pages={READ} due={0} waiting={0} />
+            {me && <Links pages={KEEP} due={0} waiting={0} />}
           </nav>
-          <div className="row">{account}<div className="set"><LangPicker /><ThemeButton /></div></div>
+          <div className="row">{me ? <form action={signOut}><button className="btn small">{t("nav.signout")}</button></form> : signIn}<div className="set"><LangPicker /><ThemeButton /></div></div>
         </div>
       )}
     </header>

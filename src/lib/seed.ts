@@ -6,6 +6,7 @@ import { getFix, memoryText } from "./fixes";
 import { newId, newRef } from "./ids";
 import type { Memory } from "./memory/types";
 import type { Category } from "./safety";
+import { SAMPLE_WORDS } from "./seed-words";
 import { FOLLOWUP_DAYS, settle } from "./trust";
 
 interface Sample {
@@ -100,9 +101,9 @@ export async function seedSample(db: Db, memory: Memory, opts: { share: boolean 
         [newId("dev"), brand, model, category],
       );
       await tx.query(
-        `INSERT INTO fix (id, ref, device_id, symptom, cause, steps, parts, cost, logged_by, is_sample, created_at)
-         SELECT $1, $2, d.id, $6, $7, $8, $9, $10, $11, true, $12 FROM device d WHERE d.brand = $3 AND d.model = $4 AND d.category = $5`,
-        [id, newRef(), brand, model, category, s.symptom, s.cause, s.steps, s.parts, s.cost, s.by, created],
+        `INSERT INTO fix (id, ref, device_id, symptom, cause, steps, parts, cost, logged_by, is_sample, created_at, translations)
+         SELECT $1, $2, d.id, $6, $7, $8, $9, $10, $11, true, $12, $13 FROM device d WHERE d.brand = $3 AND d.model = $4 AND d.category = $5`,
+        [id, newRef(), brand, model, category, s.symptom, s.cause, s.steps, s.parts, s.cost, s.by, created, JSON.stringify(SAMPLE_WORDS[n])],
       );
       const answered = s.held + s.failed;
       const people = SAMPLE_PEOPLE.map((p) => p.id);
@@ -142,12 +143,15 @@ export async function seedSample(db: Db, memory: Memory, opts: { share: boolean 
   return { fixes: SAMPLES.length };
 }
 
-export async function uploadManuals(memory: Memory): Promise<number> {
+/** `replace` takes the version uploaded before out first, or a search would find both. */
+export async function uploadManuals(memory: Memory, replace = false): Promise<number> {
   const dir = path.join(process.cwd(), "data", "manuals");
   const files = readdirSync(dir).filter((f) => f.endsWith(".md"));
   const conversationId = await memory.conversationCreate({ sessionId: "manuals", title: "Repair manuals" });
   for (const filename of files) {
-    await memory.uploadManual({ conversationId, filename, body: readFileSync(path.join(dir, filename), "utf8") });
+    const body = readFileSync(path.join(dir, filename), "utf8");
+    const title = /^# (.+)$/m.exec(body)![1]!;
+    await memory.uploadManual({ conversationId, filename, body, ...(replace && { replaces: title }) });
   }
   return files.length;
 }

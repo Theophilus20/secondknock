@@ -6,7 +6,8 @@ const config: NextConfig = {
   poweredByHeader: false,
   agentRules: false,
   devIndicators: false,
-  experimental: { agentUpgrade: false },
+  // A long manual is sent as text, page by page, and is bigger than the usual 1 MB.
+  experimental: { agentUpgrade: false, serverActions: { bodySizeLimit: "3mb" } },
   turbopack: { root: import.meta.dirname },
   async headers() {
     return [

@@ -112,18 +112,18 @@ export async function clusters(db: Db, viewerId: string, minimum = 3): Promise<C
   }));
 }
 
-/** The daily pass: save anything memory missed, then bring every state in line with its record. */
-export async function sweep(db: Db, memory: Memory): Promise<{ saved: number; changed: string[] }> {
+/** The daily pass: save anything memory missed, in the account it belongs to, then bring every state in line with its record. */
+export async function sweep(db: Db, memoryOf: (technicianId: string) => Promise<Memory>): Promise<{ saved: number; changed: string[] }> {
   let saved = 0;
   const changed: string[] = [];
-  const missed = await db.query<{ id: string; fix_id: string; wording: string }>(
-    "SELECT id, fix_id, wording FROM repair WHERE wording <> '' AND memory_id IS NULL",
+  const missed = await db.query<{ id: string; fix_id: string; wording: string; technician_id: string }>(
+    "SELECT id, fix_id, wording, technician_id FROM repair WHERE wording <> '' AND memory_id IS NULL",
   );
   for (const fix of await listFixes(db)) {
     for (const r of missed) {
-      if (r.fix_id === fix.id && (await saveWording(db, memory, fix, { repairId: r.id, wording: r.wording }))) saved++;
+      if (r.fix_id === fix.id && (await saveWording(db, await memoryOf(r.technician_id), fix, { repairId: r.id, wording: r.wording }))) saved++;
     }
-    if (!fix.memoryId && (await saveToMemory(db, memory, fix))) saved++;
+    if (!fix.memoryId && (await saveToMemory(db, await memoryOf(fix.loggedBy), fix))) saved++;
     const after = await settleFix(db, fix.id);
     if (after.state !== fix.state) changed.push(fix.ref);
   }

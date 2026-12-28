@@ -25,7 +25,7 @@
 | No memory | 50.9% | 46.9 to 56.3 | 10.0 | | 3.4 / 3.4 |
 | Save every fix | 53.1% | 40.6 to 68.8 | 6.0 | 82.8% | 4.8 / 3.7 |
 | Trust the newest | 57.2% | 40.6 to 71.9 | 4.7 | 83.8% | 4.8 / 3.8 |
-| **Secondknock** | **64.7%** | 56.3 to 75.0 | 4.3 | 87.5% | 4.7 / 4.3 |
+| **Secondknock** | **64.7%** | 56.3 to 75.0 | 4.3 | 87.2% | 4.7 / 4.3 |
 
 The same tickets played four times in a row, about six months of work, 3 repeats:
 
@@ -34,7 +34,7 @@ The same tickets played four times in a row, about six months of work, 3 repeats
 | No memory | 48.9% | 47.2 to 50.6 | 56.3 | | 3.4 / 3.4 |
 | Save every fix | 65.3% | 59.7 to 70.5 | 27.3 | 96.4% | 4.7 / 3.1 |
 | Trust the newest | 76.5% | 73.3 to 79.5 | 16.7 | 96.8% | 4.8 / 3.1 |
-| **Secondknock** | **86.2%** | 84.1 to 88.6 | 6.0 | 97.7% | 4.7 / 3.5 |
+| **Secondknock** | **86.2%** | 84.1 to 88.6 | 6.0 | 97.5% | 4.7 / 3.5 |
 
 What we take from it:
 
@@ -62,7 +62,8 @@ We changed the app and the simulation after seeing results, so here is every ver
 2. **Second run: ahead on 48 tickets, behind over the longer run.** Secondknock 69.1%, trust the newest 76.5%. The app was right about 97% of the time when it had a fix to offer for the fault, but it had one on only about 40% of repeat jobs. It kept a fix's first description and threw away how later customers described the same fault. Now each new wording is saved under the fix's reference. [Raw results](../results/second-run).
 3. **Third run: ahead on both.** The baselines gave the same numbers as in the second run. Only Secondknock changed. [Raw results](../results/third-run).
 4. **Fourth run: a leak closed.** We found that a saved conversation could show another technician's unproven fix, and closed that. Secondknock's "top three" went from 87.8% to 87.5% on 48 tickets. The other figures in the first two tables stayed the same. [Raw results](../results/fourth-run).
-5. **Fifth run: the results above.** Two technicians can log the same repair separately. The second one couldn't find it again until it was approved, and now can. Secondknock went from 85.8% to 86.2% over the longer run, from 58.8% to 58.1% with half the wrong causes spotted, and takes 4.3 steps instead of 4.2 on repeat faults. That is 20 changed rows out of 6,144, so read it as no real change.
+5. **Fifth run: one repair, two technicians.** Two technicians can log the same repair separately. The second one couldn't find it again until it was approved, and now can. Secondknock went from 85.8% to 86.2% over the longer run, from 58.8% to 58.1% with half the wrong causes spotted, and takes 4.3 steps instead of 4.2 on repeat faults. That is 20 changed rows out of 6,144, so read it as no real change. [Raw results](../results/fifth-run).
+6. **Sixth run: the results above.** Conversations now leave out the details of a fix that isn't shared, and guides are kept with their maker. Every figure above stayed the same except Secondknock's "top three", which went from 87.5% to 87.2% and from 97.7% to 97.5%.
 
 The tickets were written before the first run and haven't been edited since. The search word list got words for five more languages after the third run. That changed none of the 1,920 rows behind the first table.
 

@@ -1,7 +1,8 @@
 import { createHash, timingSafeEqual } from "node:crypto";
 import { sweep } from "@/lib/agents/foreman";
 import { openDue } from "@/lib/agents/second-knock";
-import { getMemory } from "@/lib/memory";
+import { resetDemo } from "@/lib/demo";
+import { getMemory, memoryFor } from "@/lib/memory";
 import { app } from "@/lib/server";
 
 export const dynamic = "force-dynamic";
@@ -16,7 +17,9 @@ export async function GET(request: Request): Promise<Response> {
   const given = request.headers.get("authorization") ?? "";
   if (!timingSafeEqual(digest(given), digest(`Bearer ${secret}`))) return Response.json({ error: "Not allowed." }, { status: 401 });
   const db = await app();
+  if (await resetDemo(db)) return Response.json({ reset: true });
   const opened = await openDue(db);
-  const { saved, changed } = await sweep(db, await getMemory());
+  await getMemory(); // says so when Meko is down, rather than reporting a quiet day
+  const { saved, changed } = await sweep(db, (id) => memoryFor(db, id));
   return Response.json({ opened, saved, changed: changed.length });
 }
