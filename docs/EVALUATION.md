@@ -79,11 +79,15 @@ That second point matters more here than in most apps, because a new shop has fe
 | Limit | Right fix first | Wrong fix first | Nothing, use the guide | Wrong fix offered when the right one is missing |
 | --- | --- | --- | --- | --- |
 | Score of 0.3 | 26 | 4 | 2 | 26 of 32 |
-| Score plus 0.3 × shared words, at least 0.5 (used) | 17 | 2 | 13 | 7 of 32 |
+| Score plus 0.5 × shared words, at least 0.5, with a word shared (used) | 22 | 2 | 8 | 6 of 32 |
 
 We chose to say nothing more often in exchange for being wrong less often. The limits were picked on these same 32 complaints, so expect somewhat worse on new ones. `npm test` recomputes the table from the saved answers.
 
-These are typed complaints. A tapped symptom always searches with the same English sentence, in every language. We typed one complaint in each of six other languages. Spanish, Portuguese and Arabic found the right fix first. French listed it second, after a wrong one. Swahili and Hindi found nothing, so tap a symptom in those languages.
+This limit was changed on 29 December, when a dim lamp was offered a charging-port fix because both notes were about a lamp. The words for the device were never meant to count, and a mistake in the code had let them. With that repaired, shared words can weigh more and at least one is required. Before, the last row read 17, 2, 13 and 7 of 32.
+
+Meko also leaves out a guide whose meaning is too far from the question. Two of our 18 buttons got no guide that way, and naming the device in the question brought the right page back at 0.99. So when there is no fix and no guide, the app asks the guides once more with the device named.
+
+These are typed complaints. A tapped symptom always searches with the same English sentence, in every language. We typed one complaint in each of six other languages. Spanish, Portuguese and Arabic found the right fix first. French was offered a wrong one. Swahili and Hindi found nothing, so tap a symptom in those languages.
 
 ## What this doesn't show
 

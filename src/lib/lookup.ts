@@ -1,5 +1,5 @@
 import type { Db } from "./db";
-import { findFixes, getFix, isMine, type Fix } from "./fixes";
+import { CATEGORY_NAME, findFixes, getFix, isMine, type Fix } from "./fixes";
 import { fitOf, findManualRef, readGuide, type Fit } from "./guides";
 import { findRef } from "./ids";
 import { languageOf } from "./language";
@@ -134,13 +134,18 @@ export async function lookup(
 
   const fixOf = (h: Hit) => byRef.get(findRef(h.text) ?? "") ?? byMemory.get(h.id);
   const isFix = (h: Hit) => h.source === "own" || h.source === "shared";
+  /** Close in meaning only because both are about the same kind of device. */
+  const nothingShared = new Set<string>();
   hits = hits.map((h) => {
     const f = scale.words > 0 && isFix(h) ? fixOf(h) : undefined;
-    return f ? { ...h, relevance: Math.min(1, h.relevance + scale.words * sharedWords(input.query, [f.symptom, f.cause, f.steps, f.parts].join(" "))) } : h;
+    if (!f) return h;
+    const shared = sharedWords(input.query, [f.symptom, f.cause, f.steps, f.parts].join(" "));
+    if (shared === 0) nothingShared.add(h.id);
+    return { ...h, relevance: Math.min(1, h.relevance + scale.words * shared) };
   });
   const best = new Map<string, number>();
   for (const h of hits) best.set(h.source, Math.max(best.get(h.source) ?? 0, h.relevance));
-  const strong = (h: Hit) => h.relevance >= (isFix(h) ? scale.floor : MIN_RELEVANCE) && h.relevance >= NEAR_BEST * (best.get(h.source) ?? 0);
+  const strong = (h: Hit) => !nothingShared.has(h.id) && h.relevance >= (isFix(h) ? scale.floor : MIN_RELEVANCE) && h.relevance >= NEAR_BEST * (best.get(h.source) ?? 0);
 
   const seen = new Set<string>();
   const pages: { page: Passage; fit: Fit; relevance: number }[] = [];
@@ -162,10 +167,13 @@ export async function lookup(
     });
   };
   const byScore = (from: Hit[]) => [...from].sort((a, b) => b.relevance - a.relevance);
-  for (const { hit, fit, reason, page } of await readPages(byScore(hits.filter((h) => h.source === "manual")))) {
-    if (reason) base.rejected.push({ ref: null, source: "manual", text: `${page.title}\n${page.body}`, relevance: hit.relevance, reason });
-    else if (hit.relevance >= MIN_RELEVANCE) pages.push({ fit, relevance: hit.relevance, page });
-  }
+  const keepPages = async (found: Hit[]) => {
+    for (const { hit, fit, reason, page } of await readPages(byScore(found.filter((h) => h.source === "manual")))) {
+      if (reason) base.rejected.push({ ref: null, source: "manual", text: `${page.title}\n${page.body}`, relevance: hit.relevance, reason });
+      else if (hit.relevance >= MIN_RELEVANCE) pages.push({ fit, relevance: hit.relevance, page });
+    }
+  };
+  await keepPages(hits);
   for (const hit of byScore(hits)) {
     if (hit.source === "manual") continue;
     if (hit.source === "conversation") {
@@ -217,6 +225,16 @@ export async function lookup(
     else base.candidates.push(candidate);
   }
 
+  /** The first search worked, so if a second one fails, what the first one found still stands. */
+  const askGuides = (query: string) =>
+    from.contextSearch({ conversationId: input.conversationId, query, limit: scale.ask, only: "knowledge_base" }).then((r) => r.hits, () => [] as Hit[]);
+
+  // Meko leaves out a page whose meaning is too far from the question, and a short complaint can be too far
+  // from the right one. With the device named it is found, so ask once more before saying there is nothing.
+  if (from.kind === "meko" && input.category && base.candidates.length === 0 && pages.length === 0) {
+    await keepPages(await askGuides(`${CATEGORY_NAME[input.category]}: ${wordsFor(from)}`));
+  }
+
   base.rejected.sort((a, b) => b.relevance - a.relevance);
 
   // Each page is compared with the best of those that are sure to fit, or a stranger's page could push them out.
@@ -227,11 +245,9 @@ export async function lookup(
   // The search above knows the fault, not the maker. When the advice will come from a guide and there are
   // pages on this maker, ask for them by name and keep those that speak of the same fault.
   if (input.category && input.model && base.candidates.length === 0 && !good.some((p) => p.fit === "maker") && (await holdsMaker(db, input.category, input.model))) {
-    const more = await from
-      .contextSearch({ conversationId: input.conversationId, query: `${input.model}: ${wordsFor(from)}`, limit: scale.ask, only: "knowledge_base" })
-      .catch(() => ({ hits: [] as Hit[] })); // the first search worked, so what it found still stands
+    const more = await askGuides(`${input.model}: ${wordsFor(from)}`);
     const about = (p: Passage) => sharedWords(input.query, `${p.title} ${p.body}`);
-    const theirs = (await readPages(more.hits.filter((h) => h.source === "manual"))).filter((p) => !p.reason && p.fit === "maker" && about(p.page) >= SAME_FAULT);
+    const theirs = (await readPages(more.filter((h) => h.source === "manual"))).filter((p) => !p.reason && p.fit === "maker" && about(p.page) >= SAME_FAULT);
     good.push(...theirs.sort((a, b) => about(b.page) - about(a.page)).map((p) => ({ fit: p.fit, relevance: top, page: p.page })));
   }
 

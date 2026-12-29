@@ -50,7 +50,7 @@ Came back ─▶ state becomes failed ─▶ shown as a warning, never as advice
 ### Search quality and tokens
 
 - When a repair is logged under an existing fix, the new customer's wording is saved under that fix's reference. In the simulation this was the difference between finding a proven fix on about 40% of repeat jobs and beating every other kind of memory. The numbers are in [EVALUATION.md](EVALUATION.md).
-- A result has to clear a relevance floor and come close to the best result from the same source. The two kinds of memory score differently, so each carries its own limits. On Meko a fix also gets credit for the words it shares with the complaint. How those limits were set is in [EVALUATION.md](EVALUATION.md#how-meko-scores).
+- A result has to clear a relevance floor and come close to the best result from the same source. The two kinds of memory score differently, so each carries its own limits. On Meko a fix also gets credit for the words it shares with the complaint, and needs at least one. How those limits were set is in [EVALUATION.md](EVALUATION.md#how-meko-scores).
 - An answer needs two Meko calls: one opens a conversation, one searches. Timed on their own on 28 December 2026 they took about 0.4 and 1.2 seconds. The finished turn is filed after the answer has gone out.
 - Not measured yet: tokens per job. Once Claude is in use, tokens are stored in `model_usage` and sent to `track_token_usage`, with first-time and repeat faults kept apart.
 

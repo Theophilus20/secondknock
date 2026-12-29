@@ -89,7 +89,7 @@ export function readContextSearch(json: Json): SearchResult {
 export class MekoMemory implements Memory {
   readonly kind = "meko" as const;
   /** Set from results/meko-raw.json. See "How Meko scores" in docs/EVALUATION.md. */
-  readonly scale = { ask: 20, floor: 0.5, words: 0.3, english: true };
+  readonly scale = { ask: 20, floor: 0.5, words: 0.5, english: true };
 
   constructor(
     private readonly call: CallTool,

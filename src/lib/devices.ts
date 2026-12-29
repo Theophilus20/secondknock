@@ -70,7 +70,7 @@ export interface Symptom {
 export const SYMPTOMS: Record<Category, Symptom[]> = {
   solar_lamp: [
     { key: "sym.nocharge", query: "Lamp does not charge from its panel" },
-    { key: "sym.early", query: "Goes off after an hour of light" },
+    { key: "sym.early", query: "Lamp only runs for a short time, goes off after an hour" },
     { key: "sym.dead", query: "Lamp will not turn on" },
     { key: "sym.dim", query: "Lamp light is very dim" },
     { key: "sym.flicker", query: "Lamp light flickers when it is moved" },
@@ -91,7 +91,7 @@ export const SYMPTOMS: Record<Category, Symptom[]> = {
     { key: "sym.angle", query: "Phone charges only when the cable is held at an angle" },
     { key: "sym.nocharge", query: "Phone does not charge" },
     { key: "sym.drain", query: "Phone switches itself off with battery percent left" },
-    { key: "sym.sound", query: "Can't hear the caller in the earpiece" },
+    { key: "sym.sound", query: "Phone earpiece is quiet or silent, can't hear the caller" },
     { key: "sym.dead", query: "Phone will not turn on" },
   ],
 };

@@ -21,8 +21,11 @@ function tally(scale: Pick<Scale, "floor" | "words">) {
   for (const row of raw.rows.filter((r) => r.id.startsWith("T"))) {
     const offered = row.memory
       .filter((m) => m.fault && note.get(m.fault)!.category === row.category)
-      .map((m) => ({ fault: m.fault, score: m.similarity + scale.words * sharedWords(row.query, note.get(m.fault!)!.text.replace(/^.*?Fault: /, "").replace(/(Cause|Fix|Parts): /g, "")) }))
-      .filter((m) => m.score >= scale.floor)
+      .map((m) => {
+        const shared = sharedWords(row.query, note.get(m.fault!)!.text.replace(/^.*?Fault: /, "").replace(/(Cause|Fix|Parts): /g, ""));
+        return { fault: m.fault, shared, score: m.similarity + scale.words * shared };
+      })
+      .filter((m) => m.score >= scale.floor && (scale.words === 0 || m.shared > 0))
       .sort((a, b) => b.score - a.score);
     out[offered.length === 0 ? "nothing" : offered[0]!.fault === row.fault ? "right" : "wrong"]++;
     if (offered.some((m) => m.fault !== row.fault)) out.wrongIfRightIsMissing++;
@@ -32,7 +35,7 @@ function tally(scale: Pick<Scale, "floor" | "words">) {
 
 test("the figures in docs/EVALUATION.md follow from Meko's saved answers", () => {
   assert.deepEqual(tally({ floor: 0.3, words: 0 }), { right: 26, wrong: 4, nothing: 2, wrongIfRightIsMissing: 26 });
-  assert.deepEqual(tally(meko), { right: 17, wrong: 2, nothing: 13, wrongIfRightIsMissing: 7 });
+  assert.deepEqual(tally(meko), { right: 22, wrong: 2, nothing: 8, wrongIfRightIsMissing: 6 });
 });
 
 test("on Meko, a middling match needs words in common as well", async () => {
@@ -54,4 +57,24 @@ test("on Meko, a middling match needs words in common as well", async () => {
   assert.deepEqual(same.candidates.map((c) => c.fix.ref), [ref]);
   const other = await ask(near(0.4), "it flickers when I shake it");
   assert.deepEqual([other.candidates.length, other.rejected[0]?.reason], [0, "weak_match"]);
+  const lampToo = await ask(near(0.55), "lamp light is very dim");
+  assert.equal(lampToo.candidates.length, 0, "both are about a lamp, and that is all they share");
+});
+
+test("on Meko, the guides are asked once more by the device's name before the app says there is nothing", async () => {
+  const { db, memory } = await bench();
+  const asked: string[] = [];
+  const page = "Section: Small solar lamp: fault-finding sheet > Lamp runs for a short time [solar_lamp]\nTest the cell.";
+  const shy: Memory = Object.assign(Object.create(memory) as Memory, {
+    kind: "meko",
+    scale: meko,
+    contextSearch: async (q: { query: string; only?: string }) => {
+      asked.push(`${q.only ?? "all"} ${q.query}`);
+      const hits: Hit[] = q.query.startsWith("Solar lamp: ") ? [{ source: "manual", id: "p1", text: page, relevance: 0.99 }] : [];
+      return { hits, status: { memory: "searched", knowledge: "searched", conversation: "searched" } };
+    },
+  });
+  const l = await lookup(db, shy, { conversationId: "c1", technicianId: "amara", query: "goes off early", category: "solar_lamp" });
+  assert.deepEqual(asked, ["all goes off early", "knowledge_base Solar lamp: goes off early"]);
+  assert.equal(l.manuals.length, 1);
 });

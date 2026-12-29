@@ -98,10 +98,10 @@ To let visitors search the real Meko, put the sample fixes there once, from your
 
 ```sh
 npm run seed -- --manuals
-npm run seed -- --demo        # adds six made-up fixes and shares four of them for good
+npm run seed -- --demo        # adds six made-up fixes as private notes, which can be deleted
 ```
 
-Use a datapack that has no real repairs in it. Visitors' notes are saved in Meko and deleted at night, and what they share is only shared on the site. Meko's free allowance never refills, so the demo asks Meko 20 times a day and 300 times in all, then searches its own copy of the same notes. Change this with `DEMO_MEKO_PER_DAY` and `DEMO_MEKO_IN_ALL`. "Why this advice?" says which of the two answered.
+Adding `--share` to the second line also moves the four approved ones into Meko's shared memory, for good. The site finds them either way. Use a datapack that has no real repairs in it. Visitors' notes are saved in Meko and deleted at night, and what they share is only shared on the site. Meko's free allowance never refills, so the demo asks Meko 20 times a day and 300 times in all, then searches its own copy of the same notes. Change this with `DEMO_MEKO_PER_DAY` and `DEMO_MEKO_IN_ALL`. "Why this advice?" says which of the two answered.
 
 ### Daily job
 

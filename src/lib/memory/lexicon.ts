@@ -139,7 +139,7 @@ export function likeness(a: string, b: string): number {
 }
 
 /** The device is already filtered on, so naming it says nothing about which of its faults this is. */
-const DEVICE_WORDS = new Set(["light", "phone", "inverter", "kit", "sun"]);
+const DEVICE_WORDS = new Set(["clight", "cphone", "cinverter", "kit", "csun"]);
 
 /** The part of a complaint's words that a fix also uses, 0 to 1. */
 export function sharedWords(complaint: string, fix: string): number {

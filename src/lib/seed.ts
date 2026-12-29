@@ -145,10 +145,11 @@ export async function seedSample(db: Db, memory: Memory, opts: { share: boolean 
 }
 
 /**
- * Puts the sample fixes in Meko for a public demo, whose own database is filled separately. The approved
- * ones are shared, which can't be undone. Safe to run again: a fix that is already there is left alone.
+ * Puts the sample fixes in Meko for a public demo, whose own database is filled separately. They stay private
+ * notes, which can be deleted, unless `share` moves the approved ones into shared memory for good. The site
+ * finds them either way, because its database says which are shared. A fix that is already there is left alone.
  */
-export async function seedMekoForDemo(meko: Memory): Promise<{ added: number; shared: number }> {
+export async function seedMekoForDemo(meko: Memory, opts: { share: boolean }): Promise<{ added: number; shared: number }> {
   let added = 0, shared = 0;
   const conversationId = await meko.conversationCreate({ sessionId: "public-demo-samples", title: "Sample fixes" });
   for (const [n, s] of SAMPLES.entries()) {
@@ -156,10 +157,11 @@ export async function seedMekoForDemo(meko: Memory): Promise<{ added: number; sh
     const [brand, model, category] = s.device;
     const text = memoryText({ ref, brand, model, category, symptom: s.symptom, cause: s.cause, steps: s.steps, parts: s.parts });
     const found = (await meko.contextSearch({ conversationId, query: text, limit: 20 })).hits.filter((h) => h.text.includes(ref));
-    if (found.some((h) => h.source === "shared") || (found.length > 0 && !s.approvedBy)) continue;
+    const share = opts.share && Boolean(s.approvedBy);
+    if (found.some((h) => h.source === "shared") || (found.length > 0 && !share)) continue;
     const memoryId = found.find((h) => h.source === "own")?.id ?? (await meko.memoryAdd({ conversationId, text, metadata: { ref, category } }));
     if (found.length === 0) added++;
-    if (s.approvedBy && (await meko.memoryPromote({ conversationId, memoryId })) === "promoted") shared++;
+    if (share && (await meko.memoryPromote({ conversationId, memoryId })) === "promoted") shared++;
   }
   return { added, shared };
 }

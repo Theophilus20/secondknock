@@ -50,7 +50,7 @@ beforeEach(async () => {
   delete process.env.DEMO_MEKO_IN_ALL;
   await fillWithSample(hosted);
   meko = new PretendMeko();
-  await seedMekoForDemo(meko as unknown as Memory);
+  await seedMekoForDemo(meko as unknown as Memory, { share: false });
   meko.calls = [];
   visitor = new DemoMemory(db, copy, async () => meko as unknown as Memory);
 });
@@ -59,8 +59,10 @@ const dim = { technicianId: "sample_chipo", symptom: "Light is dim", cause: "Cra
 
 test("the sample goes into Meko once, with the references the demo's database uses", async () => {
   assert.deepEqual((await listFixes(db)).map((f) => f.ref).sort(), [...SAMPLE_REFS].sort());
-  assert.deepEqual([meko.notes.size, [...meko.notes.values()].filter((n) => n.shared).length], [6, 4]);
-  assert.deepEqual(await seedMekoForDemo(meko as unknown as Memory), { added: 0, shared: 0 }, "a second run adds nothing");
+  assert.deepEqual([meko.notes.size, [...meko.notes.values()].filter((n) => n.shared).length], [6, 0], "nothing is shared unless asked");
+  assert.deepEqual(await seedMekoForDemo(meko as unknown as Memory, { share: false }), { added: 0, shared: 0 }, "a second run adds nothing");
+  assert.deepEqual(await seedMekoForDemo(meko as unknown as Memory, { share: true }), { added: 0, shared: 4 });
+  assert.deepEqual(await seedMekoForDemo(meko as unknown as Memory, { share: true }), { added: 0, shared: 0 });
   for (const f of await listFixes(db)) {
     const there = [...meko.notes.values()].find((n) => n.text.includes(f.ref));
     assert.equal(there?.shared, f.shared, f.ref);
