@@ -59,6 +59,7 @@ export const en = {
   "how.memory": "Where fixes are kept",
   "how.mekoon": "In Meko, a shared memory for AI agents. Each fix is saved there as a note. Its 14-day record is kept beside it, in a database.",
   "how.mekooff": "This copy runs without a Meko key, so fixes are kept on this computer. With a key they are saved in Meko, a shared memory for AI agents.",
+  "how.mekodemo": "On this demo site, what a visitor shares is only shared here, because sharing in Meko is permanent.",
   "how.rank": "How fixes are ranked",
   "how.rankb": "One success out of one says little. Secondknock ranks by the low end of the likely success rate, so a fix that held 9 of 11 times beats one that held once.",
 
@@ -178,6 +179,8 @@ export const en = {
   "trace.sources": "Sources",
   "trace.ok": "searched",
   "trace.down": "not reached",
+  "trace.meko": "Meko answered this search.",
+  "trace.copy": "Meko was not asked this time, because this demo's searches for today are used up or Meko is down. The same notes were searched in this site's own copy.",
   "trace.memory": "private fixes",
   "trace.knowledge": "shared fixes and guides",
   "trace.conversation": "past conversations",

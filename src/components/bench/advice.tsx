@@ -121,6 +121,7 @@ function Why({ trace }: { trace: Trace }) {
               <li key={s} className={trace.status[s] === "failed" ? "bad" : undefined}>{t(`trace.${s}`)}: {t(trace.status[s] === "failed" ? "trace.down" : "trace.ok")}</li>
             ))}
           </ul>
+          {trace.place && <p>{t(trace.place === "meko" ? "trace.meko" : "trace.copy")}</p>}
         </div>
         <div>
           <h3>{t("trace.compared")}</h3>

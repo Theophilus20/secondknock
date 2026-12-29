@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
 import { Opened } from "@/components/device";
 import { Record } from "@/components/record";
+import { getDb } from "@/lib/db";
+import { isPublicDemo } from "@/lib/demo";
+import { usesMeko } from "@/lib/memory";
 import { words } from "@/lib/server";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -9,6 +12,7 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default async function How() {
   const { t } = await words();
+  const demo = usesMeko() && isPublicDemo(await getDb());
   const stages = [
     ["home.s1", "home.s1b", { held: 0, failed: 0 }],
     ["home.s2", "home.s2b", { held: 1, failed: 0 }],
@@ -27,7 +31,7 @@ export default async function How() {
           ))}
         </ol>
       </div>
-      <section className="measure"><h2>{t("how.memory")}</h2><p>{t(process.env.MEKO_API_KEY ? "how.mekoon" : "how.mekooff")}</p></section>
+      <section className="measure"><h2>{t("how.memory")}</h2><p>{t(usesMeko() ? "how.mekoon" : "how.mekooff")}{demo && ` ${t("how.mekodemo")}`}</p></section>
       <section className="measure"><h2>{t("how.rank")}</h2><p>{t("how.rankb")}</p></section>
       <section>
         <h2>{t("how.agents")}</h2>

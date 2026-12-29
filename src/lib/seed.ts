@@ -3,9 +3,10 @@ import path from "node:path";
 import { DAY } from "./clock";
 import type { Db } from "./db";
 import { getFix, memoryText } from "./fixes";
-import { newId, newRef } from "./ids";
+import { newId } from "./ids";
 import type { Memory } from "./memory/types";
 import type { Category } from "./safety";
+import { SAMPLE_REFS } from "./seed-refs";
 import { SAMPLE_WORDS } from "./seed-words";
 import { FOLLOWUP_DAYS, settle } from "./trust";
 
@@ -103,7 +104,7 @@ export async function seedSample(db: Db, memory: Memory, opts: { share: boolean 
       await tx.query(
         `INSERT INTO fix (id, ref, device_id, symptom, cause, steps, parts, cost, logged_by, is_sample, created_at, translations)
          SELECT $1, $2, d.id, $6, $7, $8, $9, $10, $11, true, $12, $13 FROM device d WHERE d.brand = $3 AND d.model = $4 AND d.category = $5`,
-        [id, newRef(), brand, model, category, s.symptom, s.cause, s.steps, s.parts, s.cost, s.by, created, JSON.stringify(SAMPLE_WORDS[n])],
+        [id, SAMPLE_REFS[n], brand, model, category, s.symptom, s.cause, s.steps, s.parts, s.cost, s.by, created, JSON.stringify(SAMPLE_WORDS[n])],
       );
       const answered = s.held + s.failed;
       const people = SAMPLE_PEOPLE.map((p) => p.id);
@@ -141,6 +142,26 @@ export async function seedSample(db: Db, memory: Memory, opts: { share: boolean 
     ]);
   }
   return { fixes: SAMPLES.length };
+}
+
+/**
+ * Puts the sample fixes in Meko for a public demo, whose own database is filled separately. The approved
+ * ones are shared, which can't be undone. Safe to run again: a fix that is already there is left alone.
+ */
+export async function seedMekoForDemo(meko: Memory): Promise<{ added: number; shared: number }> {
+  let added = 0, shared = 0;
+  const conversationId = await meko.conversationCreate({ sessionId: "public-demo-samples", title: "Sample fixes" });
+  for (const [n, s] of SAMPLES.entries()) {
+    const ref = SAMPLE_REFS[n]!;
+    const [brand, model, category] = s.device;
+    const text = memoryText({ ref, brand, model, category, symptom: s.symptom, cause: s.cause, steps: s.steps, parts: s.parts });
+    const found = (await meko.contextSearch({ conversationId, query: text, limit: 20 })).hits.filter((h) => h.text.includes(ref));
+    if (found.some((h) => h.source === "shared") || (found.length > 0 && !s.approvedBy)) continue;
+    const memoryId = found.find((h) => h.source === "own")?.id ?? (await meko.memoryAdd({ conversationId, text, metadata: { ref, category } }));
+    if (found.length === 0) added++;
+    if (s.approvedBy && (await meko.memoryPromote({ conversationId, memoryId })) === "promoted") shared++;
+  }
+  return { added, shared };
 }
 
 /** `replace` takes the version uploaded before out first, or a search would find both. */

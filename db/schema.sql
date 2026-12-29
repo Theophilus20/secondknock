@@ -172,6 +172,17 @@ CREATE TABLE IF NOT EXISTS setting (
   value  text NOT NULL
 );
 
+-- The public demo only. How often it asked Meko each day, and visitors' notes to take back out at night.
+CREATE TABLE IF NOT EXISTS demo_ask (
+  day  text PRIMARY KEY,
+  n    int NOT NULL
+);
+CREATE TABLE IF NOT EXISTS demo_note (
+  id               text PRIMARY KEY,
+  local_id         text NOT NULL,
+  conversation_id  text NOT NULL
+);
+
 -- Databases made before a repair kept its own device, and a fix its language and translations.
 ALTER TABLE repair ADD COLUMN IF NOT EXISTS device_id text REFERENCES device(id);
 ALTER TABLE fix ADD COLUMN IF NOT EXISTS lang text NOT NULL DEFAULT 'en';

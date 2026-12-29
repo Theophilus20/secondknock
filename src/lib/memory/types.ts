@@ -35,6 +35,8 @@ export interface Scale {
 export interface Memory {
   kind: "meko" | "local";
   scale: Scale;
+  /** Where to search, best first. The next one is asked when one fails. Without it, this memory is the only place. */
+  places?(): Promise<Memory[]>;
   /** Set when this is one technician's own Meko account: the account everyone else's work goes through. */
   workshop?: Memory;
   conversationCreate(input: { sessionId: string; title: string }): Promise<string>;

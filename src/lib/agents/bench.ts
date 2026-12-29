@@ -42,6 +42,7 @@ export interface Trace {
   memory: "meko" | "local";
   status: Lookup["status"];
   error: string | null;
+  place: Lookup["place"];
   found: number;
   considered: { ref: string; state: FixState; record: HeldRecord; floor: number; relevance: number }[];
   rejected: Rejected[];
@@ -270,6 +271,7 @@ export async function bench(db: Db, memory: Memory, reasoner: Reasoner, input: B
     memory: memory.kind,
     status: l.status,
     error: l.error,
+    place: l.place,
     found: l.found,
     considered: l.candidates.map((c) => ({
       ref: c.fix.ref,

@@ -92,7 +92,16 @@ npx vercel env add SECONDKNOCK_DEMO --environment production --no-sensitive --ye
 npx vercel --prod
 ```
 
-With `SECONDKNOCK_DEMO=1` and no Meko key, the site fills itself with the sample repairs on the first visit, and the daily job clears whatever visitors typed. It never clears a database that has a real technician in it. Open `/api/health` on the site to see whether a setting is missing. Vercel tells the app its own address, so `APP_URL` is only needed for a domain of your own.
+With `SECONDKNOCK_DEMO=1` the site fills itself with the sample repairs on the first visit, and the daily job clears whatever visitors typed. It never clears a database that has a real technician in it. Open `/api/health` on the site to see whether a setting is missing or Meko refuses the key. Vercel tells the app its own address, so `APP_URL` is only needed for a domain of your own.
+
+To let visitors search the real Meko, put the sample fixes there once, from your own computer, then add `MEKO_API_KEY` and `MEKO_DATAPACK_ID` in Vercel and redeploy:
+
+```sh
+npm run seed -- --manuals
+npm run seed -- --demo        # adds six made-up fixes and shares four of them for good
+```
+
+Use a datapack that has no real repairs in it. Visitors' notes are saved in Meko and deleted at night, and what they share is only shared on the site. Meko's free allowance never refills, so the demo asks Meko 20 times a day and 300 times in all, then searches its own copy of the same notes. Change this with `DEMO_MEKO_PER_DAY` and `DEMO_MEKO_IN_ALL`. "Why this advice?" says which of the two answered.
 
 ### Daily job
 
@@ -105,7 +114,7 @@ npm run seed                  # sample fixes, kept private
 npm run seed -- --promote     # also shares the approved ones
 ```
 
-Meko can't undo sharing, so use a separate datapack for `--promote`. Set `SECONDKNOCK_DEMO=1` to allow the sample sign-in and the demo clock. The clock is off with a Meko key until you do, so a simulated 14 days can't end in a fix shared for good.
+This is for trying the app on your own computer. The app can't undo sharing, so use a separate datapack for `--promote`. Set `SECONDKNOCK_DEMO=1` to allow the sample sign-in and the demo clock. The clock is off with a Meko key until you do, so a simulated 14 days can't end in a fix shared for good.
 
 ## Test it
 

@@ -42,6 +42,7 @@ export const es: Dict = {
   "how.memory": "Dónde se guardan los arreglos",
   "how.mekoon": "En Meko, una memoria compartida para agentes de IA. Cada arreglo se guarda allí como una nota. Su registro de 14 días se guarda aparte, en una base de datos.",
   "how.mekooff": "Esta copia funciona sin clave de Meko, así que los arreglos se guardan en este ordenador. Con una clave se guardan en Meko, una memoria compartida para agentes de IA.",
+  "how.mekodemo": "En este sitio de demostración, lo que comparte un visitante solo se comparte aquí, porque compartir en Meko es permanente.",
   "how.rank": "Cómo se ordenan los arreglos",
   "how.rankb": "Un acierto de uno dice poco. Secondknock ordena por el extremo bajo de la tasa de éxito probable, así que un arreglo que aguantó 9 de 11 veces supera a uno que aguantó una vez.",
 
@@ -160,6 +161,8 @@ export const es: Dict = {
   "trace.sources": "Fuentes",
   "trace.ok": "consultada",
   "trace.down": "sin acceso",
+  "trace.meko": "Meko respondió a esta búsqueda.",
+  "trace.copy": "Esta vez no se consultó Meko, porque ya se usaron las búsquedas de hoy de esta demostración o Meko no responde. Se buscó en las mismas notas, en la copia de este sitio.",
   "trace.memory": "arreglos privados",
   "trace.knowledge": "arreglos compartidos y guías",
   "trace.conversation": "conversaciones anteriores",

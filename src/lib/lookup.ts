@@ -55,6 +55,8 @@ export interface Lookup {
   category: Category | null;
   status: { memory: BucketStatus; knowledge: BucketStatus; conversation: BucketStatus };
   error: string | null;
+  /** Set in a public demo: whether Meko answered, or the site's own copy of the notes did. */
+  place: "meko" | "copy" | null;
   found: number;
   /** Allowed as advice, best first. */
   candidates: Candidate[];
@@ -90,6 +92,7 @@ export async function lookup(
     category: input.category,
     status: { memory: "failed", knowledge: "failed", conversation: "failed" },
     error: null,
+    place: null,
     found: 0,
     candidates: [],
     avoid: [],
@@ -98,18 +101,26 @@ export async function lookup(
     rejected: [],
   };
 
-  const asked = (memory.scale.english && languageOf(input.query) !== "en" && inEnglish(input.query)) || input.query;
-  let hits: Hit[];
-  try {
-    const result = await memory.contextSearch({ conversationId: input.conversationId, query: asked, limit: memory.scale.ask });
-    hits = result.hits;
-    base.status = result.status;
-  } catch (err) {
-    // An error is never reported as "nothing found".
-    base.error = err instanceof MemoryError ? err.code : "unreachable";
-    console.error("Memory search failed:", err instanceof Error ? err.message : err);
-    return base;
+  const wordsFor = (m: Memory) => (m.scale.english && languageOf(input.query) !== "en" && inEnglish(input.query)) || input.query;
+  let hits: Hit[] | null = null;
+  let from = memory;
+  for (const place of (await memory.places?.()) ?? [memory]) {
+    try {
+      const result = await place.contextSearch({ conversationId: input.conversationId, query: wordsFor(place), limit: place.scale.ask });
+      hits = result.hits;
+      base.status = result.status;
+      base.error = null;
+      from = place;
+      if (memory.places) base.place = place.kind === "meko" ? "meko" : "copy";
+      break;
+    } catch (err) {
+      // An error is never reported as "nothing found".
+      base.error = err instanceof MemoryError ? err.code : "unreachable";
+      console.error("Memory search failed:", err instanceof Error ? err.message : err);
+    }
   }
+  if (!hits) return base;
+  const { scale } = from;
   base.found = hits.length;
 
   const refs = hits.map((h) => findRef(h.text)).filter((r) => r !== null);
@@ -124,12 +135,12 @@ export async function lookup(
   const fixOf = (h: Hit) => byRef.get(findRef(h.text) ?? "") ?? byMemory.get(h.id);
   const isFix = (h: Hit) => h.source === "own" || h.source === "shared";
   hits = hits.map((h) => {
-    const f = memory.scale.words > 0 && isFix(h) ? fixOf(h) : undefined;
-    return f ? { ...h, relevance: Math.min(1, h.relevance + memory.scale.words * sharedWords(input.query, [f.symptom, f.cause, f.steps, f.parts].join(" "))) } : h;
+    const f = scale.words > 0 && isFix(h) ? fixOf(h) : undefined;
+    return f ? { ...h, relevance: Math.min(1, h.relevance + scale.words * sharedWords(input.query, [f.symptom, f.cause, f.steps, f.parts].join(" "))) } : h;
   });
   const best = new Map<string, number>();
   for (const h of hits) best.set(h.source, Math.max(best.get(h.source) ?? 0, h.relevance));
-  const strong = (h: Hit) => h.relevance >= (isFix(h) ? memory.scale.floor : MIN_RELEVANCE) && h.relevance >= NEAR_BEST * (best.get(h.source) ?? 0);
+  const strong = (h: Hit) => h.relevance >= (isFix(h) ? scale.floor : MIN_RELEVANCE) && h.relevance >= NEAR_BEST * (best.get(h.source) ?? 0);
 
   const seen = new Set<string>();
   const pages: { page: Passage; fit: Fit; relevance: number }[] = [];
@@ -162,7 +173,7 @@ export async function lookup(
       const about = named ? byRef.get(named) : undefined;
       // A conversation that suggested a fix is only as good, and as private, as that fix.
       const why: RejectReason | null = input.category && !coversDevice(hit.text, input.category) ? "other_device"
-        : hit.text.includes(NOTHING_FOUND) ? "no_record"
+        : hit.text.includes(NOTHING_FOUND) || (named && !about) ? "no_record"
         : about?.state === "unproven" && !isMine(about, input.technicianId) ? "someone_elses_unproven"
         : about?.state === "failed" || about?.state === "retired" ? about.state
         : null;
@@ -216,8 +227,8 @@ export async function lookup(
   // The search above knows the fault, not the maker. When the advice will come from a guide and there are
   // pages on this maker, ask for them by name and keep those that speak of the same fault.
   if (input.category && input.model && base.candidates.length === 0 && !good.some((p) => p.fit === "maker") && (await holdsMaker(db, input.category, input.model))) {
-    const more = await memory
-      .contextSearch({ conversationId: input.conversationId, query: `${input.model}: ${asked}`, limit: memory.scale.ask, only: "knowledge_base" })
+    const more = await from
+      .contextSearch({ conversationId: input.conversationId, query: `${input.model}: ${wordsFor(from)}`, limit: scale.ask, only: "knowledge_base" })
       .catch(() => ({ hits: [] as Hit[] })); // the first search worked, so what it found still stands
     const about = (p: Passage) => sharedWords(input.query, `${p.title} ${p.body}`);
     const theirs = (await readPages(more.hits.filter((h) => h.source === "manual"))).filter((p) => !p.reason && p.fit === "maker" && about(p.page) >= SAME_FAULT);

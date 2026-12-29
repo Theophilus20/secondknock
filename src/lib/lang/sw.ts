@@ -42,6 +42,7 @@ export const sw: Dict = {
   "how.memory": "Matengenezo yanahifadhiwa wapi",
   "how.mekoon": "Kwenye Meko, kumbukumbu ya pamoja ya mawakala wa AI. Kila tengenezo huhifadhiwa huko kama dokezo. Rekodi yake ya siku 14 huhifadhiwa kando, kwenye hifadhidata.",
   "how.mekooff": "Nakala hii inafanya kazi bila ufunguo wa Meko, kwa hiyo matengenezo yanahifadhiwa kwenye kompyuta hii. Ukiwa na ufunguo, huhifadhiwa kwenye Meko, kumbukumbu ya pamoja ya mawakala wa AI.",
+  "how.mekodemo": "Kwenye tovuti hii ya majaribio, anachoshiriki mgeni kinashirikiwa hapa tu, kwa sababu kushiriki kwenye Meko ni kwa kudumu.",
   "how.rank": "Jinsi matengenezo yanavyopangwa",
   "how.rankb": "Kufaulu mara moja kati ya moja hakusemi mengi. Secondknock hupanga kwa kiwango cha chini cha uwezekano wa kufaulu, kwa hiyo tengenezo lililodumu mara 9 kati ya 11 hutangulia lililodumu mara moja.",
 
@@ -160,6 +161,8 @@ export const sw: Dict = {
   "trace.sources": "Vyanzo",
   "trace.ok": "kimetafutwa",
   "trace.down": "hakikupatikana",
+  "trace.meko": "Meko ilijibu utafutaji huu.",
+  "trace.copy": "Meko haikuulizwa safari hii, kwa sababu utafutaji wa leo wa majaribio haya umekwisha au Meko haipatikani. Madokezo yale yale yalitafutwa kwenye nakala ya tovuti hii.",
   "trace.memory": "matengenezo ya faragha",
   "trace.knowledge": "matengenezo yaliyoshirikiwa na miongozo",
   "trace.conversation": "mazungumzo ya awali",

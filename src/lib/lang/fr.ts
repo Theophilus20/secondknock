@@ -42,6 +42,7 @@ export const fr: Dict = {
   "how.memory": "Où sont gardées les réparations",
   "how.mekoon": "Dans Meko, une mémoire partagée pour agents d'IA. Chaque réparation y est enregistrée sous forme de note. Son suivi à 14 jours est gardé à côté, dans une base de données.",
   "how.mekooff": "Cette copie fonctionne sans clé Meko, donc les réparations sont gardées sur cet ordinateur. Avec une clé, elles sont enregistrées dans Meko, une mémoire partagée pour agents d'IA.",
+  "how.mekodemo": "Sur ce site de démonstration, ce qu'un visiteur partage n'est partagé qu'ici, car un partage dans Meko est définitif.",
   "how.rank": "Comment les réparations sont classées",
   "how.rankb": "Une réussite sur une ne dit pas grand-chose. Secondknock classe selon le bas de la fourchette de réussite probable : une réparation qui a tenu 9 fois sur 11 passe devant une autre qui a tenu une fois.",
 
@@ -160,6 +161,8 @@ export const fr: Dict = {
   "trace.sources": "Sources",
   "trace.ok": "consultée",
   "trace.down": "sans réponse",
+  "trace.meko": "Meko a répondu à cette recherche.",
+  "trace.copy": "Meko n'a pas été interrogé cette fois : les recherches du jour de cette démonstration sont épuisées ou Meko ne répond pas. Les mêmes notes ont été cherchées dans la copie de ce site.",
   "trace.memory": "réparations privées",
   "trace.knowledge": "réparations partagées et guides",
   "trace.conversation": "conversations passées",

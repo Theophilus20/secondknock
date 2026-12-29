@@ -1,5 +1,7 @@
 import { ownKey } from "../accounts";
 import { getDb, type Db } from "../db";
+import { SAMPLE_PEOPLE } from "../seed";
+import { DemoMemory } from "./demo";
 import { LocalMemory } from "./local";
 import { connectMeko, MekoMemory } from "./mcp";
 import { OwnMemory } from "./own";
@@ -48,6 +50,8 @@ const MOST_OPEN = 40;
  * Meko account, where no other key reaches them. Without one they are kept under the workshop's.
  */
 export async function memoryFor(db: Db, technicianId: string): Promise<Memory> {
+  // Online, anyone can be a sample person.
+  if (usesMeko() && db.kind === "postgres" && SAMPLE_PEOPLE.some((p) => p.id === technicianId)) return new DemoMemory(db, await LocalMemory.open(db), memoryOrDown);
   const workshop = await memoryOrDown();
   if (!usesMeko()) return workshop;
   const key = await ownKey(db, technicianId);

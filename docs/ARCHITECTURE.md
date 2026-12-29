@@ -40,11 +40,12 @@ Came back ─▶ state becomes failed ─▶ shown as a warning, never as advice
 | `artifact_put` | Stores the one-page repair card. |
 | `track_token_usage` | Records tokens for first-time and repeat faults separately. |
 
-### Three things we had to design around
+### Four things we had to design around
 
 1. **Meko learns from conversations by itself.** Saved conversations are mined for memories, and those have no outcome. They show up in search like any other memory. Secondknock rejects them as "a note with no follow-up record". A saved conversation is treated the same way: it is dropped if it is about another kind of device, if it led nowhere, if the fix it suggested came back, or if that fix is another technician's and not proven yet.
-2. **Sharing can't be undone.** So approval happens before `memory_promote`, the approver sees the exact text, and a fix that later fails is lowered in Postgres while its text stays in Meko.
+2. **Sharing can't be undone from the app.** Only the datapack's owner or a maintainer can delete a shared memory, by hand on Meko's site. So approval happens before `memory_promote`, the approver sees the exact text, and a fix that later fails is lowered in Postgres while its text stays in Meko.
 3. **A failed call can look like an empty one.** Meko returns errors as `{"error", "detail"}` without the MCP error flag. The client reads every reply, and the app says "past repairs could not be searched", not "nothing found". When Meko can't be reached at all, a finished repair is still saved in the database and sent on the next daily run. When Meko drops the session, the client opens a new one and repeats the call.
+4. **The free allowance never refills.** On 29 December 2026 Meko's pricing page gave a free account 500 searches for good, and its reference gave 1,000. A demo anyone can open could use them up in a day. [src/lib/memory/demo.ts](../src/lib/memory/demo.ts) counts each search in Postgres. Past the day's limit, or when Meko is down, the same notes are searched in a copy the site keeps, and the trace says so. Visitors' notes go into Meko and are deleted at night. Their approvals are never passed on to `memory_promote`, and their conversations aren't saved there, because Meko would learn from them.
 
 ### Search quality and tokens
 
@@ -114,4 +115,4 @@ The first page is the tool: device, symptom, answer, log. Each step has its own 
 
 ## Tables
 
-`device`, `fix`, `followup` and `approval` carry the trust record. `repair` lets one fix be used many times. `customer` is private. `meko_key` holds the encrypted keys, `photo` the pictures, `manual` who added which manual, and `wording` the corrected translations. `job` and `trace` hold what was asked and why the answer was given. `model_usage` holds token counts. The schema is plain Postgres, in [db/schema.sql](../db/schema.sql).
+`device`, `fix`, `followup` and `approval` carry the trust record. `repair` lets one fix be used many times. `customer` is private. `meko_key` holds the encrypted keys, `photo` the pictures, `manual` who added which manual, and `wording` the corrected translations. `job` and `trace` hold what was asked and why the answer was given. `model_usage` holds token counts. `demo_ask` and `demo_note` are used only by a public demo. The schema is plain Postgres, in [db/schema.sql](../db/schema.sql).
