@@ -19,11 +19,17 @@ test("a public demo fills itself once, and clears what visitors typed without to
   const [people, fixes, notes] = [await count(db, "technician"), await count(db, "fix"), await count(db, "local_memory")];
   assert.ok(people > 0 && fixes > 0 && notes > 0);
 
-  await logRepair(db, memory, repair({ technicianId: "sample_amara", cause: "Something a visitor typed", customer: { name: "Visitor", phone: "" } }));
+  await logRepair(db, memory, repair({ technicianId: "sample_kofi", cause: "Something a visitor typed", customer: { name: "Visitor", phone: "" } }));
   assert.equal(await resetDemo(as("local")), false, "a copy on somebody's own computer is left alone");
   assert.equal(await count(db, "fix"), fixes + 1);
   assert.equal(await resetDemo(hosted), true);
   assert.deepEqual([await count(db, "technician"), await count(db, "fix"), await count(db, "local_memory"), await count(db, "customer")], [people, fixes, notes, 0]);
+
+  assert.equal(await fillWithSample(hosted), false, "up to date");
+  await db.query("INSERT INTO technician (id, name, code_hash, is_sample, created_at) VALUES ('sample_former', 'Former', '', true, $1)", [new Date()]);
+  assert.equal(await fillWithSample(db), false, "a copy on somebody's own computer is left alone");
+  assert.equal(await fillWithSample(hosted), true, "a sample person an older version had");
+  assert.deepEqual([await count(db, "technician"), await count(db, "fix")], [people, fixes]);
 
   await db.query("INSERT INTO technician (id, name, code_hash, created_at) VALUES ('grace', 'Grace', 'x', $1)", [new Date()]);
   assert.equal(await resetDemo(hosted), false, "somebody works here");

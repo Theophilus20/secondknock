@@ -27,15 +27,15 @@ interface Sample {
 
 /** Made-up people and repairs, marked as sample data wherever they appear. */
 export const SAMPLE_PEOPLE = [
-  { id: "sample_amara", name: "Amara" },
+  { id: "sample_kofi", name: "Kofi" },
   { id: "sample_luis", name: "Luis" },
   { id: "sample_chipo", name: "Chipo" },
 ];
-const [AMARA, LUIS, CHIPO] = SAMPLE_PEOPLE.map((p) => p.id) as [string, string, string];
+const [KOFI, LUIS, CHIPO] = SAMPLE_PEOPLE.map((p) => p.id) as [string, string, string];
 
 const SAMPLES: Sample[] = [
   {
-    by: AMARA, device: ["d.light", "S30", "solar_lamp"], held: 9, failed: 2, approvedBy: LUIS, waiting: [6],
+    by: KOFI, device: ["d.light", "S30", "solar_lamp"], held: 9, failed: 2, approvedBy: LUIS, waiting: [6],
     symptom: "Lamp does not charge from its panel, even in full sun",
     cause: "Charging port pads cracked away from the board",
     steps: "Check for 5 to 6 V at the panel plug. Replace the charging port, resolder all of its pads and tug the plug gently to test",
@@ -63,14 +63,14 @@ const SAMPLES: Sample[] = [
     parts: "Sealed connector", cost: 1.8,
   },
   {
-    by: AMARA, device: ["Luminous", "Zelio 1100", "inverter"], held: 4, failed: 0, approvedBy: CHIPO, waiting: [16, 3],
+    by: KOFI, device: ["Luminous", "Zelio 1100", "inverter"], held: 4, failed: 0, approvedBy: CHIPO, waiting: [16, 3],
     symptom: "Inverter beeps and shuts down as soon as a fridge or kettle starts",
     cause: "Loose, corroded battery terminals",
     steps: "Clean both battery terminals, fit new cable lugs, tighten them and check the voltage under load",
     parts: "Two cable lugs", cost: 2,
   },
   {
-    by: CHIPO, device: ["Tecno", "Spark 8", "phone"], held: 6, failed: 0, approvedBy: AMARA,
+    by: CHIPO, device: ["Tecno", "Spark 8", "phone"], held: 6, failed: 0, approvedBy: KOFI,
     symptom: "Phone charges only when the cable is held at an angle",
     cause: "Packed lint at the back of the charging port",
     steps: "Switch the phone off. Lift the lint out with a wooden pick, then check that the plug clicks in",
@@ -114,7 +114,7 @@ export async function seedSample(db: Db, memory: Memory, opts: { share: boolean 
         const due = new Date(logged.getTime() + FOLLOWUP_DAYS * DAY);
         const held = i >= s.failed; // the comebacks came first
         const repair = newId("rep");
-        const who = done ? people[(people.indexOf(s.by) + i) % people.length]! : AMARA;
+        const who = done ? people[(people.indexOf(s.by) + i) % people.length]! : KOFI;
         await tx.query(
           "INSERT INTO repair (id, fix_id, technician_id, cost, is_sample, logged_at) VALUES ($1, $2, $3, $4, true, $5)",
           [repair, id, who, s.cost, logged],

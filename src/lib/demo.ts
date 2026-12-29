@@ -2,7 +2,7 @@ import type { Db } from "./db";
 import { takeBackNotes } from "./memory/demo";
 import { LocalMemory } from "./memory/local";
 import type { Memory } from "./memory/types";
-import { seedSample } from "./seed";
+import { SAMPLE_PEOPLE, seedSample } from "./seed";
 import { SAMPLE_REFS } from "./seed-refs";
 
 /**
@@ -16,8 +16,12 @@ const ONE_AT_A_TIME = "SELECT pg_advisory_xact_lock(727274)";
 
 /** Puts the sample people and repairs in an empty database. */
 export async function fillWithSample(db: Db): Promise<boolean> {
-  // A demo filled by an older version has references the notes in Meko don't know.
-  const old = await db.query("SELECT 1 FROM fix WHERE is_sample AND NOT EXISTS (SELECT 1 FROM fix WHERE ref = $1) LIMIT 1", [SAMPLE_REFS[0]]);
+  // A demo filled by an older version has references the notes in Meko don't know, or people who aren't in the sample any more.
+  const old = await db.query(
+    `SELECT 1 FROM fix WHERE is_sample AND NOT EXISTS (SELECT 1 FROM fix WHERE ref = $1)
+     UNION ALL SELECT 1 FROM technician WHERE is_sample AND id <> ALL($2::text[]) LIMIT 1`,
+    [SAMPLE_REFS[0], SAMPLE_PEOPLE.map((p) => p.id)],
+  );
   if (old.length > 0 && isPublicDemo(db)) return resetDemo(db);
   return db.tx(async (tx) => {
     await tx.query(ONE_AT_A_TIME);

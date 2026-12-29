@@ -76,7 +76,7 @@ test("a visitor's repair is saved in Meko, shared only here, and taken back out 
 
   const saved = await logRepair(db, visitor, repair(dim));
   assert.equal(meko.notes.size, 7);
-  assert.equal((await ask(visitor, "sample_amara", "Light is dim")).candidates.some((c) => c.fix.id === saved.fixId), false, "still private");
+  assert.equal((await ask(visitor, "sample_kofi", "Light is dim")).candidates.some((c) => c.fix.id === saved.fixId), false, "still private");
   await later(db, 15);
   await answerFollowup(db, await followupOf(db, saved.repairId), { held: true, by: "customer" });
   assert.ok("fix" in (await decide(db, visitor, { fixId: saved.fixId, approver: "sample_luis", approve: true })));
@@ -84,7 +84,7 @@ test("a visitor's repair is saved in Meko, shared only here, and taken back out 
   assert.equal(meko.count("memoryPromote"), 0, "nothing a visitor does is permanent");
   assert.equal(meko.count("conversationAddMessage"), 0);
 
-  const third = await ask(visitor, "sample_amara", "Light is dim");
+  const third = await ask(visitor, "sample_kofi", "Light is dim");
   assert.equal(third.place, "meko");
   assert.equal(third.candidates[0]?.fix.id, saved.fixId, "found through Meko by somebody else");
 

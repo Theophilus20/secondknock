@@ -23,9 +23,9 @@ Open http://localhost:3310 and choose one of the sample people. No accounts or k
 
 Things to try:
 
-1. Tap Solar lamp, sign in as Amara, then tap "Won't charge". One fix held 9 of 11 times. Another is listed as one that came back. Open "Why this advice?" to see what was searched and rejected.
+1. Tap Solar lamp, sign in as Kofi, then tap "Won't charge". One fix held 9 of 11 times. Another is listed as one that came back. Open "Why this advice?" to see what was searched and rejected.
 2. Choose "I did something else" and log a new repair. Sign in as Luis and search for the same fault: Luis isn't offered it, because it has no outcome yet.
-3. As Amara, open Follow-ups, press "Jump 7 days" twice and answer that it held.
+3. As Kofi, open Follow-ups, press "Jump 7 days" twice and answer that it held.
 4. Sign in as Luis and approve it under Approvals. Everyone is now offered it.
 5. Log a repair with a photo and tap the spot where the fault was. The photo is shared only if the approver lets it through.
 6. Change the language at the top. The sample repairs come translated. For a new one, tap the link under the steps.
